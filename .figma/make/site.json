@@ -1,0 +1,11 @@
+{
+  "title": "Website Builder App",
+  "description": "Enables users to build, customize, and manage websites with full control over design and functionality for seamless online presence creation.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
