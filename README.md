@@ -12,6 +12,8 @@ _万象归元于云枢 | 深栈智启新纪元_
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](./LICENSE)
 [![CI](https://github.com/YYC-Cube/YYC3-Website-Builder-App/actions/workflows/ci.yml/badge.svg)](https://github.com/YYC-Cube/YYC3-Website-Builder-App/actions/workflows/ci.yml)
+[![Deploy Preview](https://github.com/YYC-Cube/YYC3-Website-Builder-App/actions/workflows/deploy-pages.yml/badge.svg)](https://yyc-cube.github.io/YYC3-Website-Builder-App/)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/YYC-Cube/YYC3-Website-Builder-App/badge)](https://scorecard.dev/viewer/?uri=github.com/YYC-Cube/YYC3-Website-Builder-App)
 [![Node](https://img.shields.io/badge/Node-22-339933?logo=node.js&logoColor=white)](.mise.toml)
 [![pnpm](https://img.shields.io/badge/pnpm-10-F69220?logo=pnpm&logoColor=white)](package.json)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](package.json)

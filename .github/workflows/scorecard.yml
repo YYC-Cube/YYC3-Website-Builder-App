@@ -3,7 +3,6 @@ name: OpenSSF Scorecard
 # 安全扫描：OpenSSF Scorecard 评级（对标生产闭环方案 §六）
 # 仅默认分支 push / 周期触发；publish_results 需要 id-token: write（OIDC）。
 on:
-  branch_protection:
   push:
     branches: [main]
   schedule:
