@@ -1,0 +1,25 @@
+# Dependabot 配置 — YYC3-Website-Builder-App
+# 仅在仓库根（pnpm workspace 根）执行更新。
+# 说明：/.figma/backup/package.json 位于 pnpm workspace 子目录，
+# Dependabot 不支持在 workspace 子目录内更新（会报
+# "Updating workspaces from inside a workspace subdirectory is not supported"），
+# 且该文件已移出版本控制（见 .gitignore），故此处不再声明该目录。
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # vite 由 pnpm overrides 锁定为 6.4.6（与 Figma Make 工具链对齐），不做跨大版本升级
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]

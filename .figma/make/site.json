@@ -1,11 +1,12 @@
 {
-  "title": "Website Builder App",
-  "description": "Enables users to build, customize, and manage websites with full control over design and functionality for seamless online presence creation.",
+  "title": "YYC³ 网站构建器 | YYC³ Website Builder",
+  "description": "YYC³ 网站构建器 — 让用户以完全掌控的设计与功能构建、定制并管理网站。YYC³ Website Builder — build, customize, and manage websites with full control over design and functionality.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
-  }
+  },
+  "language": "zh-CN"
 }
