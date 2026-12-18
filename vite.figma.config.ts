@@ -83,7 +83,12 @@ export default defineConfig(async (env) =>
 )
 
 async function resolveUserConfig(env: ConfigEnv): Promise<UserConfig> {
-  return typeof userConfig === 'function' ? await userConfig(env) : await userConfig
+  // vite.config.ts 可能导出对象或函数形态的配置；对象字面量经 defineConfig 后类型恒为
+  // UserConfig，函数分支会被收窄为 never，故此处显式拓宽后再做运行时形态判断。
+  const resolved = userConfig as
+    | UserConfig
+    | ((env: ConfigEnv) => Promise<UserConfig> | UserConfig)
+  return typeof resolved === 'function' ? await resolved(env) : await resolved
 }
 
 function isProjectPath(value: unknown): value is string {

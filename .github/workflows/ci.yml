@@ -34,7 +34,14 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        # Dependabot 重写 pnpm-lock.yaml 时不保留 pnpm overrides（已知限制），
+        # 会触发 ERR_PNPM_LOCKFILE_CONFIG_MISMATCH，故其 PR 放宽为非冻结安装。
+        run: |
+          if [ "${GITHUB_ACTOR}" = "dependabot[bot]" ]; then
+            pnpm install --no-frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
 
       - name: Type check
         run: npx tsc --noEmit
