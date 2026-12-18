@@ -1,5 +1,20 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import {
+  type ProjectDoc,
+  type Timeline,
+  initialTimeline,
+  record as recordHistory,
+  undo as undoDoc,
+  redo as redoDoc,
+  canUndo,
+  canRedo,
+  historyDepth,
+  diffProject,
+  loadFromStorage,
+  saveToStorage,
+  createSaveScheduler,
+} from "../state";
+import {
   Monitor,
   Tablet,
   Smartphone,
@@ -42,7 +57,7 @@ import {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type BlockType =
+export type BlockType =
   | "navigation"
   | "hero"
   | "features"
@@ -97,7 +112,7 @@ interface SocialLink {
   label: string;
 }
 
-interface BlockContent {
+export interface BlockContent {
   badge: string;
   heading: string;
   subheading: string;
@@ -118,14 +133,14 @@ interface BlockContent {
   socialLinks: SocialLink[];
 }
 
-interface BlockStyles {
+export interface BlockStyles {
   background: string;
   textColor: string;
   paddingY: number;
   align: "left" | "center" | "right";
 }
 
-interface Block {
+export interface Block {
   id: string;
   type: BlockType;
   label: string;
@@ -134,13 +149,13 @@ interface Block {
   content: BlockContent;
 }
 
-interface Page {
+export interface Page {
   id: string;
   name: string;
   slug: string;
 }
 
-interface SiteSettings {
+export interface SiteSettings {
   name: string;
   domain: string;
   description: string;
@@ -384,7 +399,7 @@ function makeBlock(type: BlockType): Block {
   };
 }
 
-const INITIAL_BLOCKS: Block[] = [
+export const INITIAL_BLOCKS: Block[] = [
   makeBlock("navigation"),
   makeBlock("hero"),
   makeBlock("features"),
@@ -393,7 +408,7 @@ const INITIAL_BLOCKS: Block[] = [
   makeBlock("footer"),
 ];
 
-const INITIAL_PAGES: Page[] = [
+export const INITIAL_PAGES: Page[] = [
   { id: "p1", name: "Home", slug: "/" },
   { id: "p2", name: "About", slug: "/about" },
   { id: "p3", name: "Pricing", slug: "/pricing" },
@@ -2810,51 +2825,92 @@ function SwatchPicker({
 // ─── Main App ─────────────────────────────────────────────────────────────────
 
 export default function App() {
-  const [blocks, setBlocks] = useState<Block[]>(INITIAL_BLOCKS);
+  // 状态层：持久化文档（localStorage v1 + 合并写调度）与 patch 时间线撤销重做
+  const initialDocRef = useRef<ProjectDoc | null>(null);
+  if (initialDocRef.current === null) {
+    initialDocRef.current = loadFromStorage() ?? {
+      blocks: INITIAL_BLOCKS,
+      pages: INITIAL_PAGES,
+      activePageId: "p1",
+      siteSettings: {
+        name: "My Website",
+        domain: "mywebsite.com",
+        description: "A beautiful website built with Webcraft.",
+        primaryColor: "#6366f1",
+      },
+    };
+  }
+  const initialDoc = initialDocRef.current;
+  const saveSchedulerRef = useRef(createSaveScheduler((doc) => saveToStorage(doc)));
+  const timelineRef = useRef<Timeline>(initialTimeline());
+
+  const [blocks, setBlocks] = useState<Block[]>(initialDoc.blocks);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [pages, setPages] = useState<Page[]>(INITIAL_PAGES);
-  const [activePageId, setActivePageId] = useState("p1");
+  const [pages, setPages] = useState<Page[]>(initialDoc.pages);
+  const [activePageId, setActivePageId] = useState(initialDoc.activePageId);
   const [leftTab, setLeftTab] = useState<LeftTab>("blocks");
   const [rightTab, setRightTab] = useState<RightTab>("style");
   const [device, setDevice] = useState<DeviceMode>("desktop");
   const [blockSearch, setBlockSearch] = useState("");
-  const [history, setHistory] = useState<Block[][]>([INITIAL_BLOCKS]);
   const [historyIdx, setHistoryIdx] = useState(0);
   const [newPageName, setNewPageName] = useState("");
   const [addingPage, setAddingPage] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
-  const [siteSettings, setSiteSettings] = useState<SiteSettings>({
-    name: "My Website",
-    domain: "mywebsite.com",
-    description: "A beautiful website built with Webcraft.",
-    primaryColor: "#6366f1",
-  });
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(initialDoc.siteSettings);
 
   const selectedBlock = blocks.find((b) => b.id === selectedId) ?? null;
 
+  // 文档态快照（供 commit 计算补丁与持久化）
+  const docOf = (b: Block[], p: Page[], pid: string, s: SiteSettings): ProjectDoc => ({
+    blocks: b,
+    pages: p,
+    activePageId: pid,
+    siteSettings: s,
+  });
+  const docRef = useRef<ProjectDoc>(initialDoc);
+  docRef.current = docOf(blocks, pages, activePageId, siteSettings);
+
+  const persist = useCallback(() => {
+    saveSchedulerRef.current.save(docRef.current);
+  }, []);
+
   const commit = useCallback(
     (next: Block[]) => {
-      setHistory((h) => {
-        const n = [...h.slice(0, historyIdx + 1), next];
-        return n;
-      });
+      const before = docRef.current;
+      const after = docOf(next, before.pages, before.activePageId, before.siteSettings);
+      const patches = diffProject(before, after);
+      timelineRef.current = recordHistory(timelineRef.current, "blocks", patches);
+      docRef.current = after;
       setHistoryIdx((i) => i + 1);
       setBlocks(next);
+      persist();
     },
-    [historyIdx],
+    [persist],
   );
 
   const undo = () => {
-    if (historyIdx > 0) {
-      setHistoryIdx((i) => i - 1);
-      setBlocks(history[historyIdx - 1]);
-    }
+    const { timeline, doc } = undoDoc(timelineRef.current, docRef.current);
+    if (timeline === timelineRef.current) return;
+    timelineRef.current = timeline;
+    docRef.current = doc;
+    setHistoryIdx((i) => i - 1);
+    setBlocks(doc.blocks);
+    setPages(doc.pages);
+    setActivePageId(doc.activePageId);
+    setSiteSettings(doc.siteSettings);
+    persist();
   };
   const redo = () => {
-    if (historyIdx < history.length - 1) {
-      setHistoryIdx((i) => i + 1);
-      setBlocks(history[historyIdx + 1]);
-    }
+    const { timeline, doc } = redoDoc(timelineRef.current, docRef.current);
+    if (timeline === timelineRef.current) return;
+    timelineRef.current = timeline;
+    docRef.current = doc;
+    setHistoryIdx((i) => i + 1);
+    setBlocks(doc.blocks);
+    setPages(doc.pages);
+    setActivePageId(doc.activePageId);
+    setSiteSettings(doc.siteSettings);
+    persist();
   };
 
   const addBlock = (type: BlockType) => {
@@ -3029,7 +3085,7 @@ export default function App() {
           <div style={{ display: "flex", gap: 4 }}>
             <button
               onClick={undo}
-              disabled={historyIdx === 0}
+              disabled={!canUndo(timelineRef.current)}
               style={{
                 width: 30,
                 height: 30,
@@ -3047,18 +3103,18 @@ export default function App() {
             </button>
             <button
               onClick={redo}
-              disabled={historyIdx === history.length - 1}
+              disabled={!canRedo(timelineRef.current)}
               style={{
                 width: 30,
                 height: 30,
                 borderRadius: 6,
                 border: "1px solid rgba(99,102,241,0.15)",
                 background: "transparent",
-                color: historyIdx === history.length - 1 ? "#3a3a5a" : "#a5b4fc",
+                color: !canRedo(timelineRef.current) ? "#3a3a5a" : "#a5b4fc",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                cursor: historyIdx === history.length - 1 ? "not-allowed" : "pointer",
+                cursor: !canRedo(timelineRef.current) ? "not-allowed" : "pointer",
               }}
             >
               <Redo2 style={{ width: 13, height: 13 }} />
@@ -4089,7 +4145,7 @@ export default function App() {
                       { label: "Sections", value: blocks.length },
                       { label: "Visible", value: blocks.filter((b) => b.visible).length },
                       { label: "Pages", value: pages.length },
-                      { label: "History", value: history.length },
+                      { label: "History", value: historyDepth(timelineRef.current) },
                     ].map(({ label, value }) => (
                       <div
                         key={label}

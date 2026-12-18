@@ -1,0 +1,46 @@
+name: Release
+
+# 交付环：Changesets 版本自动化（Git tag + CHANGELOG，对标 Craft.js release.yml）
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  version:
+    name: Version (Changesets)
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.changesets.outputs.released }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Create Release Pull Request / Version
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          version: pnpm changeset version
+          title: "chore: release version"
+          commit: "chore: release version"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

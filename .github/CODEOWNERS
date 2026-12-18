@@ -1,0 +1,8 @@
+# YYC³ 代码所有权：评审路由（OpenSSF Code-Review 得分项）
+# 默认所有者
+*               @YYC-Cube/admin
+# CI/CD 与安全配置需资深评审
+/.github/       @YYC-Cube/admin
+/.changeset/   @YYC-Cube/admin
+# 状态层（持久化/撤销重做）
+/src/state/     @YYC-Cube/admin
