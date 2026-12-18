@@ -23,10 +23,10 @@ complexity: basic
 
 ## 一、环境准备
 
-| 要求 | 版本 | 校验命令 |
-| ---- | ---- | ---- |
-| Node.js | 22 | `node -v` |
-| pnpm | 10.x | `pnpm -v` |
+| 要求    | 版本 | 校验命令          |
+| ------- | ---- | ----------------- |
+| Node.js | 22   | `node -v`         |
+| pnpm    | 10.x | `pnpm -v`         |
 | Git LFS | 最新 | `git lfs version` |
 
 工具链版本由 `.mise.toml` 声明，建议 `mise install` 一步到位。

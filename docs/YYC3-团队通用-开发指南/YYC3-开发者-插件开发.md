@@ -58,10 +58,10 @@ packages/plugin-{name}/
 
 ### 1.1 两种插件类型
 
-| 类型 | 特征 | 示例 | 是否有引擎 |
-| ---- | ---- | ---- | ---- |
-| **引擎型** | 有纯函数计算引擎 + 类型定义 | target, cost, marketing, prompt | ✅ |
-| **界面型** | 以页面/组件为主，无独立引擎 | monitor, ops, ai, dev, admin | ❌ |
+| 类型       | 特征                        | 示例                            | 是否有引擎 |
+| ---------- | --------------------------- | ------------------------------- | ---------- |
+| **引擎型** | 有纯函数计算引擎 + 类型定义 | target, cost, marketing, prompt | ✅         |
+| **界面型** | 以页面/组件为主，无独立引擎 | monitor, ops, ai, dev, admin    | ❌         |
 
 ---
 
@@ -116,9 +116,7 @@ export function register(): SystemRegistration {
     icon: Globe,
     color: "#00FF88",
     order: 50,
-    menuItems: [
-      { path: "/example", label: "首页" },
-    ],
+    menuItems: [{ path: "/example", label: "首页" }],
     routes: [],
     hubCommands: [],
   };
@@ -143,10 +141,10 @@ export function register(): SystemRegistration {
     color: "#00d4ff",
     order: 50,
     menuItems: [
-      { path: "/monitor",       label: "总览" },
+      { path: "/monitor", label: "总览" },
       { path: "/monitor/alerts", label: "告警" },
       { path: "/monitor/metrics", label: "指标" },
-      { path: "/monitor/logs",   label: "日志" },
+      { path: "/monitor/logs", label: "日志" },
     ],
     routes: [/* RouteObject[] */],
     hubCommands: MONITOR_HUB_COMMANDS,
@@ -219,13 +217,13 @@ export { CITY_TIER_COEFFICIENTS, STORE_SCALE_COEFFICIENTS } from "./types";
 
 ### 5.2 导出原则
 
-| 导出内容 | 必须 | 说明 |
-| ---- | ---- | ---- |
-| `register` 函数 | ✅ | Shell 注册入口 |
-| 引擎对象 + 方法 | 引擎型必须 | 供外部调用 |
-| 类型定义 (type) | 引擎型必须 | 供外部类型推断 |
-| 常量配置 | 推荐 | 如系数表、默认值 |
-| 页面组件 | ❌ | 不应跨包导出 |
+| 导出内容        | 必须       | 说明             |
+| --------------- | ---------- | ---------------- |
+| `register` 函数 | ✅         | Shell 注册入口   |
+| 引擎对象 + 方法 | 引擎型必须 | 供外部调用       |
+| 类型定义 (type) | 引擎型必须 | 供外部类型推断   |
+| 常量配置        | 推荐       | 如系数表、默认值 |
+| 页面组件        | ❌         | 不应跨包导出     |
 
 ---
 
@@ -310,14 +308,14 @@ export const mySkill = defineSkill(
     id: "data-cleanse",
     name: "数据清洗",
     description: "清洗并标准化输入数据",
-    family: "thinker",              // 归属家人 ID
+    family: "thinker", // 归属家人 ID
     version: "1.0.0",
     tags: ["data", "clean"],
   },
   // 2. 执行函数
   async (input: unknown, ctx: SkillContext) => {
     const data = input as Record<string, unknown>[];
-    const cleaned = data.filter(row => row.id != null);
+    const cleaned = data.filter((row) => row.id != null);
     return { cleaned, count: cleaned.length };
   },
   // 3. 可选：验证函数
@@ -327,16 +325,16 @@ export const mySkill = defineSkill(
 
 ### 8.2 家人 ID 映射
 
-| 家人 ID | 角色领域 |
-| ---- | ---- |
-| `qianhang` | 自然语言导航、意图识别 |
-| `thinker` | 数据分析、逻辑推理 |
-| `prophet` | 预测建模、趋势分析 |
-| `bole` | 个性化推荐、用户画像 |
-| `tianshu` | 全局调度、资源编排 |
-| `guardian` | 安全检测、威胁响应 |
-| `grandmaster` | 代码审查、架构分析 |
-| `grace` | 创意生成、多模态创作 |
+| 家人 ID       | 角色领域               |
+| ------------- | ---------------------- |
+| `qianhang`    | 自然语言导航、意图识别 |
+| `thinker`     | 数据分析、逻辑推理     |
+| `prophet`     | 预测建模、趋势分析     |
+| `bole`        | 个性化推荐、用户画像   |
+| `tianshu`     | 全局调度、资源编排     |
+| `guardian`    | 安全检测、威胁响应     |
+| `grandmaster` | 代码审查、架构分析     |
+| `grace`       | 创意生成、多模态创作   |
 
 ### 8.3 NVIDIA 技能桥接
 
@@ -346,22 +344,22 @@ export const mySkill = defineSkill(
 
 ## 九、插件开发 Checklist
 
-| # | 检查项 | 验证命令 |
-| ---- | ---- | ---- |
-| 1 | package.json 名称格式 `@yyc3/plugin-*` | 目视检查 |
-| 2 | register.ts 返回完整的 SystemRegistration | `tsc --noEmit` |
-| 3 | index.ts 正确导出 register | `tsc --noEmit` |
-| 4 | vitest.config.ts 已添加别名 | 目视检查 |
-| 5 | 引擎层为纯函数（引擎型插件） | 代码审查 |
-| 6 | 测试文件已编写且全绿 | `vitest run` |
-| 7 | TypeScript 零错误 | `tsc --noEmit` |
+| #   | 检查项                                    | 验证命令       |
+| --- | ----------------------------------------- | -------------- |
+| 1   | package.json 名称格式 `@yyc3/plugin-*`    | 目视检查       |
+| 2   | register.ts 返回完整的 SystemRegistration | `tsc --noEmit` |
+| 3   | index.ts 正确导出 register                | `tsc --noEmit` |
+| 4   | vitest.config.ts 已添加别名               | 目视检查       |
+| 5   | 引擎层为纯函数（引擎型插件）              | 代码审查       |
+| 6   | 测试文件已编写且全绿                      | `vitest run`   |
+| 7   | TypeScript 零错误                         | `tsc --noEmit` |
 
 ---
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                          | 作者      |
+| ------ | ---------- | --------------------------------------------------------------------------------- | --------- |
 | v1.2.0 | 2026-11-01 | 统一标头标尾 · 品牌标识统一为 YYC³ · 排版与语法规范化 · 时间基准统一为 2026-11-01 | YYC³ Team |
 
 ---

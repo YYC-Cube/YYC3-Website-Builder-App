@@ -28,11 +28,11 @@ complexity: basic
 
 ## 二、环境准备
 
-| 要求 | 版本 | 说明 |
-| ---- | ---- | ---- |
-| Node.js | 22 | 见 `.mise.toml`，建议通过 mise 安装 |
-| pnpm | 10.x | 包管理器，`npm i -g pnpm` 或 mise |
-| Git | 最新 | 需启用 Git LFS（仓库含 PNG 等二进制资源） |
+| 要求    | 版本 | 说明                                      |
+| ------- | ---- | ----------------------------------------- |
+| Node.js | 22   | 见 `.mise.toml`，建议通过 mise 安装       |
+| pnpm    | 10.x | 包管理器，`npm i -g pnpm` 或 mise         |
+| Git     | 最新 | 需启用 Git LFS（仓库含 PNG 等二进制资源） |
 
 ```bash
 git clone git@github.com:YYC-Cube/YYC3-Website-Builder-App.git

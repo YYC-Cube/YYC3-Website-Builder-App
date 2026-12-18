@@ -41,22 +41,22 @@ review_status: approved
 
 ### 1.1 五高架构映射
 
-| 五高维度 | 架构落地 | 实现方式 |
-| ---- | ---- | ---- |
-| **高可用** | ErrorBoundary 全覆盖 + 插件隔离 | Shell 层错误边界捕获，单插件崩溃不影响全局 |
-| **高性能** | 懒加载路由 + 纯函数引擎 | 引擎层（target/cost/marketing）零 UI 依赖，测试 < 5ms |
-| **高安全** | 命名空间隔离 + 类型安全 | localStorage 按插件 ID 分区 + TypeScript strict |
-| **高扩展** | SystemRegistration 统一接口 | 新增插件只需实现接口 + 注册到 Shell |
-| **高智能** | EventBus 跨系统协同 + AI Family | 8位家人人格驱动 + 多智能体协同 |
+| 五高维度   | 架构落地                        | 实现方式                                              |
+| ---------- | ------------------------------- | ----------------------------------------------------- |
+| **高可用** | ErrorBoundary 全覆盖 + 插件隔离 | Shell 层错误边界捕获，单插件崩溃不影响全局            |
+| **高性能** | 懒加载路由 + 纯函数引擎         | 引擎层（target/cost/marketing）零 UI 依赖，测试 < 5ms |
+| **高安全** | 命名空间隔离 + 类型安全         | localStorage 按插件 ID 分区 + TypeScript strict       |
+| **高扩展** | SystemRegistration 统一接口     | 新增插件只需实现接口 + 注册到 Shell                   |
+| **高智能** | EventBus 跨系统协同 + AI Family | 8位家人人格驱动 + 多智能体协同                        |
 
 ### 1.2 五维评估体系
 
-| 维度 | 评估对象 | 度量指标 |
-| ---- | ---- | ---- |
-| 时间维 | 构建速度、测试耗时 | `tsc --noEmit` < 5s, 760+ tests < 1s |
-| 空间维 | 包体积、代码组织 | 每插件包独立，引擎/界面分离 |
-| 属性维 | 类型安全、测试覆盖 | TS 零错误 + 760+ tests 全绿 |
-| 事件维 | 用户交互、系统事件 | EventBus 松耦合事件驱动 |
+| 维度   | 评估对象           | 度量指标                               |
+| ------ | ------------------ | -------------------------------------- |
+| 时间维 | 构建速度、测试耗时 | `tsc --noEmit` < 5s, 760+ tests < 1s   |
+| 空间维 | 包体积、代码组织   | 每插件包独立，引擎/界面分离            |
+| 属性维 | 类型安全、测试覆盖 | TS 零错误 + 760+ tests 全绿            |
+| 事件维 | 用户交互、系统事件 | EventBus 松耦合事件驱动                |
 | 关联维 | 插件依赖、生态连接 | peerDependencies 声明 + workspace 协议 |
 
 ---
@@ -136,11 +136,11 @@ export type { SystemRegistration, MenuItem, HubCommand } from "./types";
 
 ### 3.3 禁止修改项
 
-| 文件 | 原因 |
-| ---- | ---- |
-| `shell/src/types.ts` | 接口定义是全系统契约 |
-| `shell/src/event-bus.ts` | 事件总线是核心基础设施 |
-| `shell/src/index.ts` | 导出接口被所有插件包依赖 |
+| 文件                     | 原因                     |
+| ------------------------ | ------------------------ |
+| `shell/src/types.ts`     | 接口定义是全系统契约     |
+| `shell/src/event-bus.ts` | 事件总线是核心基础设施   |
+| `shell/src/index.ts`     | 导出接口被所有插件包依赖 |
 
 ---
 
@@ -150,36 +150,36 @@ export type { SystemRegistration, MenuItem, HubCommand } from "./types";
 
 ```typescript
 interface SystemRegistration {
-  id: string;                    // 唯一标识，如 "target"
-  name: string;                  // 显示名称，如 "目标量化"
-  description: string;           // 一句话描述
-  icon: React.ElementType;       // lucide-react 图标组件
-  color: string;                 // 主题色 HEX，如 "#00FF88"
-  order: number;                 // 侧边栏排序权重
+  id: string; // 唯一标识，如 "target"
+  name: string; // 显示名称，如 "目标量化"
+  description: string; // 一句话描述
+  icon: React.ElementType; // lucide-react 图标组件
+  color: string; // 主题色 HEX，如 "#00FF88"
+  order: number; // 侧边栏排序权重
 
-  menuItems: MenuItem[];         // 侧边栏菜单项
-  routes: RouteObject[];         // React Router 路由配置
+  menuItems: MenuItem[]; // 侧边栏菜单项
+  routes: RouteObject[]; // React Router 路由配置
   i18n?: Record<string, string>; // 国际化贡献
-  hubCommands?: HubCommand[];    // 浮窗 Hub 快捷命令
+  hubCommands?: HubCommand[]; // 浮窗 Hub 快捷命令
 }
 ```
 
 ### 4.2 现有注册清单
 
-| id | name | color | order | 包路径 |
-| ---- | ------ | ------- | ------- | -------- |
-| `ai-family` | AI Family | `#00FF88` | 5 | plugin-ai-family |
-| `target` | 目标量化 | `#00FF88` | 10 | plugin-target |
-| `cost` | 成本盈亏 | `#FF6600` | 20 | plugin-cost |
-| `marketing` | 节日营销 | `#AA55FF` | 30 | plugin-marketing |
-| `prompt` | 提示词库 | `#3399FF` | 40 | plugin-prompt |
-| `monitor` | 监控中心 | `#00d4ff` | 50 | plugin-monitor |
-| `ops` | 运维管理 | `#FF6600` | 60 | plugin-ops |
-| `ai` | AI智能 | `#AA55FF` | 70 | plugin-ai |
-| `dev` | 开发工具 | `#E8E8E8` | 80 | plugin-dev |
-| `admin` | 系统管理 | `#FFDD00` | 90 | plugin-admin |
-| `business` | 业务管理 | `#06b6d4` | 95 | plugin-business |
-| `llm` | LLM桥接 | `#8b5cf6` | 96 | plugin-llm |
+| id          | name      | color     | order | 包路径           |
+| ----------- | --------- | --------- | ----- | ---------------- |
+| `ai-family` | AI Family | `#00FF88` | 5     | plugin-ai-family |
+| `target`    | 目标量化  | `#00FF88` | 10    | plugin-target    |
+| `cost`      | 成本盈亏  | `#FF6600` | 20    | plugin-cost      |
+| `marketing` | 节日营销  | `#AA55FF` | 30    | plugin-marketing |
+| `prompt`    | 提示词库  | `#3399FF` | 40    | plugin-prompt    |
+| `monitor`   | 监控中心  | `#00d4ff` | 50    | plugin-monitor   |
+| `ops`       | 运维管理  | `#FF6600` | 60    | plugin-ops       |
+| `ai`        | AI智能    | `#AA55FF` | 70    | plugin-ai        |
+| `dev`       | 开发工具  | `#E8E8E8` | 80    | plugin-dev       |
+| `admin`     | 系统管理  | `#FFDD00` | 90    | plugin-admin     |
+| `business`  | 业务管理  | `#06b6d4` | 95    | plugin-business  |
+| `llm`       | LLM桥接   | `#8b5cf6` | 96    | plugin-llm       |
 
 ---
 
@@ -264,10 +264,10 @@ storage.clear();
 
 ### 7.1 主题常量
 
-| 主题 | 常量 | 底色 | 主色 | 适用场景 |
-| ---- | ---- | ---- | ---- | ---- |
-| 现代深空 | `THEME_MODERN` | `#040814` | `#00d4ff` | AI Family、监控、运维 |
-| 古文化鎏金 | `THEME_ANCIENT` | `#1E180E` | `#C9A96E` | 古风场景备用主题 |
+| 主题       | 常量            | 底色      | 主色      | 适用场景              |
+| ---------- | --------------- | --------- | --------- | --------------------- |
+| 现代深空   | `THEME_MODERN`  | `#040814` | `#00d4ff` | AI Family、监控、运维 |
+| 古文化鎏金 | `THEME_ANCIENT` | `#1E180E` | `#C9A96E` | 古风场景备用主题      |
 
 ### 7.2 主题切换
 
@@ -303,16 +303,16 @@ const theme = getTheme();
 
 ### 8.2 八位家人 ID
 
-| 家人名 | ID | 角色 | 主题色 |
-| ---- | ---- | ---- | ---- |
-| 千航·引路人 | `qianhang` | 自然语言导航 | `#8b5cf6` |
-| 思辨·智库 | `thinker` | 数据洞察分析 | `#06b6d4` |
-| 预见·先知 | `prophet` | 趋势预测 | `#10b981` |
-| 千里·伯乐 | `bole` | 个性化推荐 | `#f59e0b` |
-| 元启·天枢 | `tianshu` | 全局调度 | `#ec4899` |
-| 守望·哨兵 | `guardian` | 安全响应 | `#ef4444` |
-| 方圆·宗师 | `grandmaster` | 代码审查 | `#6366f1` |
-| 语枢·万物 | `grace` | 创意生成 | `#14b8a6` |
+| 家人名      | ID            | 角色         | 主题色    |
+| ----------- | ------------- | ------------ | --------- |
+| 千航·引路人 | `qianhang`    | 自然语言导航 | `#8b5cf6` |
+| 思辨·智库   | `thinker`     | 数据洞察分析 | `#06b6d4` |
+| 预见·先知   | `prophet`     | 趋势预测     | `#10b981` |
+| 千里·伯乐   | `bole`        | 个性化推荐   | `#f59e0b` |
+| 元启·天枢   | `tianshu`     | 全局调度     | `#ec4899` |
+| 守望·哨兵   | `guardian`    | 安全响应     | `#ef4444` |
+| 方圆·宗师   | `grandmaster` | 代码审查     | `#6366f1` |
+| 语枢·万物   | `grace`       | 创意生成     | `#14b8a6` |
 
 ### 8.3 FamilySkill 契约
 
@@ -325,7 +325,7 @@ const mySkill = defineSkill(
     id: "my-skill",
     name: "示例技能",
     description: "技能描述",
-    family: "grandmaster",        // 归属家人
+    family: "grandmaster", // 归属家人
     version: "1.0.0",
     tags: ["analysis"],
   },
@@ -336,7 +336,7 @@ const mySkill = defineSkill(
   // 可选：输入验证
   async (input) => {
     return input !== null;
-  }
+  },
 );
 ```
 
@@ -369,12 +369,12 @@ const mySkill = defineSkill(
 
 ### 10.1 渲染层安全（预览沙箱）
 
-| 层 | 机制 | 位置 |
-| ---- | ------ | ------ |
-| 沙箱隔离 | 预览 iframe 一律 `allow-scripts allow-popups allow-forms allow-modals`，**永不组合 allow-same-origin**（组合即沙箱失效：可窃 localStorage 凭据 + 同源调用后端） | `ide/RealtimePreviewPanel.tsx` |
-| 内容净化 | Markdown：代码块占位符抽离 → 整体 escapeHtml → 语法映射 → 回填；SVG：DOMPurify svg profile；HTML：白名单不含 script/iframe；链接/图片 URL 过协议白名单（http/https/mailto + data:image 白名单） | `ide/PreviewEngine.ts`、`ide/services/Sanitizer.ts` |
-| CDN 供应链 | 外链脚本锁定确切版本 + `integrity`（SRI sha384）+ `crossorigin="anonymous"` | `ide/PreviewEngine.ts` |
-| 凭据存储 | LLM API Key 主通道密文化：AES-GCM 密文（`yyc3_llm_keyenc_*`）+ 内存缓存 + 模块加载预热 + 请求入口 await 兜底 + 旧明文键自动迁移 | `ide/LLMService.ts` |
+| 层         | 机制                                                                                                                                                                                            | 位置                                                |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 沙箱隔离   | 预览 iframe 一律 `allow-scripts allow-popups allow-forms allow-modals`，**永不组合 allow-same-origin**（组合即沙箱失效：可窃 localStorage 凭据 + 同源调用后端）                                 | `ide/RealtimePreviewPanel.tsx`                      |
+| 内容净化   | Markdown：代码块占位符抽离 → 整体 escapeHtml → 语法映射 → 回填；SVG：DOMPurify svg profile；HTML：白名单不含 script/iframe；链接/图片 URL 过协议白名单（http/https/mailto + data:image 白名单） | `ide/PreviewEngine.ts`、`ide/services/Sanitizer.ts` |
+| CDN 供应链 | 外链脚本锁定确切版本 + `integrity`（SRI sha384）+ `crossorigin="anonymous"`                                                                                                                     | `ide/PreviewEngine.ts`                              |
+| 凭据存储   | LLM API Key 主通道密文化：AES-GCM 密文（`yyc3_llm_keyenc_*`）+ 内存缓存 + 模块加载预热 + 请求入口 await 兜底 + 旧明文键自动迁移                                                                 | `ide/LLMService.ts`                                 |
 
 ### 10.2 桌面层安全（Electron IPC）
 
@@ -395,12 +395,12 @@ FILE_WRITE   → 100MB 上限
 
 ### 10.3 部署层安全（server.mjs / nginx）
 
-| 项 | 默认值 | 放开方式 |
-| ---- | -------- | ---------- |
-| 监听地址 | `127.0.0.1`（原 0.0.0.0） | 显式 `HOST=0.0.0.0`（自担风险） |
-| CORS | 白名单制，默认同源零 CORS（原 `*`） | `CORS_ALLOW_ORIGINS=https://a,https://b` |
-| Ollama 代理方法 | 仅 GET/POST（原含 DELETE） | — |
-| 管理端点 delete/pull/push/copy | 403 封禁 | `OLLAMA_PROXY_ALLOW_ADMIN=1` |
+| 项                             | 默认值                              | 放开方式                                 |
+| ------------------------------ | ----------------------------------- | ---------------------------------------- |
+| 监听地址                       | `127.0.0.1`（原 0.0.0.0）           | 显式 `HOST=0.0.0.0`（自担风险）          |
+| CORS                           | 白名单制，默认同源零 CORS（原 `*`） | `CORS_ALLOW_ORIGINS=https://a,https://b` |
+| Ollama 代理方法                | 仅 GET/POST（原含 DELETE）          | —                                        |
+| 管理端点 delete/pull/push/copy | 403 封禁                            | `OLLAMA_PROXY_ALLOW_ADMIN=1`             |
 
 ### 10.4 权限模型（路由守卫）
 
@@ -425,8 +425,8 @@ Ghost 模式: 本地调试全权限通道（登录页显式开启，保留）
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                          | 作者      |
+| ------ | ---------- | --------------------------------------------------------------------------------- | --------- |
 | v1.3.0 | 2026-11-01 | 统一标头标尾 · 品牌标识统一为 YYC³ · 排版与语法规范化 · 时间基准统一为 2026-11-01 | YYC³ Team |
 
 ---

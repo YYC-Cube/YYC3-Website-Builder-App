@@ -41,13 +41,13 @@ phase: development
 
 项目 `tsconfig.json` 已开启 `strict: true`，以下为强制要求：
 
-| 规则 | 要求 |
-| ---- | ---- |
-| `noImplicitAny` | ✅ 禁止隐式 any |
-| `strictNullChecks` | ✅ 必须显式处理 null/undefined |
-| `strictFunctionTypes` | ✅ 函数类型严格检查 |
-| `noUnusedLocals` | ✅ 禁止未使用的局部变量 |
-| `noUnusedParameters` | ✅ 禁止未使用的参数 |
+| 规则                  | 要求                           |
+| --------------------- | ------------------------------ |
+| `noImplicitAny`       | ✅ 禁止隐式 any                |
+| `strictNullChecks`    | ✅ 必须显式处理 null/undefined |
+| `strictFunctionTypes` | ✅ 函数类型严格检查            |
+| `noUnusedLocals`      | ✅ 禁止未使用的局部变量        |
+| `noUnusedParameters`  | ✅ 禁止未使用的参数            |
 
 ### 1.2 类型定义规范
 
@@ -67,7 +67,9 @@ export const CITY_TIER_COEFFICIENTS = {
 } as const;
 
 // ❌ 错误：使用 enum（项目统一使用联合类型）
-enum CityTier { TIER_1 = "tier-1" }
+enum CityTier {
+  TIER_1 = "tier-1",
+}
 ```
 
 ### 1.3 数字精度处理
@@ -105,16 +107,16 @@ const result = a * b * c;
 
 ### 2.2 必填字段
 
-| 字段 | 说明 | 示例 |
-| ---- | ---- | ---- |
-| `file` | 文件名 | `target-engine.ts` |
-| `description` | 一句话描述（≤50字） | `目标量化核心计算引擎` |
-| `author` | 作者 | `YYC³ Team` |
-| `version` | 语义化版本 | `v1.0.0` |
-| `created` | 创建日期 | `2026-11-01` |
-| `updated` | 更新日期 | `2026-11-01` |
-| `status` | 状态 | `active` |
-| `tags` | 2-4个标签 | `[engine],[calculation]` |
+| 字段          | 说明                | 示例                     |
+| ------------- | ------------------- | ------------------------ |
+| `file`        | 文件名              | `target-engine.ts`       |
+| `description` | 一句话描述（≤50字） | `目标量化核心计算引擎`   |
+| `author`      | 作者                | `YYC³ Team`              |
+| `version`     | 语义化版本          | `v1.0.0`                 |
+| `created`     | 创建日期            | `2026-11-01`             |
+| `updated`     | 更新日期            | `2026-11-01`             |
+| `status`      | 状态                | `active`                 |
+| `tags`        | 2-4个标签           | `[engine],[calculation]` |
 
 ---
 
@@ -122,37 +124,37 @@ const result = a * b * c;
 
 ### 3.1 文件命名
 
-| 对象 | 规范 | 示例 |
-| ---- | ---- | ---- |
-| 组件文件 | PascalCase.tsx | `Dashboard.tsx`, `MonitorPage.tsx` |
-| 引擎文件 | kebab-case-engine.ts | `target-engine.ts`, `cost-engine.ts` |
-| 类型文件 | types.ts | `types.ts` |
-| 注册文件 | register.ts | `register.ts` |
-| 测试文件 | {name}.test.ts | `target-engine.test.ts` |
-| 常量数据 | kebab-case.ts | `festivals.ts`, `business-prompts.ts` |
+| 对象     | 规范                 | 示例                                  |
+| -------- | -------------------- | ------------------------------------- |
+| 组件文件 | PascalCase.tsx       | `Dashboard.tsx`, `MonitorPage.tsx`    |
+| 引擎文件 | kebab-case-engine.ts | `target-engine.ts`, `cost-engine.ts`  |
+| 类型文件 | types.ts             | `types.ts`                            |
+| 注册文件 | register.ts          | `register.ts`                         |
+| 测试文件 | {name}.test.ts       | `target-engine.test.ts`               |
+| 常量数据 | kebab-case.ts        | `festivals.ts`, `business-prompts.ts` |
 
 ### 3.2 组件命名模式
 
-| 模式 | 示例 | 说明 |
-| ---- | ---- | ---- |
-| PascalCase 功能名 | `Dashboard`, `MonitorPage` | 页面组件 |
-| XxxPage | `FamilyHomePage`, `MonitorPage` | 完整页面 |
-| XxxCard | `AgentCard`, `FamilyCard` | 卡片组件 |
-| XxxBar | `ProgressStepBar`, `PersonaBar` | 条状组件 |
-| XxxModal | `CreateRuleModal` | 弹窗组件 |
-| XxxEngine | `TargetEngine`, `CostEngine` | 引擎对象 |
+| 模式              | 示例                            | 说明     |
+| ----------------- | ------------------------------- | -------- |
+| PascalCase 功能名 | `Dashboard`, `MonitorPage`      | 页面组件 |
+| XxxPage           | `FamilyHomePage`, `MonitorPage` | 完整页面 |
+| XxxCard           | `AgentCard`, `FamilyCard`       | 卡片组件 |
+| XxxBar            | `ProgressStepBar`, `PersonaBar` | 条状组件 |
+| XxxModal          | `CreateRuleModal`               | 弹窗组件 |
+| XxxEngine         | `TargetEngine`, `CostEngine`    | 引擎对象 |
 
 ### 3.3 函数命名
 
-| 类型 | 规范 | 示例 |
-| ---- | ---- | ---- |
-| 计算函数 | camelCase 动词开头 | `calc()`, `forecastRevenue()` |
-| 拆分函数 | `split*` | `splitPhases()`, `splitMonthly()` |
-| 校验函数 | `validate*` | `validate()`, `validateParams()` |
-| 转换函数 | `XToY` | `lunarToSolar()`, `solarToLunar()` |
-| 获取函数 | `get*` | `getFestivalStage()`, `getWeekday()` |
-| 筛选函数 | `filter*` | `filterByStage()`, `filterByType()` |
-| 构建/生成 | `build*` | `buildFestivalCalendar()` |
+| 类型      | 规范               | 示例                                 |
+| --------- | ------------------ | ------------------------------------ |
+| 计算函数  | camelCase 动词开头 | `calc()`, `forecastRevenue()`        |
+| 拆分函数  | `split*`           | `splitPhases()`, `splitMonthly()`    |
+| 校验函数  | `validate*`        | `validate()`, `validateParams()`     |
+| 转换函数  | `XToY`             | `lunarToSolar()`, `solarToLunar()`   |
+| 获取函数  | `get*`             | `getFestivalStage()`, `getWeekday()` |
+| 筛选函数  | `filter*`          | `filterByStage()`, `filterByType()`  |
+| 构建/生成 | `build*`           | `buildFestivalCalendar()`            |
 
 ### 3.4 变量命名
 
@@ -221,12 +223,12 @@ useEffect(() => {
 
 ### 5.1 纯函数要求
 
-| 规则 | 说明 |
-| ---- | ---- |
-| 无副作用 | 不修改入参，不依赖外部可变状态 |
-| 确定性 | 相同输入永远产生相同输出 |
-| 可测试性 | 无需 mock 即可单元测试 |
-| 零 UI 依赖 | 引擎不 import 任何 React 组件 |
+| 规则       | 说明                           |
+| ---------- | ------------------------------ |
+| 无副作用   | 不修改入参，不依赖外部可变状态 |
+| 确定性     | 相同输入永远产生相同输出       |
+| 可测试性   | 无需 mock 即可单元测试         |
+| 零 UI 依赖 | 引擎不 import 任何 React 组件  |
 
 ### 5.2 精度规范
 
@@ -235,7 +237,7 @@ useEffect(() => {
 const revenue = Number((base * coefficient).toFixed(2));
 
 // 百分比：保留 1 位小数
-const margin = Number((profit / revenue * 100).toFixed(1));
+const margin = Number(((profit / revenue) * 100).toFixed(1));
 
 // 倍数：保留 3 位小数
 const multiplier = Number((target / base).toFixed(3));
@@ -298,8 +300,8 @@ git commit -m "test: plugin-cost 成本引擎30个测试全绿"
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                          | 作者      |
+| ------ | ---------- | --------------------------------------------------------------------------------- | --------- |
 | v1.1.0 | 2026-11-01 | 统一标头标尾 · 品牌标识统一为 YYC³ · 排版与语法规范化 · 时间基准统一为 2026-11-01 | YYC³ Team |
 
 ---

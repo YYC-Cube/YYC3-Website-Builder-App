@@ -78,13 +78,13 @@ complexity: intermediate
 
 ### 核心价值主张
 
-| 维度       | 价值主张                                   | 实现方式                              |
-| ---------- | ------------------------------------------ | ------------------------------------- |
-| **时间维** | 快速反馈，早期发现问题                      | 静态分析工具集成，CI/CD 自动触发      |
-| **空间维** | 全量覆盖，无死角扫描                        | 多工具协同，多维度交叉验证            |
-| **属性维** | 高质量交付，零容忍原则                      | 严格阈值设置，自动化阻断机制          |
-| **事件维** | 实时监控，变更即时响应                      | Git Hook 触发，PR 自动检查            |
-| **关联维** | 依赖追踪，影响范围分析                      | 模块依赖图，变更传播路径              |
+| 维度       | 价值主张               | 实现方式                         |
+| ---------- | ---------------------- | -------------------------------- |
+| **时间维** | 快速反馈，早期发现问题 | 静态分析工具集成，CI/CD 自动触发 |
+| **空间维** | 全量覆盖，无死角扫描   | 多工具协同，多维度交叉验证       |
+| **属性维** | 高质量交付，零容忍原则 | 严格阈值设置，自动化阻断机制     |
+| **事件维** | 实时监控，变更即时响应 | Git Hook 触发，PR 自动检查       |
+| **关联维** | 依赖追踪，影响范围分析 | 模块依赖图，变更传播路径         |
 
 ### 五高架构映射
 
@@ -131,13 +131,13 @@ complexity: intermediate
 
 #### 度量指标
 
-| 指标名称                | 目标值    | 计算方式                                    | 优先级 |
-| ----------------------- | --------- | ------------------------------------------- | ------ |
-| 类型检查响应时间        | < 30s     | `pnpm tsc --noEmit` 执行时间                | P0     |
-| ESLint 扫描时间         | < 60s     | `pnpm lint` 执行时间                        | P0     |
-| PR 检查反馈延迟         | < 5min    | 从提交到结果返回的时间                      | P0     |
-| 本地开发热更新检查延迟  | < 2s      | 文件保存到错误提示的时间                    | P1     |
-| CI/CD Pipeline 总耗时   | < 10min   | 完整检查流程总时间                          | P1     |
+| 指标名称               | 目标值  | 计算方式                     | 优先级 |
+| ---------------------- | ------- | ---------------------------- | ------ |
+| 类型检查响应时间       | < 30s   | `pnpm tsc --noEmit` 执行时间 | P0     |
+| ESLint 扫描时间        | < 60s   | `pnpm lint` 执行时间         | P0     |
+| PR 检查反馈延迟        | < 5min  | 从提交到结果返回的时间       | P0     |
+| 本地开发热更新检查延迟 | < 2s    | 文件保存到错误提示的时间     | P1     |
+| CI/CD Pipeline 总耗时  | < 10min | 完整检查流程总时间           | P1     |
 
 #### 优化策略
 
@@ -186,17 +186,17 @@ complexity: intermediate
 
 #### 属性指标体系
 
-| 属性类别       | 具体指标                   | 目标值   | 权重   |
-| -------------- | -------------------------- | -------- | ------ |
-| **类型安全性**  | any 类型使用率             | < 5%     | 20%    |
-|                | 类型推断准确率             | > 95%    | 15%    |
-|                | 显式类型声明率             | > 90%    | 10%    |
-| **规范性**      | ESLint 错误数              | 0        | 15%    |
-|                | ESLint 警告数              | < 10     | 10%    |
-|                | 代码风格一致性             | 100%     | 10%    |
-| **可维护性**    | JSDoc 文档覆盖率           | > 90%    | 10%    |
-|                | 函数复杂度（圈复杂度）     | < 10     | 5%     |
-|                | 文件行数限制               | < 300    | 5%    |
+| 属性类别       | 具体指标               | 目标值 | 权重 |
+| -------------- | ---------------------- | ------ | ---- |
+| **类型安全性** | any 类型使用率         | < 5%   | 20%  |
+|                | 类型推断准确率         | > 95%  | 15%  |
+|                | 显式类型声明率         | > 90%  | 10%  |
+| **规范性**     | ESLint 错误数          | 0      | 15%  |
+|                | ESLint 警告数          | < 10   | 10%  |
+|                | 代码风格一致性         | 100%   | 10%  |
+| **可维护性**   | JSDoc 文档覆盖率       | > 90%  | 10%  |
+|                | 函数复杂度（圈复杂度） | < 10   | 5%   |
+|                | 文件行数限制           | < 300  | 5%   |
 
 ### 事件维度评估
 
@@ -204,14 +204,14 @@ complexity: intermediate
 
 #### 事件处理矩阵
 
-| 事件类型               | 触发条件                 | 处理动作                       | 响应时间 |
-| ---------------------- | ------------------------ | ------------------------------ | -------- |
-| 文件保存               | 开发者编辑并保存         | 增量类型检查 + ESLint          | < 2s     |
-| Git 提交               | git commit               | pre-commit hook 全量检查       | < 30s    |
-| PR 创建                | GitHub/GitLab PR         | CI/CD Pipeline 完整检查        | < 5min   |
-| PR 更新                | push 到 PR 分支          | 增量检查 + 变更文件全量检查    | < 3min   |
-| 定时任务               | Cron Schedule            | 全量扫描 + 报告生成            | < 10min  |
-| 手动触发               | pnpm check:quality       | 手动执行完整检查流程           | 即时     |
+| 事件类型 | 触发条件           | 处理动作                    | 响应时间 |
+| -------- | ------------------ | --------------------------- | -------- |
+| 文件保存 | 开发者编辑并保存   | 增量类型检查 + ESLint       | < 2s     |
+| Git 提交 | git commit         | pre-commit hook 全量检查    | < 30s    |
+| PR 创建  | GitHub/GitLab PR   | CI/CD Pipeline 完整检查     | < 5min   |
+| PR 更新  | push 到 PR 分支    | 增量检查 + 变更文件全量检查 | < 3min   |
+| 定时任务 | Cron Schedule      | 全量扫描 + 报告生成         | < 10min  |
+| 手动触发 | pnpm check:quality | 手动执行完整检查流程        | 即时     |
 
 ### 关联维度评估
 
@@ -284,10 +284,9 @@ interface ApiResponse<T> {
   message: string;
 }
 
-async function fetchApi<T>(
-  url: string,
-  options?: RequestInit
-): Promise<ApiResponse<T>> { /* ... */ }
+async function fetchApi<T>(url: string, options?: RequestInit): Promise<ApiResponse<T>> {
+  /* ... */
+}
 
 // ❌ 错误示例：类型断言过度使用
 const user = unknownData as User; // 不安全的类型断言
@@ -312,41 +311,41 @@ const user = unknownData as User; // 不安全的类型断言
 // .eslintrc.js 核心配置示例
 module.exports = {
   extends: [
-    'eslint:recommended',
-    'plugin:@typescript-eslint/recommended',
-    'plugin:react/recommended',
-    'plugin:react-hooks/recommended',
-    'prettier', // 与 Prettier 集成
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "prettier", // 与 Prettier 集成
   ],
   rules: {
     // 错误级别规则（必须通过）
-    '@typescript-eslint/no-unused-vars': 'error',
-    '@typescript-eslint/no-explicit-any': 'warn',
-    'react-hooks/exhaustive-deps': 'error',
-    'no-console': ['warn', { allow: ['warn', 'error'] }],
+    "@typescript-eslint/no-unused-vars": "error",
+    "@typescript-eslint/no-explicit-any": "warn",
+    "react-hooks/exhaustive-deps": "error",
+    "no-console": ["warn", { allow: ["warn", "error"] }],
 
     // 警告级别规则（建议修复）
-    '@typescript-eslint/explicit-function-return-type': 'warn',
-    'react/react-in-jsx-scope': 'off', // React 17+ 不需要
+    "@typescript-eslint/explicit-function-return-type": "warn",
+    "react/react-in-jsx-scope": "off", // React 17+ 不需要
   },
 };
 ```
 
 #### 2.2 检查维度
 
-| 维度           | 规则类别                     | 目标状态   | 说明                       |
-| -------------- | ---------------------------- | ---------- | -------------------------- |
-| **代码质量**   | no-unused-vars               | 0 errors   | 未使用的变量               |
-|                | no-duplicate-imports         | 0 errors   | 重复导入                   |
-|                | no-undef                     | 0 errors   | 未定义变量                 |
-| **React 规范** | react-hooks/rules-of-hooks    | 0 errors   | Hooks 使用规则             |
-|                | react-hooks/exhaustive-deps  | 0 errors   | useEffect 依赖完整性       |
-|                | react/no-unescaped-entities   | 0 errors   | JSX 实体转义               |
-| **TypeScript** | @typescript-eslint/no-explicit-any | < 5 warnings | any 类型使用限制     |
-|                | @typescript-eslint/strict-null-checks | enabled | 严格空值检查          |
-| **代码风格**   | indent                       | consistent | 缩进一致性                 |
-|                | quotes                       | consistent | 引号一致性                 |
-|                | semi                         | consistent | 分号使用一致性             |
+| 维度           | 规则类别                              | 目标状态     | 说明                 |
+| -------------- | ------------------------------------- | ------------ | -------------------- |
+| **代码质量**   | no-unused-vars                        | 0 errors     | 未使用的变量         |
+|                | no-duplicate-imports                  | 0 errors     | 重复导入             |
+|                | no-undef                              | 0 errors     | 未定义变量           |
+| **React 规范** | react-hooks/rules-of-hooks            | 0 errors     | Hooks 使用规则       |
+|                | react-hooks/exhaustive-deps           | 0 errors     | useEffect 依赖完整性 |
+|                | react/no-unescaped-entities           | 0 errors     | JSX 实体转义         |
+| **TypeScript** | @typescript-eslint/no-explicit-any    | < 5 warnings | any 类型使用限制     |
+|                | @typescript-eslint/strict-null-checks | enabled      | 严格空值检查         |
+| **代码风格**   | indent                                | consistent   | 缩进一致性           |
+|                | quotes                                | consistent   | 引号一致性           |
+|                | semi                                  | consistent   | 分号使用一致性       |
 
 ### 3. React Console 警告检查
 
@@ -354,14 +353,16 @@ module.exports = {
 
 ```tsx
 // ❌ 警告 1：缺少 key 属性
-{items.map(item => (
-  <div>{item.name}</div> // Warning: Each child in a list should have a unique "key" prop
-))}
+{
+  items.map((item) => (
+    <div>{item.name}</div> // Warning: Each child in a list should have a unique "key" prop
+  ));
+}
 
 // ✅ 解决方案
-{items.map(item => (
-  <div key={item.id}>{item.name}</div>
-))}
+{
+  items.map((item) => <div key={item.id}>{item.name}</div>);
+}
 
 // ❌ 警告 2：useEffect 依赖项不完整
 useEffect(() => {
@@ -389,7 +390,7 @@ useEffect(() => {
 
 #### 4.1 文档规范示例
 
-```typescript
+````typescript
 /**
  * 获取用户信息
  * @description 根据 ID 获取用户详细信息，包括基本信息和权限数据
@@ -407,54 +408,54 @@ useEffect(() => {
  */
 export async function getUser(
   userId: string,
-  options?: { includePermissions?: boolean }
+  options?: { includePermissions?: boolean },
 ): Promise<User> {
   // 实现...
 }
-```
+````
 
 #### 4.2 覆盖率要求
 
-| 文件类型         | 文档覆盖率要求 | 必须文档化的内容             |
-| ---------------- | -------------- | ---------------------------- |
-| 公共 API 函数    | 100%           | 参数、返回值、异常、示例     |
-| 导出的接口/类型  | 100%           | 属性说明、使用场景           |
-| 组件 Props       | 100%           | 每个 prop 的类型和用途       |
-| 工具函数         | > 90%          | 功能描述、参数、返回值       |
-| 内部函数         | > 80%          | 复杂逻辑说明                 |
-| 常量和枚举       | > 70%          | 用途说明                     |
+| 文件类型        | 文档覆盖率要求 | 必须文档化的内容         |
+| --------------- | -------------- | ------------------------ |
+| 公共 API 函数   | 100%           | 参数、返回值、异常、示例 |
+| 导出的接口/类型 | 100%           | 属性说明、使用场景       |
+| 组件 Props      | 100%           | 每个 prop 的类型和用途   |
+| 工具函数        | > 90%          | 功能描述、参数、返回值   |
+| 内部函数        | > 80%          | 复杂逻辑说明             |
+| 常量和枚举      | > 70%          | 用途说明                 |
 
 ### 5. 代码规范统一性
 
 #### 5.1 命名规范
 
-| 类别           | 规范           | 示例                          |
-| -------------- | -------------- | ----------------------------- |
-| 变量/常量      | camelCase      | `userName`, `MAX_RETRY_COUNT` |
-| 函数           | camelCase      | `getUserData()`               |
-| 类/组件        | PascalCase     | `UserService`, `UserProfile`  |
-| 接口/类型      | PascalCase     | `IUserConfig`, `ApiResponse`  |
-| 枚举           | PascalCase     | `UserRole`                    |
-| 文件名         | kebab-case     | `user-service.ts`             |
-| CSS 类名       | kebab-case     | `user-profile-card`           |
+| 类别      | 规范       | 示例                          |
+| --------- | ---------- | ----------------------------- |
+| 变量/常量 | camelCase  | `userName`, `MAX_RETRY_COUNT` |
+| 函数      | camelCase  | `getUserData()`               |
+| 类/组件   | PascalCase | `UserService`, `UserProfile`  |
+| 接口/类型 | PascalCase | `IUserConfig`, `ApiResponse`  |
+| 枚举      | PascalCase | `UserRole`                    |
+| 文件名    | kebab-case | `user-service.ts`             |
+| CSS 类名  | kebab-case | `user-profile-card`           |
 
 #### 5.2 导入导出规范
 
 ```typescript
 // ✅ 正确导入顺序
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { getUser } from '@/lib/api';
-import { UserCard } from '@/components/UserCard';
-import type { User } from '@/types';
-import './styles.css';
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { getUser } from "@/lib/api";
+import { UserCard } from "@/components/UserCard";
+import type { User } from "@/types";
+import "./styles.css";
 
 // ❌ 错误示例：导入顺序混乱
-import { UserCard } from '@/components/UserCard';
-import React from 'react';
-import type { User } from '@/types';
-import { getUser } from '@/lib/api';
-import { useRouter } from 'next/navigation';
+import { UserCard } from "@/components/UserCard";
+import React from "react";
+import type { User } from "@/types";
+import { getUser } from "@/lib/api";
+import { useRouter } from "next/navigation";
 ```
 
 ### 6. 代码质量优化
@@ -483,12 +484,12 @@ npx ts-prune
 
 ```typescript
 // ❌ 错误示例：硬编码的配置值
-const API_URL = 'https://api.example.com/v1';
+const API_URL = "https://api.example.com/v1";
 const TIMEOUT = 5000;
 
 // ✅ 正确示例：使用环境变量
 const API_URL = process.env.NEXT_PUBLIC_API_URL!;
-const TIMEOUT = parseInt(process.env.TIMEOUT_MS || '5000', 10);
+const TIMEOUT = parseInt(process.env.TIMEOUT_MS || "5000", 10);
 ```
 
 ---
@@ -572,13 +573,13 @@ pnpm tsc --noEmit --incremental
 
 **常见错误类型及解决方案**：
 
-| 错误类型                     | 示例错误信息                          | 解决方案                          |
-| ---------------------------- | ------------------------------------- | --------------------------------- |
-| TS2307                       | Cannot find module 'xxx'              | 安装依赖或检查路径别名配置         |
-| TS2322                       | Type 'string' is not assignable to... | 添加类型断言或修正类型定义         |
-| TS2532                       | Object is possibly 'undefined'        | 添加可选链或空值检查               |
-| TS7006                       | Parameter 'xxx' implicitly has an... | 添加显式类型声明                   |
-| TS2688                       | Cannot find name 'xxx'                | 导入缺失的类型或添加类型声明文件   |
+| 错误类型 | 示例错误信息                          | 解决方案                         |
+| -------- | ------------------------------------- | -------------------------------- |
+| TS2307   | Cannot find module 'xxx'              | 安装依赖或检查路径别名配置       |
+| TS2322   | Type 'string' is not assignable to... | 添加类型断言或修正类型定义       |
+| TS2532   | Object is possibly 'undefined'        | 添加可选链或空值检查             |
+| TS7006   | Parameter 'xxx' implicitly has an...  | 添加显式类型声明                 |
+| TS2688   | Cannot find name 'xxx'                | 导入缺失的类型或添加类型声明文件 |
 
 #### Step 3: ESLint 规则检查
 
@@ -643,18 +644,18 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ### 总体验收标准
 
-| 标准编号 | 验收项                    | 目标值       | 优先级 | 是否通过 |
-| -------- | ------------------------- | ------------ | ------ | -------- |
-| STD-01   | TypeScript 编译错误数     | 0            | P0     | □       |
-| STD-02   | ESLint 错误数             | 0            | P0     | □       |
-| STD-03   | ESLint 警告数             | < 10         | P1     | □       |
-| STD-04   | React Console 警告数      | 0            | P0     | □       |
-| STD-05   | JSDoc 文档覆盖率          | > 90%        | P1     | □       |
-| STD-06   | any 类型使用率            | < 5%         | P1     | □       |
-| STD-07   | 循环依赖数量              | 0            | P0     | □       |
-| STD-08   | 死代码/未使用导出数       | 0            | P1     | □       |
-| STD-09   | 硬编码配置值数量          | 0            | P1     | □       |
-| STD-10   | 代码命名规范符合率        | 100%         | P1     | □       |
+| 标准编号 | 验收项                | 目标值 | 优先级 | 是否通过 |
+| -------- | --------------------- | ------ | ------ | -------- |
+| STD-01   | TypeScript 编译错误数 | 0      | P0     | □        |
+| STD-02   | ESLint 错误数         | 0      | P0     | □        |
+| STD-03   | ESLint 警告数         | < 10   | P1     | □        |
+| STD-04   | React Console 警告数  | 0      | P0     | □        |
+| STD-05   | JSDoc 文档覆盖率      | > 90%  | P1     | □        |
+| STD-06   | any 类型使用率        | < 5%   | P1     | □        |
+| STD-07   | 循环依赖数量          | 0      | P0     | □        |
+| STD-08   | 死代码/未使用导出数   | 0      | P1     | □        |
+| STD-09   | 硬编码配置值数量      | 0      | P1     | □        |
+| STD-10   | 代码命名规范符合率    | 100%   | P1     | □        |
 
 ### 分级验收准则
 
@@ -715,28 +716,28 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ## 📋 报告概要
 
-| 属性           | 值                                      |
-| -------------- | --------------------------------------- |
-| **报告编号**   | RPT-CODE-QA-{YYYYMMDD}-{SEQUENCE}       |
-| **项目名称**   | {PROJECT_NAME}                          |
-| **报告日期**   | {YYYY-MM-DD HH:MM}                      |
-| **验收阶段**   | 第一阶段：代码语法测试核验                 |
-| **验收人**     | {REVIEWER_NAME}                         |
-| **Git Commit** | {COMMIT_HASH}                           |
-| **分支名称**   | {BRANCH_NAME}                           |
+| 属性           | 值                                |
+| -------------- | --------------------------------- |
+| **报告编号**   | RPT-CODE-QA-{YYYYMMDD}-{SEQUENCE} |
+| **项目名称**   | {PROJECT_NAME}                    |
+| **报告日期**   | {YYYY-MM-DD HH:MM}                |
+| **验收阶段**   | 第一阶段：代码语法测试核验        |
+| **验收人**     | {REVIEWER_NAME}                   |
+| **Git Commit** | {COMMIT_HASH}                     |
+| **分支名称**   | {BRANCH_NAME}                     |
 
 ---
 
 ## 📊 总体评分
 
-| 维度           | 得分   | 满分   | 通过率 | 状态   |
-| -------------- | ------ | ------ | ------ | ------ |
-| **TypeScript** | XX/100 | 100    | XX%    | ✅/❌  |
-| **ESLint**     | XX/100 | 100    | XX%    | ✅/❌  |
-| **React**      | XX/100 | 100    | XX%    | ✅/❌  |
-| **JSDoc**      | XX/100 | 100    | XX%    | ✅/❌  |
-| **代码质量**   | XX/100 | 100    | XX%    | ✅/❌  |
-| **综合得分**   | XX/100 | 100    | XX%    | ✅/❌  |
+| 维度           | 得分   | 满分 | 通过率 | 状态  |
+| -------------- | ------ | ---- | ------ | ----- |
+| **TypeScript** | XX/100 | 100  | XX%    | ✅/❌ |
+| **ESLint**     | XX/100 | 100  | XX%    | ✅/❌ |
+| **React**      | XX/100 | 100  | XX%    | ✅/❌ |
+| **JSDoc**      | XX/100 | 100  | XX%    | ✅/❌ |
+| **代码质量**   | XX/100 | 100  | XX%    | ✅/❌ |
+| **综合得分**   | XX/100 | 100  | XX%    | ✅/❌ |
 
 ### 评级标准
 
@@ -757,17 +758,17 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 #### 错误统计
 
-| 错误类型     | 数量   | 占比   | 严重程度 |
-| ------------ | ------ | ------ | -------- |
-| TS2307       | X      | XX%    | High     |
-| TS2322       | X      | XX%    | Medium   |
-| 其他         | X      | XX%    | Low      |
+| 错误类型 | 数量 | 占比 | 严重程度 |
+| -------- | ---- | ---- | -------- |
+| TS2307   | X    | XX%  | High     |
+| TS2322   | X    | XX%  | Medium   |
+| 其他     | X    | XX%  | Low      |
 
 #### Top 10 错误详情
 
-| 序号 | 文件路径                          | 行号 | 错误代码 | 错误描述                                     | 状态   |
-| ---- | --------------------------------- | ---- | -------- | -------------------------------------------- | ------ |
-| 1    | src/components/UserProfile.tsx    | 42   | TS2322   | Type 'string' is not assignable to type...   | □待修  |
+| 序号 | 文件路径                       | 行号 | 错误代码 | 错误描述                                   | 状态  |
+| ---- | ------------------------------ | ---- | -------- | ------------------------------------------ | ----- |
+| 1    | src/components/UserProfile.tsx | 42   | TS2322   | Type 'string' is not assignable to type... | □待修 |
 
 ---
 
@@ -779,16 +780,16 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 #### 统计摘要
 
-| 类别   | 错误数 | 警告数 | 总计   |
-| ------ | ------ | ------ | ------ |
-| Errors | 0      | X      | X      |
+| 类别   | 错误数 | 警告数 | 总计 |
+| ------ | ------ | ------ | ---- |
+| Errors | 0      | X      | X    |
 
 #### 错误分布（按规则）
 
-| 规则名称                                | 错误数 | 警告数 | 文件数 |
-| --------------------------------------- | ------ | ------ | ------ |
-| @typescript-eslint/no-unused-vars       | X      | X      | X      |
-| react-hooks/exhaustive-deps             | X      | X      | X      |
+| 规则名称                          | 错误数 | 警告数 | 文件数 |
+| --------------------------------- | ------ | ------ | ------ |
+| @typescript-eslint/no-unused-vars | X      | X      | X      |
+| react-hooks/exhaustive-deps       | X      | X      | X      |
 
 ---
 
@@ -800,9 +801,9 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 #### 警告列表
 
-| 页面路径             | 组件名              | 警告类型                  | 严重程度 | 状态   |
-| -------------------- | ------------------- | ------------------------- | -------- | ------ |
-| /users/[id]          | UserProfile         | Missing "key" prop        | Medium   | □待修  |
+| 页面路径    | 组件名      | 警告类型           | 严重程度 | 状态  |
+| ----------- | ----------- | ------------------ | -------- | ----- |
+| /users/[id] | UserProfile | Missing "key" prop | Medium   | □待修 |
 
 ---
 
@@ -814,11 +815,11 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 #### 覆盖率明细
 
-| 文件类型         | 总数   | 已文档化 | 覆盖率 | 状态   |
-| ---------------- | ------ | -------- | ------ | ------ |
-| 公共函数         | XX     | XX       | XX%    | ✅/❌  |
-| 导出接口         | XX     | XX       | XX%    | ✅/❌  |
-| React 组件       | XX     | XX       | XX%    | ✅/❌  |
+| 文件类型   | 总数 | 已文档化 | 覆盖率 | 状态  |
+| ---------- | ---- | -------- | ------ | ----- |
+| 公共函数   | XX   | XX       | XX%    | ✅/❌ |
+| 导出接口   | XX   | XX       | XX%    | ✅/❌ |
+| React 组件 | XX   | XX       | XX%    | ✅/❌ |
 
 ---
 
@@ -831,9 +832,9 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ##### 循环依赖列表（如有）
 
-| 序号 | 循环路径                                                       | 影响   | 建议               |
-| ---- | -------------------------------------------------------------- | ------ | ------------------ |
-| 1    | A.ts → B.ts → C.ts → A.ts                                     | Medium | 重构模块依赖关系   |
+| 序号 | 循环路径                  | 影响   | 建议             |
+| ---- | ------------------------- | ------ | ---------------- |
+| 1    | A.ts → B.ts → C.ts → A.ts | Medium | 重构模块依赖关系 |
 
 #### 5.2 死代码检测
 
@@ -842,9 +843,9 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ##### 死代码列表（如有）
 
-| 文件路径                          | 类型           | 名称             | 行号 | 建议           |
-| --------------------------------- | -------------- | ---------------- | ---- | -------------- |
-| src/utils/helper.ts              | 未使用的函数    | deprecatedFunc   | 42   | 删除或标记废弃  |
+| 文件路径            | 类型         | 名称           | 行号 | 建议           |
+| ------------------- | ------------ | -------------- | ---- | -------------- |
+| src/utils/helper.ts | 未使用的函数 | deprecatedFunc | 42   | 删除或标记废弃 |
 
 #### 5.3 硬编码检测
 
@@ -853,9 +854,9 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ##### 硬编码列表（如有）
 
-| 文件路径                          | 行号 | 硬编码值                  | 建议替换为           |
-| --------------------------------- | ---- | ------------------------- | -------------------- |
-| src/lib/api.ts                    | 12   | 'https://api.example.com' | 环境变量             |
+| 文件路径       | 行号 | 硬编码值                  | 建议替换为 |
+| -------------- | ---- | ------------------------- | ---------- |
+| src/lib/api.ts | 12   | 'https://api.example.com' | 环境变量   |
 
 ---
 
@@ -875,9 +876,9 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ### 遗留问题清单（如有）
 
-| 问题ID | 问题描述                     | 优先级 | 计划修复日期 | 负责人 |
-| ------ | ---------------------------- | ------ | ------------ | ------ |
-| ISS-001 | ESLint 警告数超标（15个）    | P1     | YYYY-MM-DD   | TBD    |
+| 问题ID  | 问题描述                  | 优先级 | 计划修复日期 | 负责人 |
+| ------- | ------------------------- | ------ | ------------ | ------ |
+| ISS-001 | ESLint 警告数超标（15个） | P1     | YYYY-MM-DD   | TBD    |
 
 ### 改进建议
 
@@ -897,11 +898,11 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ## 📝 签字确认
 
-| 角色       | 姓名   | 日期       | 签字   |
-| ---------- | ------ | ---------- | ------ |
-| 验收人     |        | YYYY-MM-DD |        |
-| 开发负责人 |        | YYYY-MM-DD |        |
-| 技术负责人 |        | YYYY-MM-DD |        |
+| 角色       | 姓名 | 日期       | 签字 |
+| ---------- | ---- | ---------- | ---- |
+| 验收人     |      | YYYY-MM-DD |      |
+| 开发负责人 |      | YYYY-MM-DD |      |
+| 技术负责人 |      | YYYY-MM-DD |      |
 
 ---
 
@@ -916,16 +917,16 @@ grep -r "localhost:[0-9]" src/ --include="*.ts"
 
 ### 推荐工具版本
 
-| 工具名称           | 最低版本   | 推荐版本   | 用途                     |
-| ------------------ | ---------- | ---------- | ------------------------ |
-| TypeScript         | 5.0.0      | 5.3.x      | 类型检查                 |
-| ESLint             | 8.0.0      | 9.0.x      | 代码规范检查             |
-| Prettier           | 3.0.0      | 3.2.x      | 代码格式化               |
-| madge              | 6.0.0      | 6.x        | 循环依赖检测             |
-| unimported         | 1.0.0      | 1.x        | 死代码检测               |
-| ts-prune           | 0.3.0      | 0.3.x      | 未使用导出检测           |
-| Husky              | 9.0.0      | 9.x        | Git Hooks 管理           |
-| lint-staged        | 15.0.0     | 15.x       | 暂存区文件检查           |
+| 工具名称    | 最低版本 | 推荐版本 | 用途           |
+| ----------- | -------- | -------- | -------------- |
+| TypeScript  | 5.0.0    | 5.3.x    | 类型检查       |
+| ESLint      | 8.0.0    | 9.0.x    | 代码规范检查   |
+| Prettier    | 3.0.0    | 3.2.x    | 代码格式化     |
+| madge       | 6.0.0    | 6.x      | 循环依赖检测   |
+| unimported  | 1.0.0    | 1.x      | 死代码检测     |
+| ts-prune    | 0.3.0    | 0.3.x    | 未使用导出检测 |
+| Husky       | 9.0.0    | 9.x      | Git Hooks 管理 |
+| lint-staged | 15.0.0   | 15.x     | 暂存区文件检查 |
 
 ### CI/CD 集成配置示例
 
@@ -948,7 +949,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - run: pnpm install
       - run: pnpm tsc --noEmit
@@ -961,7 +962,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - run: pnpm install
       - run: pnpm lint
@@ -1063,8 +1064,8 @@ A: 对核心业务代码采用严格模式，对工具脚本和测试代码适�
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

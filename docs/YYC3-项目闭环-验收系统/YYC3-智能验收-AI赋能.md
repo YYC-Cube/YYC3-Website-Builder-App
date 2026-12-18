@@ -78,13 +78,13 @@ complexity: advanced
 
 ### 核心价值
 
-| 维度 | 价值体现 | 业务影响 |
-|------|---------|---------|
-| **效率提升** | AI自动化处理重复性任务，释放人力专注高价值工作 | 验收效率提升60%以上 |
-| **质量增强** | 发现人工难以识别的深层问题和潜在风险 | 缺陷检出率提升40% |
-| **决策智能** | 基于数据驱动的智能建议，减少主观偏差 | 决策准确率提升35% |
-| **持续学习** | 系统自我进化，越用越智能 | 长期价值持续增长 |
-| **创新引领** | 探索AI+QA的最佳实践，建立行业标杆 | 技术竞争力和品牌影响力 |
+| 维度         | 价值体现                                       | 业务影响               |
+| ------------ | ---------------------------------------------- | ---------------------- |
+| **效率提升** | AI自动化处理重复性任务，释放人力专注高价值工作 | 验收效率提升60%以上    |
+| **质量增强** | 发现人工难以识别的深层问题和潜在风险           | 缺陷检出率提升40%      |
+| **决策智能** | 基于数据驱动的智能建议，减少主观偏差           | 决策准确率提升35%      |
+| **持续学习** | 系统自我进化，越用越智能                       | 长期价值持续增长       |
+| **创新引领** | 探索AI+QA的最佳实践，建立行业标杆              | 技术竞争力和品牌影响力 |
 
 ### 与其他阶段的关系
 
@@ -195,9 +195,9 @@ interface AttributeDimensionMetrics {
 
   /** 智能能力等级 */
   intelligenceLevel: {
-    codeComprehension: 'basic' | 'intermediate' | 'advanced' | 'expert';
-    contextAwareness: 'none' | 'limited' | 'good' | 'excellent';
-    learningCapability: 'static' | 'adaptive' | 'self-improving';
+    codeComprehension: "basic" | "intermediate" | "advanced" | "expert";
+    contextAwareness: "none" | "limited" | "good" | "excellent";
+    learningCapability: "static" | "adaptive" | "self-improving";
     automationDegree: number; // 0-100%
   };
 
@@ -225,7 +225,7 @@ interface EventDimensionMetrics {
   /** 触发事件类型 */
   triggerEvents: {
     codeCommit: { enabled: boolean; autoTrigger: boolean; latency: number };
-    pullRequest: { enabled: boolean; autoReview: boolean; depth: 'basic' | 'comprehensive' };
+    pullRequest: { enabled: boolean; autoReview: boolean; depth: "basic" | "comprehensive" };
     testFailure: { enabled: boolean; rootCauseAnalysis: boolean; suggestionProvided: boolean };
     performanceRegression: { enabled: boolean; alertThreshold: number; autoInvestigation: boolean };
     securityVulnerability: { enabled: boolean; severityLevels: string[]; autoRemediation: boolean };
@@ -316,12 +316,12 @@ interface AICodeReviewSystem {
 // 代码审查流水线
 class CodeReviewPipeline {
   private stages: PipelineStage[] = [
-    { name: 'syntax_check', handler: this.syntaxCheck.bind(this) },
-    { name: 'semantic_analysis', handler: this.semanticAnalysis.bind(this) },
-    { name: 'pattern_matching', handler: this.patternMatching.bind(this) },
-    { name: 'llm_deep_review', handler: this.llmDeepReview.bind(this) },
-    { name: 'knowledge_validation', handler: this.knowledgeValidation.bind(this) },
-    { name: 'report_generation', handler: this.generateReport.bind(this) },
+    { name: "syntax_check", handler: this.syntaxCheck.bind(this) },
+    { name: "semantic_analysis", handler: this.semanticAnalysis.bind(this) },
+    { name: "pattern_matching", handler: this.patternMatching.bind(this) },
+    { name: "llm_deep_review", handler: this.llmDeepReview.bind(this) },
+    { name: "knowledge_validation", handler: this.knowledgeValidation.bind(this) },
+    { name: "report_generation", handler: this.generateReport.bind(this) },
   ];
 
   async reviewCode(changeset: CodeChangeset): Promise<ReviewResult> {
@@ -363,7 +363,7 @@ class LLMDeepReviewer {
   }
 
   async deepReview(codeContext: CodeContext): Promise<DeepReviewResult> {
-    const prompts = this.promptTemplates.getPrompts('deep_review');
+    const prompts = this.promptTemplates.getPrompts("deep_review");
 
     const reviews = await Promise.all([
       this.reviewCodeQuality(codeContext, prompts.quality),
@@ -376,10 +376,7 @@ class LLMDeepReviewer {
     return this.aggregateReviews(reviews);
   }
 
-  private async reviewCodeQuality(
-    context: CodeContext,
-    prompt: string
-  ): Promise<ReviewAspect> {
+  private async reviewCodeQuality(context: CodeContext, prompt: string): Promise<ReviewAspect> {
     const systemPrompt = `你是一位资深的代码审查专家，专注于${context.language}和${context.framework}项目。
 请从以下维度审查代码：
 1. 代码逻辑正确性
@@ -389,9 +386,9 @@ class LLMDeepReviewer {
 5. 命名规范遵循度`;
 
     const userPrompt = prompt
-      .replace('{{code}}', context.code)
-      .replace('{{diff}}', context.diff)
-      .replace('{{context}}', JSON.stringify(context.metadata));
+      .replace("{{code}}", context.code)
+      .replace("{{diff}}", context.diff)
+      .replace("{{context}}", JSON.stringify(context.metadata));
 
     const response = await this.llmClient.chat({
       system: systemPrompt,
@@ -400,13 +397,10 @@ class LLMDeepReviewer {
       maxTokens: 2000,
     });
 
-    return this.parseReviewResponse(response, 'code_quality');
+    return this.parseReviewResponse(response, "code_quality");
   }
 
-  private async reviewSecurity(
-    context: CodeContext,
-    prompt: string
-  ): Promise<ReviewAspect> {
+  private async reviewSecurity(context: CodeContext, prompt: string): Promise<ReviewAspect> {
     const systemPrompt = `你是一位安全专家，专注于Web应用安全。
 请重点检查以下安全风险：
 1. 注入攻击（SQL、NoSQL、命令注入、XSS）
@@ -517,7 +511,7 @@ class ReviewResultProcessor {
   }
 
   private generateActionableItems(findings: ReviewFinding[]): ActionableItem[] {
-    return findings.map(finding => ({
+    return findings.map((finding) => ({
       id: finding.id,
       title: finding.title,
       description: finding.description,
@@ -579,25 +573,25 @@ class RequirementParser {
 
   private decomposeScenarios(
     intent: ClassifiedIntent,
-    entities: ExtractedEntities[]
+    entities: ExtractedEntities[],
   ): TestScenario[] {
     const scenarios: TestScenario[] = [];
 
     // 正向场景
     scenarios.push({
-      type: 'happy_path',
+      type: "happy_path",
       name: `${intent.action} - 正常流程`,
       preconditions: this.extractPreconditions(entities),
       steps: this.generateHappyPathSteps(intent, entities),
       expectedResult: this.inferExpectedResult(intent, entities),
-      priority: 'P0',
+      priority: "P0",
     });
 
     // 异常场景
     const errorCases = this.identifyErrorCases(intent, entities);
     for (const errorCase of errorCases) {
       scenarios.push({
-        type: 'error_case',
+        type: "error_case",
         name: `${intent.action} - ${errorCase.name}`,
         preconditions: errorCase.preconditions,
         steps: errorCase.steps,
@@ -627,7 +621,7 @@ class IntelligentTestGenerator {
 
   async generateTests(
     requirements: Requirement[],
-    existingCode: SourceCode[]
+    existingCode: SourceCode[],
   ): Promise<GeneratedTestSuite> {
     const testSuite: GeneratedTestFile[] = [];
 
@@ -638,15 +632,15 @@ class IntelligentTestGenerator {
       // 2. 分析相关代码
       const relevantCode = await this.codeAnalyzer.findRelevantCode(
         parsedReq.entities,
-        existingCode
+        existingCode,
       );
 
       // 3. 生成测试骨架
       const testSkeleton = await this.testTemplateEngine.generateSkeleton({
         requirement: parsedReq,
         codeContext: relevantCode,
-        testingFramework: 'vitest',
-        style: 'bdd', // Behavior Driven Development
+        testingFramework: "vitest",
+        style: "bdd", // Behavior Driven Development
       });
 
       // 4. 使用LLM填充测试逻辑
@@ -708,7 +702,7 @@ ${JSON.stringify(params.parsedRequirement.scenarios, null, 2)}
 
 ## 相关代码示例
 \`\`\`typescript
-${params.codeExamples.slice(0, 3).join('\n\n')}
+${params.codeExamples.slice(0, 3).join("\n\n")}
 \`\`\`
 
 ## 测试骨架
@@ -771,7 +765,7 @@ class GeneratedTestValidator {
     results.push(await this.estimateCoverage(suite));
 
     return {
-      overallValid: results.every(r => r.passed),
+      overallValid: results.every((r) => r.passed),
       checks: results,
       score: this.calculateValidationScore(results),
       improvements: this.suggestImprovements(results),
@@ -804,7 +798,7 @@ class GeneratedTestValidator {
     const meaningfulRate = totalAssertions > 0 ? meaningfulAssertions / totalAssertions : 0;
 
     return {
-      name: '断言质量',
+      name: "断言质量",
       passed: meaningfulRate >= 0.8,
       score: Math.max(0, Math.min(100, qualityScore)),
       details: {
@@ -950,17 +944,16 @@ class RiskHeatmapGenerator {
     const hotspots: Hotspot[] = [];
 
     // 模块级别热点
-    const topModules = scores.byModule
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 10);
+    const topModules = scores.byModule.sort((a, b) => b.score - a.score).slice(0, 10);
 
     for (const module of topModules) {
-      if (module.score > 70) { // 高风险阈值
+      if (module.score > 70) {
+        // 高风险阈值
         hotspots.push({
-          type: 'module',
+          type: "module",
           name: module.name,
           score: module.score,
-          level: module.score > 85 ? 'critical' : 'high',
+          level: module.score > 85 ? "critical" : "high",
           contributingFactors: this.analyzeContributingFactors(module),
           recommendedActions: this.getRecommendedActions(module),
         });
@@ -989,9 +982,7 @@ class IntelligentAlertSystem {
     const alerts = this.identifyAlerts(predictions);
 
     // 3. 分级和处理
-    const processedAlerts = await Promise.all(
-      alerts.map(alert => this.processAlert(alert))
-    );
+    const processedAlerts = await Promise.all(alerts.map((alert) => this.processAlert(alert)));
 
     // 4. 发送通知
     await this.sendNotifications(processedAlerts);
@@ -1004,7 +995,7 @@ class IntelligentAlertSystem {
       totalPredictions: predictions.length,
       alertsGenerated: processedAlerts.length,
       alertsBySeverity: this.groupBySeverity(processedAlerts),
-      actionsTaken: processedAlerts.filter(a => a.actionTaken).length,
+      actionsTaken: processedAlerts.filter((a) => a.actionTaken).length,
     };
   }
 
@@ -1015,8 +1006,8 @@ class IntelligentAlertSystem {
       // 高风险模块
       if (pred.riskScore > 80) {
         candidates.push({
-          type: 'high_risk_module',
-          severity: 'critical',
+          type: "high_risk_module",
+          severity: "critical",
           subject: `高风险模块警告: ${pred.module}`,
           message: `模块 "${pred.module}" 的缺陷风险评分为 ${pred.riskScore}/100`,
           data: pred,
@@ -1027,24 +1018,24 @@ class IntelligentAlertSystem {
       // 风骤显著增加
       if (pred.riskIncrease > 20) {
         candidates.push({
-          type: 'risk_surge',
-          severity: 'warning',
+          type: "risk_surge",
+          severity: "warning",
           subject: `风险激增警告: ${pred.module}`,
           message: `模块 "${pred.module}" 的风险评分上升了 ${pred.riskIncrease}%`,
           data: pred,
-          suggestedActions: ['立即审查最近变更', '加强测试覆盖'],
+          suggestedActions: ["立即审查最近变更", "加强测试覆盖"],
         });
       }
 
       // 新出现的模式
       if (pred.isNovelPattern) {
         candidates.push({
-          type: 'novel_pattern',
-          severity: 'info',
+          type: "novel_pattern",
+          severity: "info",
           subject: `新模式检测: ${pred.module}`,
           message: `在模块 "${pred.module}" 中检测到新的高风险模式`,
           data: pred,
-          suggestedActions: ['分析新模式', '更新规则库'],
+          suggestedActions: ["分析新模式", "更新规则库"],
         });
       }
     }
@@ -1096,7 +1087,7 @@ class AcceptanceChatbot {
 
   private async generateAnswer(
     query: EnhancedQuery,
-    knowledge: RetrievedKnowledge
+    knowledge: RetrievedKnowledge,
   ): Promise<RawAnswer> {
     const systemPrompt = `你是YYC³验收系统的智能助手。
 你的职责是帮助用户理解和执行软件质量验收工作。
@@ -1124,7 +1115,7 @@ class AcceptanceChatbot {
 ${this.formatRetrievedKnowledge(knowledge)}
 
 历史对话上下文:
-${query.context ? this.formatContext(query.context) : '无'}
+${query.context ? this.formatContext(query.context) : "无"}
 
 请基于以上信息回答用户的问题。`;
 
@@ -1167,21 +1158,21 @@ class ConversationalAcceptanceInterface {
     if (commandIntent.requiresConfirmation) {
       const confirmed = await this.requestConfirmation(commandIntent, validatedParams);
       if (!confirmed) {
-        return { status: 'cancelled', message: '操作已取消' };
+        return { status: "cancelled", message: "操作已取消" };
       }
     }
 
     // 5. 执行操作
     const executionResult = await this.operationExecutor.execute(
       commandIntent.operation,
-      validatedParams
+      validatedParams,
     );
 
     // 6. 结果反馈
     const feedback = await this.generateFeedback(executionResult);
 
     return {
-      status: 'success',
+      status: "success",
       command: naturalCommand,
       parsedIntent: commandIntent,
       parameters: validatedParams,
@@ -1195,29 +1186,29 @@ class ConversationalAcceptanceInterface {
     const patterns = [
       {
         regex: /运行(.+)阶段的验收/,
-        operation: 'run_acceptance_stage',
-        parameters: [{ name: 'stage', type: 'string', required: true }],
+        operation: "run_acceptance_stage",
+        parameters: [{ name: "stage", type: "string", required: true }],
         requiresConfirmation: false,
       },
       {
         regex: /生成(.+)的报告/,
-        operation: 'generate_report',
-        parameters: [{ name: 'report_type', type: 'string', required: true }],
+        operation: "generate_report",
+        parameters: [{ name: "report_type", type: "string", required: true }],
         requiresConfirmation: false,
       },
       {
         regex: /查看(.+)的(状态|结果|进度)/,
-        operation: 'query_status',
+        operation: "query_status",
         parameters: [
-          { name: 'target', type: 'string', required: true },
-          { name: 'metric', type: 'string', required: false },
+          { name: "target", type: "string", required: true },
+          { name: "metric", type: "string", required: false },
         ],
         requiresConfirmation: false,
       },
       {
         regex: /(回滚|撤销)(.+)?/,
-        operation: 'rollback',
-        parameters: [{ name: 'target', type: 'string', required: true }],
+        operation: "rollback",
+        parameters: [{ name: "target", type: "string", required: true }],
         requiresConfirmation: true,
       },
     ];
@@ -1234,7 +1225,7 @@ ${JSON.stringify(patterns, null, 2)}
 请返回JSON格式的解析结果，包括匹配的操作和提取的参数。`;
 
     const response = await this.llmClient.chat({
-      system: '你是命令解析器，将自然语言转换为结构化操作',
+      system: "你是命令解析器，将自然语言转换为结构化操作",
       user: parsingPrompt,
       temperature: 0.1,
       maxTokens: 500,
@@ -1260,7 +1251,7 @@ class AdaptiveParameterOptimizer {
 
   async optimizeParameters(
     currentConfig: AcceptanceConfiguration,
-    performanceHistory: PerformanceHistory[]
+    performanceHistory: PerformanceHistory[],
   ): Promise<OptimizedConfiguration> {
     // 1. 定义状态空间
     const currentState = this.defineState(currentConfig, performanceHistory);
@@ -1292,7 +1283,7 @@ class AdaptiveParameterOptimizer {
 
   private defineState(
     config: AcceptanceConfiguration,
-    history: PerformanceHistory[]
+    history: PerformanceHistory[],
   ): OptimizationState {
     return {
       // 当前参数
@@ -1307,7 +1298,7 @@ class AdaptiveParameterOptimizer {
       // 约束条件
       constraints: {
         maxFalsePositiveRate: 0.15,
-        minTruePositiveRate: 0.80,
+        minTruePositiveRate: 0.8,
         maxExecutionTime: 3600000, // 1小时
         budgetLimit: config.budget,
       },
@@ -1317,12 +1308,12 @@ class AdaptiveParameterOptimizer {
   private calculateReward(
     state: OptimizationState,
     action: RLAction,
-    observation: Observation
+    observation: Observation,
   ): number {
     let reward = 0;
 
     // 准确性奖励
-    reward += (observation.truePositiveRate - 0.80) * 100;
+    reward += (observation.truePositiveRate - 0.8) * 100;
     reward -= (observation.falsePositiveRate - 0.15) * 50;
 
     // 效率奖励
@@ -1359,7 +1350,7 @@ class AcceptanceABTestingFramework {
     // 2. 流量分配
     const assignments = await this.trafficSplitter.assign(
       experiment.id,
-      experimentConfig.trafficPercentage
+      experimentConfig.trafficPercentage,
     );
 
     // 3. 执行实验变体
@@ -1367,7 +1358,7 @@ class AcceptanceABTestingFramework {
       Object.entries(assignments).map(async ([variant, items]) => ({
         variant,
         results: await this.executeVariant(variant, items, experimentConfig),
-      }))
+      })),
     );
 
     // 4. 统计分析
@@ -1397,34 +1388,34 @@ class AcceptanceABTestingFramework {
 
   private generateConclusion(
     analysis: StatisticalAnalysis,
-    config: ExperimentConfig
+    config: ExperimentConfig,
   ): ExperimentConclusion {
     if (!analysis.isStatisticallySignificant) {
       return {
         winner: null,
         improvement: 0,
-        recommendation: 'continue_experiment',
-        reason: '差异不具有统计学显著性，需要更多样本量',
+        recommendation: "continue_experiment",
+        reason: "差异不具有统计学显著性，需要更多样本量",
       };
     }
 
-    const controlMetric = analysis.variants['control'].mean;
-    const treatmentMetric = analysis.variants['treatment'].mean;
+    const controlMetric = analysis.variants["control"].mean;
+    const treatmentMetric = analysis.variants["treatment"].mean;
     const improvement = ((treatmentMetric - controlMetric) / controlMetric) * 100;
 
     if (improvement > config.minimumDetectableEffect) {
       return {
-        winner: 'treatment',
+        winner: "treatment",
         improvement,
-        recommendation: 'adopt_treatment',
+        recommendation: "adopt_treatment",
         reason: `实验组比对照组提升 ${improvement.toFixed(2)}%，具有显著效果`,
       };
     } else {
       return {
-        winner: 'control',
+        winner: "control",
         improvement: -improvement,
-        recommendation: 'keep_control',
-        reason: '实验组未达到预期的最小可检测效应',
+        recommendation: "keep_control",
+        reason: "实验组未达到预期的最小可检测效应",
       };
     }
   }
@@ -1445,7 +1436,7 @@ interface AIMonitoringDashboard {
     averageReviewTime: number;
     defectDetectionRate: number;
     userSatisfactionScore: number;
-    systemHealth: 'healthy' | 'degraded' | 'critical';
+    systemHealth: "healthy" | "degraded" | "critical";
   };
 
   performanceMetrics: {
@@ -1506,9 +1497,8 @@ class AIMonitoringCollector {
 
       // 更新实时仪表板
       await this.updateRealtimeDashboard(batch);
-
     } catch (error) {
-      console.error('指标刷新失败:', error);
+      console.error("指标刷新失败:", error);
       // 本地缓存以便重试
       await this.cacheLocally(batch);
     }
@@ -1583,31 +1573,31 @@ class FeedbackLearningSystem {
 
 ### P0 - 必须通过标准（阻塞性）
 
-| 编号 | 验收项 | 验收标准 | 验证方法 | 权重 |
-|------|--------|----------|----------|------|
-| P0-01 | AI代码审查响应时间 | 平均 ≤10s/文件，P99 ≤30s/文件 | 性能监控 | 20% |
-| P0-02 | 缺陷检测准确率 | ≥80%（对比人工审查基线） | A/B测试 | 20% |
-| P0-03 | 误报控制 | ≤15%（假阳性率） | 用户反馈统计 | 15% |
-| P0-04 | PR自动集成 | PR创建后≤60s内完成初步AI审查 | CI日志 | 15% |
-| P0-05 | 测试生成可用性 | 生成的测试≥70%可直接运行 | 自动化验证 | 10% |
+| 编号  | 验收项             | 验收标准                      | 验证方法     | 权重 |
+| ----- | ------------------ | ----------------------------- | ------------ | ---- |
+| P0-01 | AI代码审查响应时间 | 平均 ≤10s/文件，P99 ≤30s/文件 | 性能监控     | 20%  |
+| P0-02 | 缺陷检测准确率     | ≥80%（对比人工审查基线）      | A/B测试      | 20%  |
+| P0-03 | 误报控制           | ≤15%（假阳性率）              | 用户反馈统计 | 15%  |
+| P0-04 | PR自动集成         | PR创建后≤60s内完成初步AI审查  | CI日志       | 15%  |
+| P0-05 | 测试生成可用性     | 生成的测试≥70%可直接运行      | 自动化验证   | 10%  |
 
 ### P1 - 强烈推荐标准（重要）
 
-| 编号 | 验收项 | 验收标准 | 验证方法 | 权重 |
-|------|--------|----------|----------|------|
-| P1-01 | 智能测试生成效率 | 相比手工编写节省≥70%时间 | 工时对比 | 12% |
-| P1-02 | 缺陷预测覆盖率 | 高风险模块识别率≥85% | 回溯验证 | 10% |
-| P1-03 | 自然语言查询准确率 | 用户满意度≥4.0/5.0 | 问卷调查 | 8% |
-| P1-04 | 知识图谱完整性 | 代码依赖覆盖率≥95% | 图谱分析 | 5% |
-| P1-05 | 建议采纳率 | AI建议被开发者采纳≥50% | 采用追踪 | 5% |
+| 编号  | 验收项             | 验收标准                 | 验证方法 | 权重 |
+| ----- | ------------------ | ------------------------ | -------- | ---- |
+| P1-01 | 智能测试生成效率   | 相比手工编写节省≥70%时间 | 工时对比 | 12%  |
+| P1-02 | 缺陷预测覆盖率     | 高风险模块识别率≥85%     | 回溯验证 | 10%  |
+| P1-03 | 自然语言查询准确率 | 用户满意度≥4.0/5.0       | 问卷调查 | 8%   |
+| P1-04 | 知识图谱完整性     | 代码依赖覆盖率≥95%       | 图谱分析 | 5%   |
+| P1-05 | 建议采纳率         | AI建议被开发者采纳≥50%   | 采用追踪 | 5%   |
 
 ### P2 - 可选优化标准（增强）
 
-| 编号 | 验收项 | 验收标准 | 验证方法 | 权重 |
-|------|--------|----------|----------|------|
-| P2-01 | 自学习能力 | 模型每月准确率提升≥1% | 趋势分析 | 5% |
-| P2-02 | 多语言支持 | 至少支持TS/JS/Python/Go | 功能测试 | 3% |
-| P2-03 | 成本效益 | ROI≥200%（相比纯人工方案） | 成本核算 | 2% |
+| 编号  | 验收项     | 验收标准                   | 验证方法 | 权重 |
+| ----- | ---------- | -------------------------- | -------- | ---- |
+| P2-01 | 自学习能力 | 模型每月准确率提升≥1%      | 趋势分析 | 5%   |
+| P2-02 | 多语言支持 | 至少支持TS/JS/Python/Go    | 功能测试 | 3%   |
+| P2-03 | 成本效益   | ROI≥200%（相比纯人工方案） | 成本核算 | 2%   |
 
 ---
 
@@ -1633,13 +1623,14 @@ class FeedbackLearningSystem {
 {{summary}}
 
 ### AI能力成熟度
-| 能力维度 | 当前等级 | 目标等级 | 状态 | 改进幅度 |
-|---------|---------|---------|------|----------|
-| 代码审查智能化 | {{reviewLevel}} | Expert | {{reviewStatus}} | {{reviewImprovement}}% |
-| 测试生成自动化 | {{testGenLevel}} | Advanced | {{testGenStatus}} | {{testGenImprovement}}% |
-| 缺陷预测准确度 | {{predictLevel}} | Advanced | {{predictStatus}} | {{predictImprovement}}% |
-| 自然语言交互 | {{nlLevel}} | Good | {{nlStatus}} | {{nlImprovement}}% |
-| 自适应优化 | {{optimizeLevel}} | Intermediate | {{optimizeStatus}} | {{optimizeImprovement}}% |
+
+| 能力维度       | 当前等级          | 目标等级     | 状态               | 改进幅度                 |
+| -------------- | ----------------- | ------------ | ------------------ | ------------------------ |
+| 代码审查智能化 | {{reviewLevel}}   | Expert       | {{reviewStatus}}   | {{reviewImprovement}}%   |
+| 测试生成自动化 | {{testGenLevel}}  | Advanced     | {{testGenStatus}}  | {{testGenImprovement}}%  |
+| 缺陷预测准确度 | {{predictLevel}}  | Advanced     | {{predictStatus}}  | {{predictImprovement}}%  |
+| 自然语言交互   | {{nlLevel}}       | Good         | {{nlStatus}}       | {{nlImprovement}}%       |
+| 自适应优化     | {{optimizeLevel}} | Intermediate | {{optimizeStatus}} | {{optimizeImprovement}}% |
 
 ### 关键成果
 {{keyAchievements}}
@@ -1651,23 +1642,26 @@ class FeedbackLearningSystem {
 ### AI代码审查效果
 
 #### 审查统计
-| 指标 | 数值 | 基线 | 改善 | 状态 |
-|------|------|------|------|------|
-| 审查文件总数 | {{totalFilesReviewed}} | - | - | - |
-| 平均审查时间 | {{avgReviewTime}}ms | {{baselineReviewTime}}ms | {{reviewTimeImprovement}}% | {{reviewTimeStatus}} |
-| 发现问题总数 | {{issuesFound}} | - | - | - |
-| 准确识别的问题 | {{accurateIssues}} | - | {{accuracyRate}}% | - |
-| 误报数量 | {{falsePositives}} | - | {{falsePositiveRate}}% | - |
+
+| 指标           | 数值                   | 基线                     | 改善                       | 状态                 |
+| -------------- | ---------------------- | ------------------------ | -------------------------- | -------------------- |
+| 审查文件总数   | {{totalFilesReviewed}} | -                        | -                          | -                    |
+| 平均审查时间   | {{avgReviewTime}}ms    | {{baselineReviewTime}}ms | {{reviewTimeImprovement}}% | {{reviewTimeStatus}} |
+| 发现问题总数   | {{issuesFound}}        | -                        | -                          | -                    |
+| 准确识别的问题 | {{accurateIssues}}     | -                        | {{accuracyRate}}%          | -                    |
+| 误报数量       | {{falsePositives}}     | -                        | {{falsePositiveRate}}%     | -                    |
 
 #### 审查质量分布
-| 严重程度 | 数量 | 占比 | 处理状态 |
-|---------|------|------|----------|
+
+| 严重程度 | 数量              | 占比                 | 处理状态               |
+| -------- | ----------------- | -------------------- | ---------------------- |
 | Critical | {{criticalCount}} | {{criticalPercent}}% | {{criticalResolution}} |
-| High | {{highCount}} | {{highPercent}}% | {{highResolution}} |
-| Medium | {{mediumCount}} | {{mediumPercent}}% | {{mediumResolution}} |
-| Low | {{lowCount}} | {{lowPercent}}% | {{lowResolution}} |
+| High     | {{highCount}}     | {{highPercent}}%     | {{highResolution}}     |
+| Medium   | {{mediumCount}}   | {{mediumPercent}}%   | {{mediumResolution}}   |
+| Low      | {{lowCount}}      | {{lowPercent}}%      | {{lowResolution}}      |
 
 #### 开发者接受度
+
 - 建议采纳率: {{adoptionRate}}%
 - 平均满意度: {{satisfactionScore}}/5.0
 - 最有价值功能: {{mostValuableFeature}}
@@ -1675,32 +1669,36 @@ class FeedbackLearningSystem {
 ### 智能测试生成效果
 
 #### 生成统计
-| 指标 | 数值 | 备注 |
-|------|------|------|
-| 生成测试文件数 | {{generatedTestFiles}} | - |
-| 总测试用例数 | {{totalTestCases}} | - |
-| 直接可用比例 | {{directlyUsableRate}}% | 无需修改即可运行 |
-| 需小幅修改比例 | {{minorModificationRate}}% | <30分钟修改 |
-| 覆盖率提升 | {{coverageImprovement}}% | 对比生成前 |
+
+| 指标           | 数值                       | 备注             |
+| -------------- | -------------------------- | ---------------- |
+| 生成测试文件数 | {{generatedTestFiles}}     | -                |
+| 总测试用例数   | {{totalTestCases}}         | -                |
+| 直接可用比例   | {{directlyUsableRate}}%    | 无需修改即可运行 |
+| 需小幅修改比例 | {{minorModificationRate}}% | <30分钟修改      |
+| 覆盖率提升     | {{coverageImprovement}}%   | 对比生成前       |
 
 #### 测试质量评估
-| 质量维度 | 得分 | 说明 |
-|---------|------|------|
-| 断言有效性 | {{assertionQuality}}/100 | 断言有意义且充分 |
-| Mock合理性 | {{mockQuality}}/100 | Mock使用恰当不过度 |
-| 命名清晰度 | {{namingQuality}}/100 | 测试名称描述性强 |
-| 维护友好度 | {{maintainability}}/100 | 易于理解和修改 |
+
+| 质量维度   | 得分                     | 说明               |
+| ---------- | ------------------------ | ------------------ |
+| 断言有效性 | {{assertionQuality}}/100 | 断言有意义且充分   |
+| Mock合理性 | {{mockQuality}}/100      | Mock使用恰当不过度 |
+| 命名清晰度 | {{namingQuality}}/100    | 测试名称描述性强   |
+| 维护友好度 | {{maintainability}}/100  | 易于理解和修改     |
 
 ### 缺陷预测效果
 
 #### 预测准确性
-| 预测类别 | 准确率 | 召回率 | F1分数 |
-|---------|--------|--------|--------|
-| 高风险模块识别 | {{highRiskAccuracy}}% | {{highRiskRecall}}% | {{highRiskF1}} |
-| 缺陷类型预测 | {{defectTypeAccuracy}}% | {{defectTypeRecall}}% | {{defectTypeF1}} |
-| 严重程度预测 | {{severityAccuracy}}% | {{severityRecall}}% | {{severityF1}} |
+
+| 预测类别       | 准确率                  | 召回率                | F1分数           |
+| -------------- | ----------------------- | --------------------- | ---------------- |
+| 高风险模块识别 | {{highRiskAccuracy}}%   | {{highRiskRecall}}%   | {{highRiskF1}}   |
+| 缺陷类型预测   | {{defectTypeAccuracy}}% | {{defectTypeRecall}}% | {{defectTypeF1}} |
+| 严重程度预测   | {{severityAccuracy}}%   | {{severityRecall}}%   | {{severityF1}}   |
 
 #### 预防效果
+
 - 提前发现的高风险模块: {{preventedIssues}} 个
 - 避免的生产事故估算: {{avoidedIncidents}} 起
 - 节省的修复成本: {{costSavings}}
@@ -1708,12 +1706,13 @@ class FeedbackLearningSystem {
 ### 自然语言交互效果
 
 #### 使用统计
-| 指标 | 数值 |
-|------|------|
-| 总查询次数 | {{totalQueries}} |
-| 平均响应时间 | {{avgResponseTime}}ms |
-| 用户满意度 | {{userSatisfaction}}/5.0 |
-| 问题解决率 | {{resolutionRate}}% |
+
+| 指标         | 数值                     |
+| ------------ | ------------------------ |
+| 总查询次数   | {{totalQueries}}         |
+| 平均响应时间 | {{avgResponseTime}}ms    |
+| 用户满意度   | {{userSatisfaction}}/5.0 |
+| 问题解决率   | {{resolutionRate}}%      |
 
 #### 常见查询类型
 {{topQueryTypes}}
@@ -1736,22 +1735,25 @@ class FeedbackLearningSystem {
 ## 📈 性能与成本分析
 
 ### 性能指标
-| 指标 | 当前值 | 目标值 | 状态 |
-|------|--------|--------|------|
-| API响应时间(P99) | {{apiP99Latency}}ms | <2000ms | {{latencyStatus}} |
-| 并发处理能力 | {{concurrencyCapacity}} | >100 | {{concurrencyStatus}} |
-| 可用性 | {{availability}}% | >99.9% | {{availabilityStatus}} |
+
+| 指标             | 当前值                  | 目标值  | 状态                   |
+| ---------------- | ----------------------- | ------- | ---------------------- |
+| API响应时间(P99) | {{apiP99Latency}}ms     | <2000ms | {{latencyStatus}}      |
+| 并发处理能力     | {{concurrencyCapacity}} | >100    | {{concurrencyStatus}}  |
+| 可用性           | {{availability}}%       | >99.9%  | {{availabilityStatus}} |
 
 ### 成本分析
-| 成本类别 | 月成本 | 年成本 | 占比 |
-|---------|--------|--------|------|
-| LLM API调用 | {{llmApiCost}} | {{llmAnnualCost}} | {{llmCostPercent}}% |
-| GPU/计算资源 | {{gpuCost}} | {{gpuAnnualCost}} | {{gpuCostPercent}}% |
-| 存储费用 | {{storageCost}} | {{storageAnnualCost}} | {{storageCostPercent}}% |
-| 人工运营 | {{humanCost}} | {{humanAnnualCost}} | {{humanCostPercent}}% |
-| **总计** | **{{totalMonthlyCost}}** | **{{totalAnnualCost}}** | 100% |
+
+| 成本类别     | 月成本                   | 年成本                  | 占比                    |
+| ------------ | ------------------------ | ----------------------- | ----------------------- |
+| LLM API调用  | {{llmApiCost}}           | {{llmAnnualCost}}       | {{llmCostPercent}}%     |
+| GPU/计算资源 | {{gpuCost}}              | {{gpuAnnualCost}}       | {{gpuCostPercent}}%     |
+| 存储费用     | {{storageCost}}          | {{storageAnnualCost}}   | {{storageCostPercent}}% |
+| 人工运营     | {{humanCost}}            | {{humanAnnualCost}}     | {{humanCostPercent}}%   |
+| **总计**     | **{{totalMonthlyCost}}** | **{{totalAnnualCost}}** | 100%                    |
 
 ### ROI计算
+
 - 传统方式年成本: {{traditionalCost}}
 - AI赋能后年成本: {{aiEnhancedCost}}
 - **净节省**: {{netSavings}} ({{roiPercentage}}% ROI)
@@ -1787,20 +1789,23 @@ class FeedbackLearningSystem {
 ## ✅ 验收结论
 
 ### 总体评估
+
 **综合评分**: {{overallScore}}/100
 **AI成熟度等级**: {{aiMaturityGrade}}
 **验收结论**: {{finalConclusion}}
 
 ### 各维度评分
-| 维度 | 得分 | 权重 | 加权得分 | 等级 |
-|------|------|------|----------|------|
-| AI代码审查 | {{reviewScore}} | 30% | {{reviewWeightedScore}} | {{reviewGrade}} |
-| 智能测试生成 | {{testGenScore}} | 25% | {{testGenWeightedScore}} | {{testGenGrade}} |
-| 缺陷预测 | {{predictScore}} | 20% | {{predictWeightedScore}} | {{predictGrade}} |
-| 自然语言交互 | {{nlScore}} | 15% | {{nlWeightedScore}} | {{nlGrade}} |
-| 自适应优化 | {{optimizeScore}} | 10% | {{optimizeWeightedScore}} | {{optimizeGrade}} |
+
+| 维度         | 得分              | 权重 | 加权得分                  | 等级              |
+| ------------ | ----------------- | ---- | ------------------------- | ----------------- |
+| AI代码审查   | {{reviewScore}}   | 30%  | {{reviewWeightedScore}}   | {{reviewGrade}}   |
+| 智能测试生成 | {{testGenScore}}  | 25%  | {{testGenWeightedScore}}  | {{testGenGrade}}  |
+| 缺陷预测     | {{predictScore}}  | 20%  | {{predictWeightedScore}}  | {{predictGrade}}  |
+| 自然语言交互 | {{nlScore}}       | 15%  | {{nlWeightedScore}}       | {{nlGrade}}       |
+| 自适应优化   | {{optimizeScore}} | 10%  | {{optimizeWeightedScore}} | {{optimizeGrade}} |
 
 ### 通过标准验证
+
 - [ ] **P0 必须通过项**: {{p0Result}} ({{p0Count}}/{{p0Total}})
 - [ ] **P1 强烈推荐项**: {{p1Result}} ({{p1Count}}/{{p1Total}})
 - [ ] **P2 可选优化项**: {{p2Result}} ({{p2Count}}/{{p2Total}})
@@ -1809,18 +1814,18 @@ class FeedbackLearningSystem {
 ```
 
 ┌─────────────────────────────────────────────────────┐
-│                                                     │
-│   验收结果: {{verdict}}                              │
-│   AI成熟度: {{aiMaturityLevel}}                     │
-│   下次优化周期: {{nextOptimizationCycle}}           │
-│                                                     │
-│   签字确认:                                          │
-│   ┌──────────┐  ┌──────────┐  ┌──────────┐         │
-│   │ AI负责人  │  │ 技术负责人 │  │ 项目经理  │         │
-│   │          │  │          │  │          │         │
-│   │ 日期:    │  │ 日期:    │  │ 日期:    │         │
-│   └──────────┘  └──────────┘  └──────────┘         │
-│                                                     │
+│ │
+│ 验收结果: {{verdict}} │
+│ AI成熟度: {{aiMaturityLevel}} │
+│ 下次优化周期: {{nextOptimizationCycle}} │
+│ │
+│ 签字确认: │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ │
+│ │ AI负责人 │ │ 技术负责人 │ │ 项目经理 │ │
+│ │ │ │ │ │ │ │
+│ │ 日期: │ │ 日期: │ │ 日期: │ │
+│ └──────────┘ └──────────┘ └──────────┘ │
+│ │
 └─────────────────────────────────────────────────────┘
 
 ```
@@ -1858,7 +1863,7 @@ class ContinuousLearningManager {
   private deploymentPipeline: DeploymentPipeline;
 
   async runLearningCycle(): Promise<LearningCycleResult> {
-    console.log('🔄 启动AI模型学习周期...');
+    console.log("🔄 启动AI模型学习周期...");
 
     try {
       // Phase 1: 数据收集
@@ -1898,12 +1903,11 @@ class ContinuousLearningManager {
       } else {
         return {
           success: false,
-          reason: '新模型未达到部署标准',
+          reason: "新模型未达到部署标准",
           evaluation,
           suggestions: evaluation.improvementSuggestions,
         };
       }
-
     } catch (error) {
       return {
         success: false,
@@ -1969,28 +1973,32 @@ class AIOutputQualityGuardian {
       metadata: {
         processingTime: Date.now() - aiOutput.generatedAt,
         checksPerformed: checkResults.length,
-        checksPassed: checkResults.filter(r => r.passed).length,
+        checksPassed: checkResults.filter((r) => r.passed).length,
       },
     };
   }
 
   private assessRisk(checks: CheckResult[], output: AIOutput): RiskAssessment {
-    const failedCriticalChecks = checks.filter(c => !c.passed && c.criticality === 'high');
+    const failedCriticalChecks = checks.filter((c) => !c.passed && c.criticality === "high");
     const confidenceScore = output.confidence || 0.5;
     const domain = output.domain;
 
     // 高风险领域（如安全、生产环境变更）需要更严格的审核
-    const highRiskDomains = ['security', 'production_deployment', 'database_schema'];
+    const highRiskDomains = ["security", "production_deployment", "database_schema"];
 
-    if (failedCriticalChecks.length > 0 ||
-        confidenceScore < 0.7 ||
-        highRiskDomains.includes(domain)) {
+    if (
+      failedCriticalChecks.length > 0 ||
+      confidenceScore < 0.7 ||
+      highRiskDomains.includes(domain)
+    ) {
       return {
         requiresHumanReview: true,
-        level: failedCriticalChecks.length > 0 ? 'high' : 'medium',
+        level: failedCriticalChecks.length > 0 ? "high" : "medium",
         reasons: [
-          ...(failedCriticalChecks.length > 0 ? [`存在${failedCriticalChecks.length}个关键检查未通过`] : []),
-          ...(confidenceScore < 0.7 ? ['AI置信度过低'] : []),
+          ...(failedCriticalChecks.length > 0
+            ? [`存在${failedCriticalChecks.length}个关键检查未通过`]
+            : []),
+          ...(confidenceScore < 0.7 ? ["AI置信度过低"] : []),
           ...(highRiskDomains.includes(domain) ? [`属于高风险领域: ${domain}`] : []),
         ],
       };
@@ -1998,7 +2006,7 @@ class AIOutputQualityGuardian {
 
     return {
       requiresHumanReview: false,
-      level: 'low',
+      level: "low",
     };
   }
 }
@@ -2017,7 +2025,7 @@ class FeedbackDrivenOptimizer {
     // 1. 聚合反馈数据
     const aggregatedFeedback = await this.feedbackAggregator.aggregate({
       timeRange,
-      dimensions: ['task_type', 'user_segment', 'outcome'],
+      dimensions: ["task_type", "user_segment", "outcome"],
     });
 
     // 2. 提取洞察
@@ -2043,19 +2051,19 @@ class FeedbackDrivenOptimizer {
 
     for (const insight of insights) {
       switch (insight.type) {
-        case 'recurring_complaint':
+        case "recurring_complaint":
           opportunities.push({
-            type: 'fix_issue',
+            type: "fix_issue",
             source: insight,
             description: `重复出现的问题: ${insight.subject}`,
             estimatedImpact: insight.frequency * insight.impact,
-            effort: 'medium',
+            effort: "medium",
           });
           break;
 
-        case 'feature_request':
+        case "feature_request":
           opportunities.push({
-            type: 'add_feature',
+            type: "add_feature",
             source: insight,
             description: `用户请求的功能: ${insight.description}`,
             estimatedImpact: insight.requestCount * insight.potentialValue,
@@ -2063,21 +2071,22 @@ class FeedbackDrivenOptimizer {
           });
           break;
 
-        case 'usage_pattern':
-          if (insight.efficiencyGain > 0.2) { // 效率提升超过20%
+        case "usage_pattern":
+          if (insight.efficiencyGain > 0.2) {
+            // 效率提升超过20%
             opportunities.push({
-              type: 'optimize_workflow',
+              type: "optimize_workflow",
               source: insight,
               description: `流程优化机会: ${insight.pattern}`,
               estimatedImpact: insight.efficiencyGain * 100,
-              effort: 'low',
+              effort: "low",
             });
           }
           break;
 
-        case 'quality_issue':
+        case "quality_issue":
           opportunities.push({
-            type: 'improve_quality',
+            type: "improve_quality",
             source: insight,
             description: `质量问题: ${insight.issue}`,
             estimatedImpact: insight.severity * insight.occurrence,
@@ -2096,8 +2105,8 @@ class FeedbackDrivenOptimizer {
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

@@ -77,13 +77,13 @@ complexity: advanced
 
 ### 核心价值主张
 
-| 维度       | 价值主张                                   | 实现方式                              |
-| ---------- | ------------------------------------------ | ------------------------------------- |
-| **时间维** | 快速反馈循环，问题早期发现                  | CI/CD集成，PR自动触发，并行执行      |
-| **空间维** | 全量代码覆盖，无死角盲区                    | 多维度覆盖率统计，分支/语句/函数覆盖 |
-| **属性维** | 质量可度量，标准可量化                      | 覆盖率阈值，质量评分，趋势分析        |
-| **事件维** | 变更即时验证，回归风险可控                  | 增量测试，影响分析，智能选择          |
-| **关联维** | 层次清晰，职责明确                          | 测试金字塔，分层策略，依赖隔离        |
+| 维度       | 价值主张                   | 实现方式                             |
+| ---------- | -------------------------- | ------------------------------------ |
+| **时间维** | 快速反馈循环，问题早期发现 | CI/CD集成，PR自动触发，并行执行      |
+| **空间维** | 全量代码覆盖，无死角盲区   | 多维度覆盖率统计，分支/语句/函数覆盖 |
+| **属性维** | 质量可度量，标准可量化     | 覆盖率阈值，质量评分，趋势分析       |
+| **事件维** | 变更即时验证，回归风险可控 | 增量测试，影响分析，智能选择         |
+| **关联维** | 层次清晰，职责明确         | 测试金字塔，分层策略，依赖隔离       |
 
 ---
 
@@ -93,14 +93,14 @@ complexity: advanced
 
 #### 度量指标
 
-| 指标名称                | 目标值    | 测量方法              | 优先级 |
-| ----------------------- | --------- | --------------------- | ------ |
-| 单元测试执行时间        | < 60s     | Vitest 执行耗时       | P0     |
-| 集成测试执行时间        | < 5min    | Vitest + MSW          | P0     |
-| E2E测试执行时间         | < 10min   | Playwright            | P1     |
-| 全量测试套件总耗时      | < 20min   | CI Pipeline           | P1     |
-| PR增量测试响应时间      | < 3min    | CI/CD 反馈延迟        | P0     |
-| 测试失败定位时间        | < 10min   | 日志+截图分析         | P2     |
+| 指标名称           | 目标值  | 测量方法        | 优先级 |
+| ------------------ | ------- | --------------- | ------ |
+| 单元测试执行时间   | < 60s   | Vitest 执行耗时 | P0     |
+| 集成测试执行时间   | < 5min  | Vitest + MSW    | P0     |
+| E2E测试执行时间    | < 10min | Playwright      | P1     |
+| 全量测试套件总耗时 | < 20min | CI Pipeline     | P1     |
+| PR增量测试响应时间 | < 3min  | CI/CD 反馈延迟  | P0     |
+| 测试失败定位时间   | < 10min | 日志+截图分析   | P2     |
 
 ### 空间维度评估
 
@@ -136,32 +136,32 @@ complexity: advanced
 
 #### 质量属性指标
 
-| 属性类别       | 具体指标                   | 目标值   | 权重   | 测量方法              |
-| -------------- | -------------------------- | -------- | ------ | --------------------- |
-| **完备性**      | 语句覆盖率                 | > 80%    | 15%    | c8 / istanbul         |
-|                | 分支覆盖率                 | > 75%    | 15%    | c8 / istanbul         |
-|                | 函数覆盖率                 | > 85%    | 10%    | c8 / istanbul         |
-|                | 行覆盖率                   | > 78%    | 10%    | c8 / istanbul         |
-| **可靠性**      | 测试通过率                 | > 98%    | 15%    | Vitest / Playwright   |
-|                | Flaky Test比例             | < 2%     | 10%    | 历史运行记录          |
-|                | 测试隔离性                 | 100%     | 5%     | 并发执行验证          |
-| **有效性**      | Bug检出率                  | > 90%    | 10%    | 缺陷回溯分析          |
-|                | 回归测试覆盖率             | > 95%    | 5%     | 变更影响分析          |
-|                | Mock使用合理性             | < 30%    | 5%     | 代码审查              |
-| **可维护性**    | 测试代码复杂度             | < 10     | 5%     | 圈复杂度计算          |
-|                | 测试命名规范性             | 100%     | 5%     | 命名规则检查          |
+| 属性类别     | 具体指标       | 目标值 | 权重 | 测量方法            |
+| ------------ | -------------- | ------ | ---- | ------------------- |
+| **完备性**   | 语句覆盖率     | > 80%  | 15%  | c8 / istanbul       |
+|              | 分支覆盖率     | > 75%  | 15%  | c8 / istanbul       |
+|              | 函数覆盖率     | > 85%  | 10%  | c8 / istanbul       |
+|              | 行覆盖率       | > 78%  | 10%  | c8 / istanbul       |
+| **可靠性**   | 测试通过率     | > 98%  | 15%  | Vitest / Playwright |
+|              | Flaky Test比例 | < 2%   | 10%  | 历史运行记录        |
+|              | 测试隔离性     | 100%   | 5%   | 并发执行验证        |
+| **有效性**   | Bug检出率      | > 90%  | 10%  | 缺陷回溯分析        |
+|              | 回归测试覆盖率 | > 95%  | 5%   | 变更影响分析        |
+|              | Mock使用合理性 | < 30%  | 5%   | 代码审查            |
+| **可维护性** | 测试代码复杂度 | < 10   | 5%   | 圈复杂度计算        |
+|              | 测试命名规范性 | 100%   | 5%   | 命名规则检查        |
 
 ### 事件维度评估
 
 #### 测试触发事件矩阵
 
-| 事件类型               | 触发条件                 | 执行范围                       | 反馈时间 | 告警级别 |
-| ---------------------- | ------------------------ | ------------------------------ | -------- | -------- |
-| PR提交                 | Pull Request 创建        | 变更文件相关测试 + 冒烟测试    | < 5min   | Error    |
-| 主分支合并             | Merge to main            | 全量测试套件                   | < 20min  | Warning  |
-| 定时任务               | Nightly Build            | 全量测试 + 覆盖率报告          | < 30min  | Info     |
-| 手动触发               | pnpm test                | 用户指定范围                   | 即时     | -        |
-| 发布前检查             | Release Branch           | 全量测试 + 性能 + 安全         | < 45min  | Critical |
+| 事件类型   | 触发条件          | 执行范围                    | 反馈时间 | 告警级别 |
+| ---------- | ----------------- | --------------------------- | -------- | -------- |
+| PR提交     | Pull Request 创建 | 变更文件相关测试 + 冒烟测试 | < 5min   | Error    |
+| 主分支合并 | Merge to main     | 全量测试套件                | < 20min  | Warning  |
+| 定时任务   | Nightly Build     | 全量测试 + 覆盖率报告       | < 30min  | Info     |
+| 手动触发   | pnpm test         | 用户指定范围                | 即时     | -        |
+| 发布前检查 | Release Branch    | 全量测试 + 性能 + 安全      | < 45min  | Critical |
 
 ### 关联维度评估
 
@@ -207,34 +207,34 @@ complexity: advanced
 ```typescript
 // ✅ 单元测试示例：工具函数
 // src/__tests__/utils/formatDate.test.ts
-import { formatDate, formatCurrency, parseQueryString } from '@/utils/format';
+import { formatDate, formatCurrency, parseQueryString } from "@/utils/format";
 
-describe('格式化工具函数', () => {
-  describe('formatDate', () => {
-    it('应正确格式化日期为 YYYY-MM-DD', () => {
-      const date = new Date('2026-11-01T12:00:00Z');
-      expect(formatDate(date)).toBe('2026-11-01');
+describe("格式化工具函数", () => {
+  describe("formatDate", () => {
+    it("应正确格式化日期为 YYYY-MM-DD", () => {
+      const date = new Date("2026-11-01T12:00:00Z");
+      expect(formatDate(date)).toBe("2026-11-01");
     });
 
-    it('应处理空值返回默认字符串', () => {
-      expect(formatDate(null)).toBe('-');
-      expect(formatDate(undefined)).toBe('-');
+    it("应处理空值返回默认字符串", () => {
+      expect(formatDate(null)).toBe("-");
+      expect(formatDate(undefined)).toBe("-");
     });
 
-    it('应支持自定义格式', () => {
-      const date = new Date('2026-11-01T12:00:00Z');
-      expect(formatDate(date, 'MM/DD/YYYY')).toBe('05/25/2026');
+    it("应支持自定义格式", () => {
+      const date = new Date("2026-11-01T12:00:00Z");
+      expect(formatDate(date, "MM/DD/YYYY")).toBe("05/25/2026");
     });
   });
 
-  describe('formatCurrency', () => {
-    it('应正确格式化货币金额', () => {
-      expect(formatCurrency(1234.5)).toBe('¥1,234.50');
-      expect(formatCurrency(0)).toBe('¥0.00');
+  describe("formatCurrency", () => {
+    it("应正确格式化货币金额", () => {
+      expect(formatCurrency(1234.5)).toBe("¥1,234.50");
+      expect(formatCurrency(0)).toBe("¥0.00");
     });
 
-    it('应处理负数', () => {
-      expect(formatCurrency(-100)).toBe('-¥100.00');
+    it("应处理负数", () => {
+      expect(formatCurrency(-100)).toBe("-¥100.00");
     });
   });
 });
@@ -243,12 +243,12 @@ describe('格式化工具函数', () => {
 #### 1.2 覆盖率要求
 
 | 文件类型         | 目标覆盖率 | 必须覆盖的场景                     |
-| --------------- | ---------- | ------------------------------------ |
-| 工具函数 (utils) | 100%       | 所有导出函数、边界条件、异常输入     |
-| Hooks            | > 95%      | 正常状态、加载态、错误态、卸载清理   |
-| Store/Context   | > 90%      | 所有 actions、getters、状态转换     |
-| 类型定义         | > 80%      | 类型守卫、类型断言、泛型约束        |
-| 配置文件         | > 70%      | 默认值、环境变量解析、校验逻辑      |
+| ---------------- | ---------- | ---------------------------------- |
+| 工具函数 (utils) | 100%       | 所有导出函数、边界条件、异常输入   |
+| Hooks            | > 95%      | 正常状态、加载态、错误态、卸载清理 |
+| Store/Context    | > 90%      | 所有 actions、getters、状态转换    |
+| 类型定义         | > 80%      | 类型守卫、类型断言、泛型约束       |
+| 配置文件         | > 70%      | 默认值、环境变量解析、校验逻辑     |
 
 ### 2. 组件测试 (Component Tests)
 
@@ -257,74 +257,74 @@ describe('格式化工具函数', () => {
 ```tsx
 // ✅ 组件测试示例：用户卡片
 // src/components/UserCard/__tests__/UserCard.test.tsx
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { UserCard } from '../UserCard';
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { UserCard } from "../UserCard";
 
 const mockUser = {
-  id: '1',
-  name: '张三',
-  email: 'zhangsan@example.com',
-  avatar: '/avatar.jpg',
-  role: 'admin',
+  id: "1",
+  name: "张三",
+  email: "zhangsan@example.com",
+  avatar: "/avatar.jpg",
+  role: "admin",
 };
 
-describe('UserCard 组件', () => {
+describe("UserCard 组件", () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  it('应正确渲染用户信息', () => {
+  it("应正确渲染用户信息", () => {
     render(<UserCard user={mockUser} />);
 
-    expect(screen.getByText('张三')).toBeInTheDocument();
-    expect(screen.getByText('zhangsan@example.com')).toBeInTheDocument();
-    expect(screen.getByAltText('张三的头像')).toHaveAttribute('src', '/avatar.jpg');
+    expect(screen.getByText("张三")).toBeInTheDocument();
+    expect(screen.getByText("zhangsan@example.com")).toBeInTheDocument();
+    expect(screen.getByAltText("张三的头像")).toHaveAttribute("src", "/avatar.jpg");
   });
 
-  it('应在点击时调用 onClick 回调', async () => {
+  it("应在点击时调用 onClick 回调", async () => {
     const mockOnClick = jest.fn();
     const user = userEvent.setup();
 
     render(<UserCard user={mockUser} onClick={mockOnClick} />);
 
-    await user.click(screen.getByRole('button'));
+    await user.click(screen.getByRole("button"));
 
     expect(mockOnClick).toHaveBeenCalledTimes(1);
     expect(mockOnClick).toHaveBeenCalledWith(mockUser);
   });
 
-  it('应显示管理员徽章', () => {
+  it("应显示管理员徽章", () => {
     render(<UserCard user={mockUser} />);
 
-    expect(screen.getByText('管理员')).toBeInTheDocument();
+    expect(screen.getByText("管理员")).toBeInTheDocument();
   });
 
-  it('应处理加载状态', () => {
+  it("应处理加载状态", () => {
     render(<UserCard isLoading />);
 
-    expect(screen.getByTestId('skeleton-loader')).toBeInTheDocument();
+    expect(screen.getByTestId("skeleton-loader")).toBeInTheDocument();
   });
 
-  it('应处理错误状态', () => {
+  it("应处理错误状态", () => {
     render(<UserCard error="用户数据加载失败" />);
 
-    expect(screen.getByText('用户数据加载失败')).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText("用户数据加载失败")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 });
 ```
 
 #### 2.2 测试场景清单
 
-| 场景类别       | 测试点                           | 优先级 |
-| -------------- | -------------------------------- | ------ |
-| **渲染测试**   | 正常渲染、空数据、加载中、错误   | P0     |
-| **交互测试**   | 点击、输入、拖拽、表单提交       | P0     |
-| **状态测试**   | Props变化、State更新、副作用     | P0     |
-| **事件测试**   | 回调触发、事件冒泡、自定义事件   | P1     |
-| **样式测试**   | 类名应用、响应式、主题切换       | P1     |
-| **无障碍测试** | 键盘导航、ARIA标签、屏幕阅读器   | P2     |
+| 场景类别       | 测试点                         | 优先级 |
+| -------------- | ------------------------------ | ------ |
+| **渲染测试**   | 正常渲染、空数据、加载中、错误 | P0     |
+| **交互测试**   | 点击、输入、拖拽、表单提交     | P0     |
+| **状态测试**   | Props变化、State更新、副作用   | P0     |
+| **事件测试**   | 回调触发、事件冒泡、自定义事件 | P1     |
+| **样式测试**   | 类名应用、响应式、主题切换     | P1     |
+| **无障碍测试** | 键盘导航、ARIA标签、屏幕阅读器 | P2     |
 
 ### 3. 集成测试 (Integration Tests)
 
@@ -333,76 +333,76 @@ describe('UserCard 组件', () => {
 ```typescript
 // ✅ API集成测试示例
 // src/__tests__/api/projects.integration.test.ts
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { http, HttpResponse } from 'msw';
-import { setupServer } from 'msw/node';
-import { getProjects, createProject, deleteProject } from '@/api/projects';
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { getProjects, createProject, deleteProject } from "@/api/projects";
 
 const server = setupServer(
   // Mock GET /api/projects
-  http.get('/api/projects', () => {
+  http.get("/api/projects", () => {
     return HttpResponse.json([
-      { id: '1', name: 'Project A', status: 'active' },
-      { id: '2', name: 'Project B', status: 'completed' },
+      { id: "1", name: "Project A", status: "active" },
+      { id: "2", name: "Project B", status: "completed" },
     ]);
   }),
 
   // Mock POST /api/projects
-  http.post('/api/projects', async ({ request }) => {
+  http.post("/api/projects", async ({ request }) => {
     const body = await request.json();
-    return HttpResponse.json({ id: '3', ...body }, { status: 201 });
+    return HttpResponse.json({ id: "3", ...body }, { status: 201 });
   }),
 
   // Mock DELETE /api/projects/:id
-  http.delete('/api/projects/:id', ({ params }) => {
+  http.delete("/api/projects/:id", ({ params }) => {
     return HttpResponse.json({ success: true, deletedId: params.id });
   }),
 );
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-describe('项目API集成测试', () => {
-  it('应成功获取项目列表', async () => {
+describe("项目API集成测试", () => {
+  it("应成功获取项目列表", async () => {
     const projects = await getProjects();
 
     expect(projects).toHaveLength(2);
     expect(projects[0]).toMatchObject({
-      id: '1',
-      name: 'Project A',
-      status: 'active',
+      id: "1",
+      name: "Project A",
+      status: "active",
     });
   });
 
-  it('应成功创建新项目', async () => {
+  it("应成功创建新项目", async () => {
     const newProject = await createProject({
-      name: 'Project C',
-      description: 'New project',
+      name: "Project C",
+      description: "New project",
     });
 
-    expect(newProject.id).toBe('3');
-    expect(newProject.name).toBe('Project C');
+    expect(newProject.id).toBe("3");
+    expect(newProject.name).toBe("Project C");
   });
 
-  it('应处理服务器错误', async () => {
+  it("应处理服务器错误", async () => {
     server.use(
-      http.get('/api/projects', () => {
-        return new HttpResponse(null, { status: 500, statusText: 'Internal Server Error' });
-      })
+      http.get("/api/projects", () => {
+        return new HttpResponse(null, { status: 500, statusText: "Internal Server Error" });
+      }),
     );
 
-    await expect(getProjects()).rejects.toThrow('Failed to fetch projects');
+    await expect(getProjects()).rejects.toThrow("Failed to fetch projects");
   });
 
-  it('应处理网络错误', async () => {
+  it("应处理网络错误", async () => {
     server.use(
-      http.get('/api/projects', () => {
-        return new HttpResponse.networkError('Network error')
-      })
+      http.get("/api/projects", () => {
+        return new HttpResponse.networkError("Network error");
+      }),
     );
 
-    await expect(getProjects()).rejects.toThrow('Network error');
+    await expect(getProjects()).rejects.toThrow("Network error");
   });
 });
 ```
@@ -412,11 +412,11 @@ describe('项目API集成测试', () => {
 ```typescript
 // ✅ 数据库集成测试示例
 // src/__tests__/db/users.integration.test.ts
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
-import { db } from '@/lib/database';
-import { createUser, getUserById, updateUser } from '@/repositories/userRepository';
+import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
+import { db } from "@/lib/database";
+import { createUser, getUserById, updateUser } from "@/repositories/userRepository";
 
-describe('用户数据库操作集成测试', () => {
+describe("用户数据库操作集成测试", () => {
   let testUserId: string;
 
   beforeAll(async () => {
@@ -430,14 +430,14 @@ describe('用户数据库操作集成测试', () => {
 
   beforeEach(async () => {
     // 清理测试数据
-    await db.query('DELETE FROM users WHERE email LIKE ?', ['%test.com%']);
+    await db.query("DELETE FROM users WHERE email LIKE ?", ["%test.com%"]);
   });
 
-  it('应创建并查询用户', async () => {
+  it("应创建并查询用户", async () => {
     const userData = {
-      name: 'Test User',
-      email: 'test@example.com',
-      password: 'hashedpassword123',
+      name: "Test User",
+      email: "test@example.com",
+      password: "hashedpassword123",
     };
 
     const user = await createUser(userData);
@@ -452,23 +452,23 @@ describe('用户数据库操作集成测试', () => {
     expect(fetchedUser).toEqual(user);
   });
 
-  it('应更新用户信息', async () => {
+  it("应更新用户信息", async () => {
     const updatedUser = await updateUser(testUserId, {
-      name: 'Updated Name',
+      name: "Updated Name",
     });
 
-    expect(updatedUser.name).toBe('Updated Name');
+    expect(updatedUser.name).toBe("Updated Name");
     expect(updatedUser.updatedAt).not.toBeNull();
   });
 
-  it('应处理唯一约束冲突', async () => {
+  it("应处理唯一约束冲突", async () => {
     const duplicateData = {
-      name: 'Another User',
-      email: 'test@example.com', // 相同邮箱
-      password: 'anotherhash',
+      name: "Another User",
+      email: "test@example.com", // 相同邮箱
+      password: "anotherhash",
     };
 
-    await expect(createUser(duplicateData)).rejects.toThrow('Duplicate entry');
+    await expect(createUser(duplicateData)).rejects.toThrow("Duplicate entry");
   });
 });
 ```
@@ -479,41 +479,41 @@ describe('用户数据库操作集成测试', () => {
 
 ```typescript
 // playwright.config.ts
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: './e2e',
+  testDir: "./e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [
-    ['html', { open: 'never' }],
-    ['junit', { outputFile: 'results/junit.xml' }],
+    ["html", { open: "never" }],
+    ["junit", { outputFile: "results/junit.xml" }],
   ],
   use: {
-    baseURL: 'http://localhost:3000',
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    baseURL: "http://localhost:3000",
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
   },
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
     },
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
     },
   ],
   webServer: {
-    command: 'pnpm dev',
-    url: 'http://localhost:3000',
+    command: "pnpm dev",
+    url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },
 });
@@ -523,19 +523,19 @@ export default defineConfig({
 
 ```typescript
 // e2e/user-workflow.spec.ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test.describe('用户工作流', () => {
+test.describe("用户工作流", () => {
   test.beforeEach(async ({ page }) => {
     // 登录
-    await page.goto('/login');
-    await page.fill('[data-testid="email-input"]', 'test@example.com');
-    await page.fill('[data-testid="password-input"]', 'password123');
+    await page.goto("/login");
+    await page.fill('[data-testid="email-input"]', "test@example.com");
+    await page.fill('[data-testid="password-input"]', "password123");
     await page.click('[data-testid="login-button"]');
-    await page.waitForURL('/dashboard');
+    await page.waitForURL("/dashboard");
   });
 
-  test('应完成创建项目的完整流程', async ({ page }) => {
+  test("应完成创建项目的完整流程", async ({ page }) => {
     // 导航到项目页面
     await page.click('[data-testid="nav-projects"]');
     await expect(page).toHaveURL(/\/projects/);
@@ -545,44 +545,44 @@ test.describe('用户工作流', () => {
     await expect(page.locator('[data-testid="project-modal"]')).toBeVisible();
 
     // 填写表单
-    await page.fill('[data-testid="project-name"]', 'E2E Test Project');
-    await page.fill('[data-testid="project-description"]', 'Created by E2E test');
-    await page.selectOption('[data-testid="project-type"]', 'web-app');
+    await page.fill('[data-testid="project-name"]', "E2E Test Project");
+    await page.fill('[data-testid="project-description"]', "Created by E2E test");
+    await page.selectOption('[data-testid="project-type"]', "web-app");
 
     // 提交表单
     await page.click('[data-testid="submit-btn"]');
 
     // 验证成功
-    await expect(page.locator('[data-testid="toast-success"]')).toContainText('项目创建成功');
-    await expect(page.locator('text=E2E Test Project')).toBeVisible();
+    await expect(page.locator('[data-testid="toast-success"]')).toContainText("项目创建成功");
+    await expect(page.locator("text=E2E Test Project")).toBeVisible();
   });
 
-  test('应正确处理文件上传流程', async ({ page }) => {
+  test("应正确处理文件上传流程", async ({ page }) => {
     // 进入项目详情
-    await page.goto('/projects/test-project-id');
+    await page.goto("/projects/test-project-id");
 
     // 上传文件
-    const fileChooserPromise = page.waitForEvent('filechooser');
+    const fileChooserPromise = page.waitForEvent("filechooser");
     await page.click('[data-testid="upload-btn"]');
     const fileChooser = await fileChooserPromise;
 
     await fileChooser.setFiles({
-      name: 'test-document.pdf',
-      mimeType: 'application/pdf',
-      buffer: Buffer.from('fake pdf content'),
+      name: "test-document.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("fake pdf content"),
     });
 
     // 验证上传成功
-    await expect(page.locator('[data-testid="file-item"]')).toContainText('test-document.pdf');
+    await expect(page.locator('[data-testid="file-item"]')).toContainText("test-document.pdf");
   });
 
-  test('AI对话功能应正常工作', async ({ page }) => {
+  test("AI对话功能应正常工作", async ({ page }) => {
     // 打开AI助手面板
     await page.click('[data-testid="ai-assistant-toggle"]');
     await expect(page.locator('[data-testid="ai-chat-panel"]')).toBeVisible();
 
     // 发送消息
-    await page.fill('[data-testid="ai-input"]', '帮我生成一个React组件');
+    await page.fill('[data-testid="ai-input"]', "帮我生成一个React组件");
     await page.click('[data-testid="ai-send-btn"]');
 
     // 等待响应
@@ -590,18 +590,18 @@ test.describe('用户工作流', () => {
 
     // 验证响应内容包含代码
     const responseText = await page.locator('[data-testid="ai-response"]').textContent();
-    expect(responseText).toContain('function');
-    expect(responseText).toContain('return');
+    expect(responseText).toContain("function");
+    expect(responseText).toContain("return");
   });
 });
 
-test.describe('异常场景处理', () => {
-  test('网络断开时应显示离线提示', async ({ page }) => {
+test.describe("异常场景处理", () => {
+  test("网络断开时应显示离线提示", async ({ page }) => {
     // 模拟离线
     await page.context().setOffline(true);
 
     // 尝试操作
-    await page.goto('/dashboard');
+    await page.goto("/dashboard");
     await expect(page.locator('[data-testid="offline-banner"]')).toBeVisible();
 
     // 恢复在线
@@ -609,15 +609,15 @@ test.describe('异常场景处理', () => {
     await expect(page.locator('[data-testid="offline-banner"]')).toBeHidden();
   });
 
-  test('会话过期时应跳转登录页', async ({ page }) => {
+  test("会话过期时应跳转登录页", async ({ page }) => {
     // 清除认证token
     await page.evaluate(() => {
-      localStorage.removeItem('auth_token');
+      localStorage.removeItem("auth_token");
     });
 
     // 刷新页面
     await page.reload();
-    await expect(page).toHaveURL('/login');
+    await expect(page).toHaveURL("/login");
     await expect(page.locator('[data-testid="session-expired-msg"]')).toBeVisible();
   });
 });
@@ -685,14 +685,14 @@ test.describe('性能基准测试', () => {
 
 ```typescript
 // e2e/security.spec.ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test.describe('安全漏洞检测', () => {
-  test('应防止XSS攻击', async ({ page }) => {
+test.describe("安全漏洞检测", () => {
+  test("应防止XSS攻击", async ({ page }) => {
     // 尝试注入XSS payload
     const xssPayload = '<script>alert("xss")</script>';
 
-    await page.goto('/search?q=' + encodeURIComponent(xssPayload));
+    await page.goto("/search?q=" + encodeURIComponent(xssPayload));
 
     // 验证脚本未被执行
     const alertFired = await page.evaluate(() => {
@@ -702,15 +702,15 @@ test.describe('安全漏洞检测', () => {
 
     // 验证内容被正确转义
     const content = await page.content();
-    expect(content).not.toContain('<script>');
+    expect(content).not.toContain("<script>");
   });
 
-  test('应防止CSRF攻击', async ({ page }) => {
+  test("应防止CSRF攻击", async ({ page }) => {
     // 检查表单是否包含CSRF token
-    await page.goto('/settings/profile');
+    await page.goto("/settings/profile");
 
     const csrfToken = await page.evaluate(() => {
-      const form = document.querySelector('form');
+      const form = document.querySelector("form");
       const input = form?.querySelector('input[name="_csrf"]');
       return input?.value;
     });
@@ -719,8 +719,8 @@ test.describe('安全漏洞检测', () => {
     expect(csrfToken).toHaveLength(32); // 假设CSRF token长度为32
   });
 
-  test('敏感信息不应暴露在客户端', async ({ page }) => {
-    await page.goto('/');
+  test("敏感信息不应暴露在客户端", async ({ page }) => {
+    await page.goto("/");
 
     // 检查localStorage
     const localStorageData = await page.evaluate(() => {
@@ -728,31 +728,31 @@ test.describe('安全漏洞检测', () => {
     });
 
     for (const [key, value] of localStorageData) {
-      expect(key).not.toContain('password');
-      expect(key).not.toContain('secret');
+      expect(key).not.toContain("password");
+      expect(key).not.toContain("secret");
       expect(String(value)).not.toMatch(/Bearer\s+\w+/);
     }
 
     // 检查JavaScript变量
     const hasSensitiveData = await page.evaluate(() => {
-      const scripts = Array.from(document.querySelectorAll('script'));
-      return scripts.some(script => {
-        const content = script.textContent || '';
-        return content.includes('api_key') ||
-               content.includes('password') ||
-               content.includes('secret');
+      const scripts = Array.from(document.querySelectorAll("script"));
+      return scripts.some((script) => {
+        const content = script.textContent || "";
+        return (
+          content.includes("api_key") || content.includes("password") || content.includes("secret")
+        );
       });
     });
 
     expect(hasSensitiveData).toBeFalsy();
   });
 
-  test('应正确实施速率限制', async ({ page }) => {
+  test("应正确实施速率限制", async ({ page }) => {
     const maxRequests = 10;
 
     for (let i = 0; i < maxRequests + 5; i++) {
-      const response = await page.request.post('/api/login', {
-        data: { email: 'test@test.com', password: 'wrong' },
+      const response = await page.request.post("/api/login", {
+        data: { email: "test@test.com", password: "wrong" },
       });
 
       if (i >= maxRequests) {
@@ -761,8 +761,8 @@ test.describe('安全漏洞检测', () => {
     }
 
     // 验证响应头包含限流信息
-    const response = await page.request.post('/api/login');
-    const retryAfter = response.headers()['retry-after'];
+    const response = await page.request.post("/api/login");
+    const retryAfter = response.headers()["retry-after"];
     expect(retryAfter).toBeTruthy();
   });
 });
@@ -779,9 +779,9 @@ test.describe('安全漏洞检测', () => {
 export default defineConfig({
   test: {
     coverage: {
-      provider: 'v8', // 或 'istanbul'
-      reporter: ['text', 'text-summary', 'html', 'lcov', 'json'],
-      reportsDirectory: './coverage',
+      provider: "v8", // 或 'istanbul'
+      reporter: ["text", "text-summary", "html", "lcov", "json"],
+      reportsDirectory: "./coverage",
 
       // 全局阈值
       thresholds: {
@@ -793,19 +793,19 @@ export default defineConfig({
 
       // 按目录配置不同阈值
       thresholdsByFile: {
-        'src/utils/**': {
+        "src/utils/**": {
           lines: 100,
           functions: 100,
           branches: 100,
           statements: 100,
         },
-        'src/hooks/**': {
+        "src/hooks/**": {
           lines: 95,
           functions: 95,
           branches: 90,
           statements: 95,
         },
-        'src/components/**': {
+        "src/components/**": {
           lines: 85,
           functions: 85,
           branches: 75,
@@ -815,13 +815,13 @@ export default defineConfig({
 
       // 排除文件
       exclude: [
-        'src/**/*.d.ts',
-        'src/**/*.test.{ts,tsx}',
-        'src/**/*.spec.{ts,tsx}',
-        'src/mocks/**',
-        'src/types/**',
-        'src/config/**',
-        'node_modules/**',
+        "src/**/*.d.ts",
+        "src/**/*.test.{ts,tsx}",
+        "src/**/*.spec.{ts,tsx}",
+        "src/mocks/**",
+        "src/types/**",
+        "src/config/**",
+        "node_modules/**",
       ],
 
       // 其他配置
@@ -873,46 +873,38 @@ export default defineConfig({
 
 ```typescript
 // vitest.config.ts
-import { defineConfig } from 'vitest/config';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
 
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      "@": path.resolve(__dirname, "./src"),
     },
   },
 
   test: {
     globals: true,
-    environment: 'jsdom', // 或 'node' for API tests
+    environment: "jsdom", // 或 'node' for API tests
 
     // 测试文件匹配模式
-    include: [
-      'src/**/*.{test,spec}.{ts,tsx}',
-      'e2e/**/*.{test,spec}.ts',
-    ],
+    include: ["src/**/*.{test,spec}.{ts,tsx}", "e2e/**/*.{test,spec}.ts"],
 
-    exclude: [
-      'node_modules',
-      'dist',
-      '.next',
-      'coverage',
-    ],
+    exclude: ["node_modules", "dist", ".next", "coverage"],
 
     // 设置文件
-    setupFiles: ['./src/test/setup.ts'],
+    setupFiles: ["./src/test/setup.ts"],
 
     // 全局设置文件
-    globalSetup: './src/test/global-setup.ts',
+    globalSetup: "./src/test/global-setup.ts",
 
     // CSS Modules支持
     css: {
       modules: {
-        classNameStrategy: 'non-scoped',
+        classNameStrategy: "non-scoped",
       },
     },
 
@@ -921,7 +913,7 @@ export default defineConfig({
     hookTimeout: 10000,
 
     // 并行配置
-    pool: 'threads',
+    pool: "threads",
     poolOptions: {
       threads: {
         singleThread: false,
@@ -932,12 +924,12 @@ export default defineConfig({
     },
 
     // 报告器
-    reporters: ['verbose', 'json', 'html'],
+    reporters: ["verbose", "json", "html"],
 
     // 输出目录
     coverage: {
-      provider: 'v8',
-      reporter: ['text', 'lcov', 'html'],
+      provider: "v8",
+      reporter: ["text", "lcov", "html"],
     },
   },
 });
@@ -1010,18 +1002,18 @@ vi.mock('next/image', () => ({
 
 ### 总体验收标准
 
-| 标准编号 | 验收项                        | 目标值       | 优先级 | 是否通过 | 实际值   |
-| -------- | ----------------------------- | ------------ | ------ | -------- | -------- |
-| TEST-01  | 单元测试语句覆盖率            | > 80%        | P0     | □        | XX%      |
-| TEST-02  | 单元测试分支覆盖率            | > 75%        | P0     | □        | XX%      |
-| TEST-03  | 单元测试函数覆盖率            | > 85%        | P0     | □        | XX%      |
-| TEST-04  | 组件测试覆盖率                | > 85%        | P0     | □        | XX%      |
-| TEST-05  | 集成测试覆盖率                | > 70%        | P1     | □        | XX%      |
-| TEST-06  | E2E测试关键流程覆盖率         | 100%         | P0     | □        | XX%      |
-| TEST-07  | 测试通过率                    | > 98%        | P0     | □        | XX%      |
-| TEST-08  | Flaky Test比例                | < 2%         | P1     | □        | XX%      |
-| TEST-09  | 性能测试通过率                | 100%         | P0     | □        | XX%      |
-| TEST-10  | 安全测试高危漏洞数            | 0            | P0     | □        | X        |
+| 标准编号 | 验收项                | 目标值 | 优先级 | 是否通过 | 实际值 |
+| -------- | --------------------- | ------ | ------ | -------- | ------ |
+| TEST-01  | 单元测试语句覆盖率    | > 80%  | P0     | □        | XX%    |
+| TEST-02  | 单元测试分支覆盖率    | > 75%  | P0     | □        | XX%    |
+| TEST-03  | 单元测试函数覆盖率    | > 85%  | P0     | □        | XX%    |
+| TEST-04  | 组件测试覆盖率        | > 85%  | P0     | □        | XX%    |
+| TEST-05  | 集成测试覆盖率        | > 70%  | P1     | □        | XX%    |
+| TEST-06  | E2E测试关键流程覆盖率 | 100%   | P0     | □        | XX%    |
+| TEST-07  | 测试通过率            | > 98%  | P0     | □        | XX%    |
+| TEST-08  | Flaky Test比例        | < 2%   | P1     | □        | XX%    |
+| TEST-09  | 性能测试通过率        | 100%   | P0     | □        | XX%    |
+| TEST-10  | 安全测试高危漏洞数    | 0      | P0     | □        | X      |
 
 ### 分级验收准则
 
@@ -1085,29 +1077,29 @@ vi.mock('next/image', () => ({
 
 ## 📋 报告概要
 
-| 属性           | 值                                      |
-| -------------- | --------------------------------------- |
-| **报告编号**   | RPT-TEST-{YYYYMMDD}-{SEQUENCE}          |
-| **项目名称**   | {PROJECT_NAME}                          |
-| **报告日期**   | {YYYY-MM-DD HH:MM}                      |
-| **验收阶段**   | 第三阶段：测试用例审核验收                 |
-| **测试负责人** | {TEST_LEADER_NAME}                      |
-| **Git Commit** | {COMMIT_HASH}                           |
-| **测试环境**   | Node {VERSION}, Chrome {VERSION}        |
+| 属性           | 值                               |
+| -------------- | -------------------------------- |
+| **报告编号**   | RPT-TEST-{YYYYMMDD}-{SEQUENCE}   |
+| **项目名称**   | {PROJECT_NAME}                   |
+| **报告日期**   | {YYYY-MM-DD HH:MM}               |
+| **验收阶段**   | 第三阶段：测试用例审核验收       |
+| **测试负责人** | {TEST_LEADER_NAME}               |
+| **Git Commit** | {COMMIT_HASH}                    |
+| **测试环境**   | Node {VERSION}, Chrome {VERSION} |
 
 ---
 
 ## 📊 测试总览
 
-| 维度           | 用例总数 | 通过数 | 失败数 | 跳过数 | 通过率 | 执行耗时 |
-| -------------- | -------- | ------ | ------ | ------ | ------ | -------- |
-| **单元测试**   | XXX      | XXX    | X      | X      | XX.X%  | XXs      |
-| **组件测试**   | XXX      | XXX    | X      | X      | XX.X%  | XXs      |
-| **集成测试**   | XXX      | XXX    | X      | X      | XX.X%  | XXs      |
-| **E2E测试**    | XX       | XX     | X      | 0      | XX.X%  | XXs      |
-| **性能测试**   | XX       | XX     | 0      | 0      | 100%   | XXs      |
-| **安全测试**   | XX       | XX     | 0      | 0      | 100%   | XXs      |
-| **总计**       | XXXX     | XXXX   | XX     | XX     | XX.X%  | XXmXXs   |
+| 维度         | 用例总数 | 通过数 | 失败数 | 跳过数 | 通过率 | 执行耗时 |
+| ------------ | -------- | ------ | ------ | ------ | ------ | -------- |
+| **单元测试** | XXX      | XXX    | X      | X      | XX.X%  | XXs      |
+| **组件测试** | XXX      | XXX    | X      | X      | XX.X%  | XXs      |
+| **集成测试** | XXX      | XXX    | X      | X      | XX.X%  | XXs      |
+| **E2E测试**  | XX       | XX     | X      | 0      | XX.X%  | XXs      |
+| **性能测试** | XX       | XX     | 0      | 0      | 100%   | XXs      |
+| **安全测试** | XX       | XX     | 0      | 0      | 100%   | XXs      |
+| **总计**     | XXXX     | XXXX   | XX     | XX     | XX.X%  | XXmXXs   |
 
 ---
 
@@ -1115,33 +1107,33 @@ vi.mock('next/image', () => ({
 
 ### 1. 整体覆盖率
 
-| 指标         | 当前值   | 目标值   | 状态   | 差距     |
-| ------------ | -------- | -------- | ------ | -------- |
-| Statements   | XX.X%    | 80%      | ✅/❌  | ±XX.X%   |
-| Branches     | XX.X%    | 75%      | ✅/❌  | ±XX.X%   |
-| Functions    | XX.X%    | 85%      | ✅/❌  | ±XX.X%   |
-| Lines        | XX.X%    | 80%      | ✅/❌  | ±XX.X%   |
+| 指标       | 当前值 | 目标值 | 状态  | 差距   |
+| ---------- | ------ | ------ | ----- | ------ |
+| Statements | XX.X%  | 80%    | ✅/❌ | ±XX.X% |
+| Branches   | XX.X%  | 75%    | ✅/❌ | ±XX.X% |
+| Functions  | XX.X%  | 85%    | ✅/❌ | ±XX.X% |
+| Lines      | XX.X%  | 80%    | ✅/❌ | ±XX.X% |
 
 ### 2. 模块覆盖率明细
 
-| 模块路径                    | 语句%  | 分支%  | 函数%  | 行%    | 状态   |
-| --------------------------- | ------ | ------ | ------ | ------ | ------ |
-| src/utils/                  | XX.X%  | XX.X%  | XX.X%  | XX.X%  | ✅/❌  |
-| src/hooks/                  | XX.X%  | XX.X%  | XX.X%  | XX.X%  | ✅/❌  |
-| src/components/             | XX.X%  | XX.X%  | XX.X%  | XX.X%  | ✅/❌  |
-| src/api/                    | XX.X%  | XX.X%  | XX.X%  | XX.X%  | ✅/❌  |
-| src/lib/                    | XX.X%  | XX.X%  | XX.X%  | XX.X%  | ✅/❌  |
-| src/pages/                  | XX.X%  | XX.X%  | XX.X%  | XX.X%  | ✅/❌  |
+| 模块路径        | 语句% | 分支% | 函数% | 行%   | 状态  |
+| --------------- | ----- | ----- | ----- | ----- | ----- |
+| src/utils/      | XX.X% | XX.X% | XX.X% | XX.X% | ✅/❌ |
+| src/hooks/      | XX.X% | XX.X% | XX.X% | XX.X% | ✅/❌ |
+| src/components/ | XX.X% | XX.X% | XX.X% | XX.X% | ✅/❌ |
+| src/api/        | XX.X% | XX.X% | XX.X% | XX.X% | ✅/❌ |
+| src/lib/        | XX.X% | XX.X% | XX.X% | XX.X% | ✅/❌ |
+| src/pages/      | XX.X% | XX.X% | XX.X% | XX.X% | ✅/❌ |
 
 ### 3. 未覆盖代码分析
 
 #### 低覆盖率文件 TOP 10
 
-| 文件路径                          | 覆盖率 | 未覆盖行数 | 建议               |
-| --------------------------------- | ------ | ---------- | ------------------ |
-| src/components/ComplexChart.tsx   | XX.X%  | XX         | 拆分为小组件       |
-| src/pages/Dashboard.tsx           | XX.X%  | XX         | 提取自定义Hooks     |
-| src/helpers/dataTransformer.ts    | XX.X%  | XX         | 增加边界条件测试   |
+| 文件路径                        | 覆盖率 | 未覆盖行数 | 建议             |
+| ------------------------------- | ------ | ---------- | ---------------- |
+| src/components/ComplexChart.tsx | XX.X%  | XX         | 拆分为小组件     |
+| src/pages/Dashboard.tsx         | XX.X%  | XX         | 提取自定义Hooks  |
+| src/helpers/dataTransformer.ts  | XX.X%  | XX         | 增加边界条件测试 |
 
 ---
 
@@ -1149,27 +1141,27 @@ vi.mock('next/image', () => ({
 
 ### 失败用例列表
 
-| 用例ID   | 所属模块 | 用例名称               | 错误信息                     | 严重程度 | 重试次数 | 状态   |
-| -------- | -------- | ---------------------- | ---------------------------- | -------- | -------- | ------ |
-| TC-001   | Unit     | should handle null input | Expected null but got undefined | High   | 3       | 🔧修复中|
-| TC-002   | E2E      | should submit form      | Timeout waiting for element  | Medium  | 2       | 📝待分析|
+| 用例ID | 所属模块 | 用例名称                 | 错误信息                        | 严重程度 | 重试次数 | 状态     |
+| ------ | -------- | ------------------------ | ------------------------------- | -------- | -------- | -------- |
+| TC-001 | Unit     | should handle null input | Expected null but got undefined | High     | 3        | 🔧修复中 |
+| TC-002 | E2E      | should submit form       | Timeout waiting for element     | Medium   | 2        | 📝待分析 |
 
 ### 失败原因分类
 
-| 失败原因分类       | 数量   | 占比   | 主要原因说明                 |
-| ------------------ | ------ | ------ | ---------------------------- |
-| 代码Bug            | X      | XX%    | 功能实现与预期不符           |
-| 测试代码问题       | X      | XX%    | 测试用例本身编写错误         |
-| 环境问题           | X      | XX%    | 依赖服务不可用/数据不一致    |
-| Flaky Test         | X      | XX%    | 时序问题/竞态条件            |
-| 数据问题           | X      | XX%    | 测试数据缺失或脏数据         |
+| 失败原因分类 | 数量 | 占比 | 主要原因说明              |
+| ------------ | ---- | ---- | ------------------------- |
+| 代码Bug      | X    | XX%  | 功能实现与预期不符        |
+| 测试代码问题 | X    | XX%  | 测试用例本身编写错误      |
+| 环境问题     | X    | XX%  | 依赖服务不可用/数据不一致 |
+| Flaky Test   | X    | XX%  | 时序问题/竞态条件         |
+| 数据问题     | X    | XX%  | 测试数据缺失或脏数据      |
 
 ### 修复计划
 
-| 用例ID   | 问题根因 | 修复方案                   | 负责人 | 截止日期 | 状态   |
-| -------- | -------- | -------------------------- | ------ | -------- | ------ |
-| TC-001   | 边界条件遗漏 | 增加null check测试       | 张三   | 2026-11-01 | 进行中 |
-| TC-002   | 元素等待不足 | 增加显式等待和重试逻辑   | 李四   | 2026-11-01 | 待开始 |
+| 用例ID | 问题根因     | 修复方案               | 负责人 | 截止日期   | 状态   |
+| ------ | ------------ | ---------------------- | ------ | ---------- | ------ |
+| TC-001 | 边界条件遗漏 | 增加null check测试     | 张三   | 2026-11-01 | 进行中 |
+| TC-002 | 元素等待不足 | 增加显式等待和重试逻辑 | 李四   | 2026-11-01 | 待开始 |
 
 ---
 
@@ -1177,21 +1169,21 @@ vi.mock('next/image', () => ({
 
 ### Core Web Vitals
 
-| 指标名称                | 当前值   | 目标值   | 状态   | 页面               |
-| ----------------------- | -------- | -------- | ------ | ------------------ |
-| First Contentful Paint | XXXXms   | < 1800ms | ✅/❌  | / (首页)           |
-| Largest Contentful Paint| XXXXms  | < 2500ms | ✅/❌  | /dashboard         |
-| Time to Interactive    | XXXXms   | < 3800ms | ✅/❌  | /projects          |
-| Cumulative Layout Shift| X.XX     | < 0.1    | ✅/❌  | All Pages          |
-| First Input Delay      | XXXms    | < 100ms  | ✅/❌  | Interactive Pages  |
+| 指标名称                 | 当前值 | 目标值   | 状态  | 页面              |
+| ------------------------ | ------ | -------- | ----- | ----------------- |
+| First Contentful Paint   | XXXXms | < 1800ms | ✅/❌ | / (首页)          |
+| Largest Contentful Paint | XXXXms | < 2500ms | ✅/❌ | /dashboard        |
+| Time to Interactive      | XXXXms | < 3800ms | ✅/❌ | /projects         |
+| Cumulative Layout Shift  | X.XX   | < 0.1    | ✅/❌ | All Pages         |
+| First Input Delay        | XXXms  | < 100ms  | ✅/❌ | Interactive Pages |
 
 ### API性能
 
-| API端点                    | P50    | P95    | P99    | QPS    | 状态   |
-| -------------------------- | ------ | ------ | ------ | ------ | ------ |
-| GET /api/files             | XXms   | XXXms  | XXXms  | XXX    | ✅/❌  |
-| POST /api/auth/login       | XXms   | XXXms  | XXXms  | XXX    | ✅/❌  |
-| POST /ai/chat              | XXXms  | XXXXms | XXXXms | XX     | ✅/❌  |
+| API端点              | P50   | P95    | P99    | QPS | 状态  |
+| -------------------- | ----- | ------ | ------ | --- | ----- |
+| GET /api/files       | XXms  | XXXms  | XXXms  | XXX | ✅/❌ |
+| POST /api/auth/login | XXms  | XXXms  | XXXms  | XXX | ✅/❌ |
+| POST /ai/chat        | XXXms | XXXXms | XXXXms | XX  | ✅/❌ |
 
 ---
 
@@ -1199,17 +1191,17 @@ vi.mock('next/image', () => ({
 
 ### OWASP Top 10检查结果
 
-| 漏洞类别               | 发现数 | 严重程度 | 状态   | 备注               |
-| ---------------------- | ------ | -------- | ------ | ------------------ |
-| Injection (注入攻击)   | 0      | -        | ✅     | 无SQL/NoSQL注入     |
-| Broken Auth (身份失效) | 0      | -        | ✅     | Token刷新正常        |
-| Sensitive Data Exposure | 0     | -        | ✅     | 加密存储正常         |
-| XSS                     | 0      | -        | ✅     | 输出编码正确         |
-| Broken Access Control   | 1      | Medium   | ⚠️     | 权限边界case待修复   |
-| Security Misconfig      | 0      | -        | ✅     | Headers配置正确      |
-| CSRF                    | 0      | -        | ✅     | Token验证正常        |
-| Using Components w/KV   | 0      | -        | ✅     | 依赖无已知漏洞       |
-| ...                     | ...    | ...      | ...    | ...                |
+| 漏洞类别                | 发现数 | 严重程度 | 状态 | 备注               |
+| ----------------------- | ------ | -------- | ---- | ------------------ |
+| Injection (注入攻击)    | 0      | -        | ✅   | 无SQL/NoSQL注入    |
+| Broken Auth (身份失效)  | 0      | -        | ✅   | Token刷新正常      |
+| Sensitive Data Exposure | 0      | -        | ✅   | 加密存储正常       |
+| XSS                     | 0      | -        | ✅   | 输出编码正确       |
+| Broken Access Control   | 1      | Medium   | ⚠️   | 权限边界case待修复 |
+| Security Misconfig      | 0      | -        | ✅   | Headers配置正确    |
+| CSRF                    | 0      | -        | ✅   | Token验证正常      |
+| Using Components w/KV   | 0      | -        | ✅   | 依赖无已知漏洞     |
+| ...                     | ...    | ...      | ...  | ...                |
 
 ---
 
@@ -1250,12 +1242,12 @@ vi.mock('next/image', () => ({
 
 ## 📝 签字确认
 
-| 角色           | 姓名   | 日期       | 意见   |
-| -------------- | ------ | ---------- | ------ |
-| 测试负责人     |        | YYYY-MM-DD |        |
-| 开发负责人     |        | YYYY-MM-DD |        |
-| QA经理         |        | YYYY-MM-DD |        |
-| 技术负责人     |        | YYYY-MM-DD |        |
+| 角色       | 姓名 | 日期       | 意见 |
+| ---------- | ---- | ---------- | ---- |
+| 测试负责人 |      | YYYY-MM-DD |      |
+| 开发负责人 |      | YYYY-MM-DD |      |
+| QA经理     |      | YYYY-MM-DD |      |
+| 技术负责人 |      | YYYY-MM-DD |      |
 
 ---
 
@@ -1289,7 +1281,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - run: pnpm install
       - run: pnpm test:unit -- --coverage
@@ -1371,8 +1363,8 @@ jobs:
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

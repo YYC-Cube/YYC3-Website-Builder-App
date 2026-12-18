@@ -39,12 +39,12 @@ phase: development
 
 ### 1.1 必备工具
 
-| 工具 | 版本要求 | 说明 |
-| ---- | ---- | ---- |
-| Node.js | ≥ 20.0.0 | 推荐 LTS 版本 |
-| pnpm | ≥ 9.0.0 | 包管理器（禁止使用 npm/yarn） |
-| Git | ≥ 2.40 | 版本控制 |
-| VS Code / Trae IDE | 最新版 | 推荐编辑器 |
+| 工具               | 版本要求 | 说明                          |
+| ------------------ | -------- | ----------------------------- |
+| Node.js            | ≥ 20.0.0 | 推荐 LTS 版本                 |
+| pnpm               | ≥ 9.0.0  | 包管理器（禁止使用 npm/yarn） |
+| Git                | ≥ 2.40   | 版本控制                      |
+| VS Code / Trae IDE | 最新版   | 推荐编辑器                    |
 
 ### 1.2 安装步骤
 
@@ -110,13 +110,13 @@ YYC3-CloudPivot-Intelli-Matrix-Dev/
 
 ### 2.2 核心概念速览
 
-| 概念 | 说明 | 文件参考 |
-| ---- | ---- | ---- |
-| **Shell** | 系统外壳，提供注册/路由/存储/事件总线 | `packages/shell/src/` |
-| **SystemRegistration** | 每个插件包的注册接口 | `packages/shell/src/types.ts` |
-| **EventBus** | 跨插件包通信总线 | `packages/shell/src/event-bus.ts` |
-| **AI Family** | 8位家人中枢系统 | `packages/plugin-ai-family/` |
-| **双主题** | THEME_MODERN + THEME_ANCIENT | `packages/shell/src/theme.ts` |
+| 概念                   | 说明                                  | 文件参考                          |
+| ---------------------- | ------------------------------------- | --------------------------------- |
+| **Shell**              | 系统外壳，提供注册/路由/存储/事件总线 | `packages/shell/src/`             |
+| **SystemRegistration** | 每个插件包的注册接口                  | `packages/shell/src/types.ts`     |
+| **EventBus**           | 跨插件包通信总线                      | `packages/shell/src/event-bus.ts` |
+| **AI Family**          | 8位家人中枢系统                       | `packages/plugin-ai-family/`      |
+| **双主题**             | THEME_MODERN + THEME_ANCIENT          | `packages/shell/src/theme.ts`     |
 
 ---
 
@@ -159,9 +159,7 @@ export function register(): SystemRegistration {
     icon: Sparkles,
     color: "#00FF88",
     order: 50,
-    menuItems: [
-      { path: "/example", label: "首页" },
-    ],
+    menuItems: [{ path: "/example", label: "首页" }],
     routes: [],
     hubCommands: [],
   };
@@ -193,35 +191,35 @@ npx tsc --noEmit   # 零错误
 
 ## 四、开发红线
 
-| 红线 | 说明 |
-| ---- | ---- |
-| ❌ 禁止直接 import 其他插件包的内部组件 | 使用 EventBus 通信 |
-| ❌ 禁止直接读写其他插件包的 localStorage | 使用各自 `createSystemStorage(id)` |
-| ❌ 禁止修改 `packages/shell/src/types.ts` 的接口定义 | 通过扩展而非修改 |
-| ❌ 禁止使用 npm/yarn 安装依赖 | 统一使用 pnpm |
-| ❌ 禁止提交 TypeScript 有错误的代码 | `tsc --noEmit` 必须通过 |
-| ❌ 禁止提交测试未通过的代码 | `vitest run` 必须全绿 |
+| 红线                                                 | 说明                               |
+| ---------------------------------------------------- | ---------------------------------- |
+| ❌ 禁止直接 import 其他插件包的内部组件              | 使用 EventBus 通信                 |
+| ❌ 禁止直接读写其他插件包的 localStorage             | 使用各自 `createSystemStorage(id)` |
+| ❌ 禁止修改 `packages/shell/src/types.ts` 的接口定义 | 通过扩展而非修改                   |
+| ❌ 禁止使用 npm/yarn 安装依赖                        | 统一使用 pnpm                      |
+| ❌ 禁止提交 TypeScript 有错误的代码                  | `tsc --noEmit` 必须通过            |
+| ❌ 禁止提交测试未通过的代码                          | `vitest run` 必须全绿              |
 
 ---
 
 ## 五、下一步
 
-| 文档 | 说明 |
-| ---- | ---- |
+| 文档                                      | 说明                      |
+| ----------------------------------------- | ------------------------- |
 | [项目架构总纲](./YYC3-开发者-架构总纲.md) | 深入理解 Shell + 插件体系 |
-| [插件开发指南](./YYC3-开发者-插件开发.md) | 完整插件开发流程 |
-| [编码规范手册](./YYC3-开发者-编码规范.md) | 代码标头、命名、风格 |
-| [测试策略](./YYC3-开发者-测试策略.md) | 测试编写指南 |
+| [插件开发指南](./YYC3-开发者-插件开发.md) | 完整插件开发流程          |
+| [编码规范手册](./YYC3-开发者-编码规范.md) | 代码标头、命名、风格      |
+| [测试策略](./YYC3-开发者-测试策略.md)     | 测试编写指南              |
 | [多端适配指南](./YYC3-开发者-多端适配.md) | Web / 桌面 / 经典三端适配 |
-| [安全合规手册](./YYC3-开发者-安全合规.md) | 数据、密钥与权限红线 |
-| [部署运维指南](./YYC3-开发者-部署运维.md) | 构建、容器与监控 |
+| [安全合规手册](./YYC3-开发者-安全合规.md) | 数据、密钥与权限红线      |
+| [部署运维指南](./YYC3-开发者-部署运维.md) | 构建、容器与监控          |
 
 ---
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                          | 作者      |
+| ------ | ---------- | --------------------------------------------------------------------------------- | --------- |
 | v1.1.0 | 2026-11-01 | 统一标头标尾 · 品牌标识统一为 YYC³ · 排版与语法规范化 · 时间基准统一为 2026-11-01 | YYC³ Team |
 
 ---

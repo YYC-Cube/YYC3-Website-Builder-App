@@ -80,13 +80,13 @@ complexity: advanced
 
 ### 核心价值主张
 
-| 维度       | 价值主张                                   | 实现方式                              |
-| ---------- | ------------------------------------------ | ------------------------------------- |
-| **时间维** | 快速组件级反馈，问题精准定位                | 热更新测试，变更文件自动关联，<2s响应 |
-| **空间维** | 全量组件覆盖，无遗漏盲区                    | 原子→分子→有机体→模板→页面全覆盖     |
-| **属性维** | 渲染可预测、交互可验证、状态可追溯          | 快照测试、行为测试、状态机验证        |
-| **事件维** | 用户操作完整模拟，边界条件充分覆盖           | userEvent真实模拟，异常流程完整测试   |
-| **关联维** | 组件间通信清晰，Props/Context依赖明确        | Mock隔离，依赖注入，接口契约测试      |
+| 维度       | 价值主张                              | 实现方式                              |
+| ---------- | ------------------------------------- | ------------------------------------- |
+| **时间维** | 快速组件级反馈，问题精准定位          | 热更新测试，变更文件自动关联，<2s响应 |
+| **空间维** | 全量组件覆盖，无遗漏盲区              | 原子→分子→有机体→模板→页面全覆盖      |
+| **属性维** | 渲染可预测、交互可验证、状态可追溯    | 快照测试、行为测试、状态机验证        |
+| **事件维** | 用户操作完整模拟，边界条件充分覆盖    | userEvent真实模拟，异常流程完整测试   |
+| **关联维** | 组件间通信清晰，Props/Context依赖明确 | Mock隔离，依赖注入，接口契约测试      |
 
 ---
 
@@ -96,13 +96,13 @@ complexity: advanced
 
 #### 度量指标
 
-| 指标名称              | 目标值    | 测量方法                    | 优先级 |
-| --------------------- | --------- | --------------------------- | ------ |
-| 单个组件测试执行时间  | < 100ms   | Vitest + @testing-library  | P0     |
-| 组件测试套件总耗时    | < 120s    | 并行执行统计                | P0     |
-| 快照测试对比耗时      | < 5s      | Jest snapshot diff         | P1     |
-| 视觉回归测试耗时      | < 60s     | Percy/Chromatic            | P2     |
-| PR增量组件测试响应    | < 30s     | CI/CD Pipeline             | P0     |
+| 指标名称             | 目标值  | 测量方法                  | 优先级 |
+| -------------------- | ------- | ------------------------- | ------ |
+| 单个组件测试执行时间 | < 100ms | Vitest + @testing-library | P0     |
+| 组件测试套件总耗时   | < 120s  | 并行执行统计              | P0     |
+| 快照测试对比耗时     | < 5s    | Jest snapshot diff        | P1     |
+| 视觉回归测试耗时     | < 60s   | Percy/Chromatic           | P2     |
+| PR增量组件测试响应   | < 30s   | CI/CD Pipeline            | P0     |
 
 ### 空间维度评估
 
@@ -159,35 +159,35 @@ complexity: advanced
 
 #### 质量属性指标
 
-| 属性类别       | 具体指标                   | 目标值   | 权重   | 测量方法                      |
-| -------------- | -------------------------- | -------- | ------ | ----------------------------- |
-| **渲染正确性**  | 正常状态渲染通过率          | 100%     | 15%    | render() + screen queries     |
-|                | 边界条件渲染通过率          | > 98%    | 10%    | edge case testing              |
-|                | 错误状态渲染通过率          | 100%     | 10%    | error boundary testing         |
-| **交互可靠性**  | 用户事件处理正确率          | > 99%    | 15%    | userEvent simulation           |
-|                | 表单提交成功率              | > 99%    | 10%    | form submission testing        |
-|                | 异步操作完成率              | > 98%    | 10%    | waitFor + async testing        |
-| **状态一致性**  | Props变化响应正确率         | 100%     | 10%    | rerender on props change       |
-|                | Context消费正确率           | > 98%    | 5%     | context provider testing       |
-|                | State转换正确率             | > 97%    | 5%     | state machine testing          |
-| **可访问性**    | ARIA属性完整性              | 100%     | 10%    | axe-core / jest-axe            |
-|                | 键盘导航可用性              | 100%     | 5%     | keyboard navigation test       |
-|                | 屏幕阅读器兼容性            | > 98%    | 5%     | role/label testing             |
+| 属性类别       | 具体指标            | 目标值 | 权重 | 测量方法                  |
+| -------------- | ------------------- | ------ | ---- | ------------------------- |
+| **渲染正确性** | 正常状态渲染通过率  | 100%   | 15%  | render() + screen queries |
+|                | 边界条件渲染通过率  | > 98%  | 10%  | edge case testing         |
+|                | 错误状态渲染通过率  | 100%   | 10%  | error boundary testing    |
+| **交互可靠性** | 用户事件处理正确率  | > 99%  | 15%  | userEvent simulation      |
+|                | 表单提交成功率      | > 99%  | 10%  | form submission testing   |
+|                | 异步操作完成率      | > 98%  | 10%  | waitFor + async testing   |
+| **状态一致性** | Props变化响应正确率 | 100%   | 10%  | rerender on props change  |
+|                | Context消费正确率   | > 98%  | 5%   | context provider testing  |
+|                | State转换正确率     | > 97%  | 5%   | state machine testing     |
+| **可访问性**   | ARIA属性完整性      | 100%   | 10%  | axe-core / jest-axe       |
+|                | 键盘导航可用性      | 100%   | 5%   | keyboard navigation test  |
+|                | 屏幕阅读器兼容性    | > 98%  | 5%   | role/label testing        |
 
 ### 事件维度评估
 
 #### 用户交互事件矩阵
 
-| 事件类别       | 触发方式                   | 测试要点                     | 必须覆盖的场景           | 优先级 |
-| -------------- | -------------------------- | ---------------------------- | ------------------------ | ------ |
-| **点击事件**   | click, doubleClick         | 回调触发、防重复、禁用态     | 正常点击、快速双击、禁用 | P0     |
-| **输入事件**   | change, input, focus       | 值更新、校验、格式化         | 正常输入、清空、粘贴     | P0     |
-| **键盘事件**   | keyDown, keyUp, keyPress   | 快捷键、Tab导航、Enter提交   | Enter、Escape、Tab顺序   | P0     |
-| **表单事件**   | submit, reset, invalid     | 提交逻辑、重置、校验错误     | 成功提交、校验失败、重置 | P0     |
-| **拖拽事件**   | dragStart, dragEnd, drop   | 拖拽排序、文件拖入           | 开始拖拽、悬停、放置     | P1     |
-| **滚动事件**   | scroll, wheel              | 无限加载、吸顶效果           | 到底部、向上滚动         | P1     |
-| **触摸事件**   | touchStart, touchEnd       | 手势识别、移动端交互         | 点击、长按、滑动         | P2     |
-| **焦点事件**   | focus, blur, focusIn       | 焦点陷阱、自动聚焦           | 获焦、失焦、焦点恢复     | P1     |
+| 事件类别     | 触发方式                 | 测试要点                   | 必须覆盖的场景           | 优先级 |
+| ------------ | ------------------------ | -------------------------- | ------------------------ | ------ |
+| **点击事件** | click, doubleClick       | 回调触发、防重复、禁用态   | 正常点击、快速双击、禁用 | P0     |
+| **输入事件** | change, input, focus     | 值更新、校验、格式化       | 正常输入、清空、粘贴     | P0     |
+| **键盘事件** | keyDown, keyUp, keyPress | 快捷键、Tab导航、Enter提交 | Enter、Escape、Tab顺序   | P0     |
+| **表单事件** | submit, reset, invalid   | 提交逻辑、重置、校验错误   | 成功提交、校验失败、重置 | P0     |
+| **拖拽事件** | dragStart, dragEnd, drop | 拖拽排序、文件拖入         | 开始拖拽、悬停、放置     | P1     |
+| **滚动事件** | scroll, wheel            | 无限加载、吸顶效果         | 到底部、向上滚动         | P1     |
+| **触摸事件** | touchStart, touchEnd     | 手势识别、移动端交互       | 点击、长按、滑动         | P2     |
+| **焦点事件** | focus, blur, focusIn     | 焦点陷阱、自动聚焦         | 获焦、失焦、焦点恢复     | P1     |
 
 ### 关联维度评估
 
@@ -231,76 +231,88 @@ complexity: advanced
 
 ```tsx
 // src/components/ui/Button/__tests__/Button.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { Button } from '../Button';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Button } from "../Button";
 
-describe('Button 组件', () => {
+describe("Button 组件", () => {
   const user = userEvent.setup();
 
-  it('应正确渲染文本内容', () => {
+  it("应正确渲染文本内容", () => {
     render(<Button>Click me</Button>);
 
-    expect(screen.getByRole('button', { name: /click me/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /click me/i })).toBeInTheDocument();
   });
 
-  it('应在点击时调用 onClick 回调', async () => {
+  it("应在点击时调用 onClick 回调", async () => {
     const handleClick = jest.fn();
     render(<Button onClick={handleClick}>Click me</Button>);
 
-    await user.click(screen.getByRole('button'));
+    await user.click(screen.getByRole("button"));
 
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  it('应支持不同变体样式', () => {
+  it("应支持不同变体样式", () => {
     const { rerender } = render(<Button variant="default">Default</Button>);
-    expect(screen.getByRole('button')).toHaveClass('bg-primary');
+    expect(screen.getByRole("button")).toHaveClass("bg-primary");
 
     rerender(<Button variant="destructive">Destructive</Button>);
-    expect(screen.getByRole('button')).toHaveClass('bg-destructive');
+    expect(screen.getByRole("button")).toHaveClass("bg-destructive");
 
     rerender(<Button variant="outline">Outline</Button>);
-    expect(screen.getByRole('button')).toHaveClass('border-input');
+    expect(screen.getByRole("button")).toHaveClass("border-input");
   });
 
-  it('应支持不同尺寸', () => {
+  it("应支持不同尺寸", () => {
     const { rerender } = render(<Button size="default">Default</Button>);
-    expect(screen.getByRole('button')).toHaveClass('h-10');
+    expect(screen.getByRole("button")).toHaveClass("h-10");
 
     rerender(<Button size="sm">Small</Button>);
-    expect(screen.getByRole('button')).toHaveClass('h-9');
+    expect(screen.getByRole("button")).toHaveClass("h-9");
 
     rerender(<Button size="lg">Large</Button>);
-    expect(screen.getByRole('button')).toHaveClass('h-11');
+    expect(screen.getByRole("button")).toHaveClass("h-11");
 
     rerender(<Button size="icon">Icon</Button>);
-    expect(screen.getByRole('button')).toHaveClass('h-10 w-10');
+    expect(screen.getByRole("button")).toHaveClass("h-10 w-10");
   });
 
-  it('禁用状态下不应触发点击', async () => {
+  it("禁用状态下不应触发点击", async () => {
     const handleClick = jest.fn();
-    render(<Button disabled onClick={handleClick}>Disabled</Button>);
+    render(
+      <Button disabled onClick={handleClick}>
+        Disabled
+      </Button>,
+    );
 
-    await user.click(screen.getByRole('button'));
+    await user.click(screen.getByRole("button"));
 
     expect(handleClick).not.toHaveBeenCalled();
-    expect(screen.getByRole('button')).toBeDisabled();
+    expect(screen.getByRole("button")).toBeDisabled();
   });
 
-  it('加载状态下应显示 Spinner 并禁用点击', async () => {
+  it("加载状态下应显示 Spinner 并禁用点击", async () => {
     const handleClick = jest.fn();
-    render(<Button isLoading onClick={handleClick}>Loading</Button>);
+    render(
+      <Button isLoading onClick={handleClick}>
+        Loading
+      </Button>,
+    );
 
-    expect(screen.getByTestId('spinner')).toBeInTheDocument();
-    await user.click(screen.getByRole('button'));
+    expect(screen.getByTestId("spinner")).toBeInTheDocument();
+    await user.click(screen.getByRole("button"));
     expect(handleClick).not.toHaveBeenCalled();
   });
 
-  it('作为链接时应渲染为 <a> 标签', () => {
-    render(<Button asChild><a href="/test">Link</a></Button>);
+  it("作为链接时应渲染为 <a> 标签", () => {
+    render(
+      <Button asChild>
+        <a href="/test">Link</a>
+      </Button>,
+    );
 
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/test');
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/test");
   });
 });
 ```
@@ -309,71 +321,71 @@ describe('Button 组件', () => {
 
 ```tsx
 // src/components/ui/Input/__tests__/Input.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { Input } from '../Input';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Input } from "../Input";
 
-describe('Input 组件', () => {
+describe("Input 组件", () => {
   const user = userEvent.setup();
 
-  it('应正确渲染并接受用户输入', async () => {
+  it("应正确渲染并接受用户输入", async () => {
     const handleChange = jest.fn();
     render(<Input onChange={handleChange} placeholder="Enter text" />);
 
-    const input = screen.getByPlaceholderText('Enter text');
-    await user.type(input, 'Hello World');
+    const input = screen.getByPlaceholderText("Enter text");
+    await user.type(input, "Hello World");
 
-    expect(input).toHaveValue('Hello World');
+    expect(input).toHaveValue("Hello World");
     expect(handleChange).toHaveBeenCalled();
   });
 
-  it('应支持受控模式', async () => {
+  it("应支持受控模式", async () => {
     const { rerender } = render(<Input value="" readOnly />);
 
-    const input = screen.getByRole('textbox');
-    expect(input).toHaveValue('');
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveValue("");
 
     rerender(<Input value="Controlled" readOnly />);
-    expect(input).toHaveValue('Controlled');
+    expect(input).toHaveValue("Controlled");
   });
 
-  it('应显示错误状态', () => {
+  it("应显示错误状态", () => {
     render(<Input error="This field is required" />);
 
-    expect(screen.getByRole('alert')).toHaveTextContent('This field is required');
-    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole("alert")).toHaveTextContent("This field is required");
+    expect(screen.getByRole("textbox")).toHaveAttribute("aria-invalid", "true");
   });
 
-  it('应支持不同类型', () => {
+  it("应支持不同类型", () => {
     const { rerender } = render(<Input type="text" />);
-    expect(screen.getByRole('textbox')).toHaveAttribute('type', 'text');
+    expect(screen.getByRole("textbox")).toHaveAttribute("type", "text");
 
     rerender(<Input type="password" />);
-    expect(screen.getByLabelText(/password/i)).toHaveAttribute('type', 'password');
+    expect(screen.getByLabelText(/password/i)).toHaveAttribute("type", "password");
 
     rerender(<Input type="email" />);
-    expect(screen.getByRole('textbox')).toHaveAttribute('type', 'email');
+    expect(screen.getByRole("textbox")).toHaveAttribute("type", "email");
   });
 
-  it('应支持前缀和后缀图标', () => {
+  it("应支持前缀和后缀图标", () => {
     render(
       <Input
         prefix={<span data-testid="prefix">🔍</span>}
         suffix={<span data-testid="suffix">✓</span>}
-      />
+      />,
     );
 
-    expect(screen.getByTestId('prefix')).toBeInTheDocument();
-    expect(screen.getByTestId('suffix')).toBeInTheDocument();
+    expect(screen.getByTestId("prefix")).toBeInTheDocument();
+    expect(screen.getByTestId("suffix")).toBeInTheDocument();
   });
 
-  it('清除按钮应能清空输入', async () => {
+  it("清除按钮应能清空输入", async () => {
     const onClear = jest.fn();
     render(<Input defaultValue="text" clearable onClear={onClear} />);
 
-    await user.click(screen.getByTestId('clear-button'));
+    await user.click(screen.getByTestId("clear-button"));
 
-    expect(screen.getByRole('textbox')).toHaveValue('');
+    expect(screen.getByRole("textbox")).toHaveValue("");
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 });
@@ -385,73 +397,69 @@ describe('Input 组件', () => {
 
 ```tsx
 // src/components/ui/FormField/__tests__/FormField.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { FormField } from '../FormField';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { FormField } from "../FormField";
 
-describe('FormField 组件', () => {
+describe("FormField 组件", () => {
   const user = userEvent.setup();
 
-  it('应正确渲染标签和输入框', () => {
+  it("应正确渲染标签和输入框", () => {
     render(
       <FormField label="Username" name="username">
         <input data-testid="input" />
-      </FormField>
+      </FormField>,
     );
 
-    expect(screen.getByText('Username')).toBeInTheDocument();
-    expect(screen.getByTestId('input')).toBeInTheDocument();
-    expect(screen.getByLabelText('Username')).toBeVisible();
+    expect(screen.getByText("Username")).toBeInTheDocument();
+    expect(screen.getByTestId("input")).toBeInTheDocument();
+    expect(screen.getByLabelText("Username")).toBeVisible();
   });
 
-  it('必填字段应显示星号标记', () => {
+  it("必填字段应显示星号标记", () => {
     render(
       <FormField label="Email" name="email" required>
         <input data-testid="input" />
-      </FormField>
+      </FormField>,
     );
 
-    expect(screen.getByText('*')).toBeInTheDocument();
-    expect(screen.getByTestId('input')).toBeRequired();
+    expect(screen.getByText("*")).toBeInTheDocument();
+    expect(screen.getByTestId("input")).toBeRequired();
   });
 
-  it('应显示帮助文本', () => {
+  it("应显示帮助文本", () => {
     render(
       <FormField label="Password" name="password" helperText="至少8个字符">
         <input data-testid="input" />
-      </FormField>
+      </FormField>,
     );
 
-    expect(screen.getByText('至少8个字符')).toBeInTheDocument();
+    expect(screen.getByText("至少8个字符")).toBeInTheDocument();
   });
 
-  it('应显示错误信息', () => {
+  it("应显示错误信息", () => {
     render(
-      <FormField
-        label="Email"
-        name="email"
-        error="请输入有效的邮箱地址"
-      >
+      <FormField label="Email" name="email" error="请输入有效的邮箱地址">
         <input data-testid="input" />
-      </FormField>
+      </FormField>,
     );
 
-    expect(screen.getByText('请输入有效的邮箱地址')).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText("请输入有效的邮箱地址")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 
-  it('标签应为 input 的关联标签', () => {
+  it("标签应为 input 的关联标签", () => {
     render(
       <FormField label="Search" name="search">
         <input data-testid="input" />
-      </FormField>
+      </FormField>,
     );
 
-    const label = screen.getByText('Search');
-    const input = screen.getByTestId('input');
+    const label = screen.getByText("Search");
+    const input = screen.getByTestId("input");
 
-    expect(label).toHaveAttribute('for', input.id);
-    expect(input).toHaveAttribute('id');
+    expect(label).toHaveAttribute("for", input.id);
+    expect(input).toHaveAttribute("id");
   });
 });
 ```
@@ -460,95 +468,95 @@ describe('FormField 组件', () => {
 
 ```tsx
 // src/components/ui/Modal/__tests__/Modal.test.tsx
-import { render, screen, fireEvent } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { Modal } from '../Modal';
+import { render, screen, fireEvent } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Modal } from "../Modal";
 
-describe('Modal 组件', () => {
+describe("Modal 组件", () => {
   const user = userEvent.setup();
 
   beforeEach(() => {
     // 创建 portal container
-    const modalRoot = document.createElement('div');
-    modalRoot.setAttribute('id', 'modal-root');
+    const modalRoot = document.createElement("div");
+    modalRoot.setAttribute("id", "modal-root");
     document.body.appendChild(modalRoot);
   });
 
   afterEach(() => {
-    const modalRoot = document.getElementById('modal-root');
+    const modalRoot = document.getElementById("modal-root");
     if (modalRoot) document.body.removeChild(modalRoot);
   });
 
-  it('打开时应显示内容', () => {
+  it("打开时应显示内容", () => {
     render(
       <Modal isOpen onClose={jest.fn()} title="Test Modal">
         <p>Modal content</p>
-      </Modal>
+      </Modal>,
     );
 
-    expect(screen.getByText('Test Modal')).toBeInTheDocument();
-    expect(screen.getByText('Modal content')).toBeInTheDocument();
+    expect(screen.getByText("Test Modal")).toBeInTheDocument();
+    expect(screen.getByText("Modal content")).toBeInTheDocument();
   });
 
-  it('关闭时不应显示', () => {
+  it("关闭时不应显示", () => {
     const { rerender } = render(
       <Modal isOpen={true} onClose={jest.fn()} title="Test Modal">
         <p>Content</p>
-      </Modal>
+      </Modal>,
     );
 
-    expect(screen.getByText('Test Modal')).toBeInTheDocument();
+    expect(screen.getByText("Test Modal")).toBeInTheDocument();
 
     rerender(
       <Modal isOpen={false} onClose={jest.fn()} title="Test Modal">
         <p>Content</p>
-      </Modal>
+      </Modal>,
     );
 
-    expect(screen.queryByText('Test Modal')).not.toBeInTheDocument();
+    expect(screen.queryByText("Test Modal")).not.toBeInTheDocument();
   });
 
-  it('点击遮罩层应调用 onClose', async () => {
+  it("点击遮罩层应调用 onClose", async () => {
     const handleClose = jest.fn();
     render(
       <Modal isOpen onClose={handleClose} title="Test Modal">
         <p>Content</p>
-      </Modal>
+      </Modal>,
     );
 
     // 点击 overlay
-    const overlay = screen.getByTestId('modal-overlay');
+    const overlay = screen.getByTestId("modal-overlay");
     await user.click(overlay);
 
     expect(handleClose).toHaveBeenCalledTimes(1);
   });
 
-  it('按 Escape 键应关闭', async () => {
+  it("按 Escape 键应关闭", async () => {
     const handleClose = jest.fn();
     render(
       <Modal isOpen onClose={handleClose} title="Test Modal">
         <p>Content</p>
-      </Modal>
+      </Modal>,
     );
 
-    fireEvent.keyDown(document, { key: 'Escape' });
+    fireEvent.keyDown(document, { key: "Escape" });
 
     expect(handleClose).toHaveBeenCalledTimes(1);
   });
 
-  it('打开时应聚焦到第一个可交互元素', () => {
+  it("打开时应聚焦到第一个可交互元素", () => {
     render(
       <Modal isOpen onClose={jest.fn()} title="Confirm Action">
         <button>Cancel</button>
         <button data-testid="confirm-btn">Confirm</button>
-      </Modal>
+      </Modal>,
     );
 
     // 第一个按钮应该获得焦点
-    expect(screen.getByText('Cancel')).toHaveFocus();
+    expect(screen.getByText("Cancel")).toHaveFocus();
   });
 
-  it('关闭时应恢复之前的焦点', async () => {
+  it("关闭时应恢复之前的焦点", async () => {
     const handleClose = jest.fn();
 
     render(
@@ -557,12 +565,12 @@ describe('Modal 组件', () => {
         <Modal isOpen onClose={handleClose} title="Test">
           <p>Content</p>
         </Modal>
-      </>
+      </>,
     );
 
     // 先让外部按钮获得焦点
-    await user.click(screen.getByTestId('outside-btn'));
-    expect(screen.getByTestId('outside-btn')).toHaveFocus();
+    await user.click(screen.getByTestId("outside-btn"));
+    expect(screen.getByTestId("outside-btn")).toHaveFocus();
 
     // 关闭 modal
     act(() => {
@@ -570,7 +578,7 @@ describe('Modal 组件', () => {
     });
 
     // 焦点应该回到外部按钮
-    expect(screen.getByTestId('outside-btn')).toHaveFocus();
+    expect(screen.getByTestId("outside-btn")).toHaveFocus();
   });
 });
 ```
@@ -581,75 +589,74 @@ describe('Modal 组件', () => {
 
 ```tsx
 // src/components/UserCard/__tests__/UserCard.test.tsx
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { UserCard } from '../UserCard';
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { UserCard } from "../UserCard";
 
 const mockUser = {
-  id: '1',
-  name: '张三',
-  email: 'zhangsan@example.com',
-  avatar: '/avatar.jpg',
-  role: 'admin' as const,
-  status: 'online' as const,
-  lastActiveAt: '2026-11-01T10:00:00Z',
+  id: "1",
+  name: "张三",
+  email: "zhangsan@example.com",
+  avatar: "/avatar.jpg",
+  role: "admin" as const,
+  status: "online" as const,
+  lastActiveAt: "2026-11-01T10:00:00Z",
 };
 
-describe('UserCard 组件', () => {
+describe("UserCard 组件", () => {
   const user = userEvent.setup();
 
-  it('应显示用户基本信息', () => {
+  it("应显示用户基本信息", () => {
     render(<UserCard user={mockUser} />);
 
-    expect(screen.getByText('张三')).toBeInTheDocument();
-    expect(screen.getByText('zhangsan@example.com')).toBeInTheDocument();
-    expect(screen.getByAltText(`${mockUser.name}的头像`))
-      .toHaveAttribute('src', mockUser.avatar);
+    expect(screen.getByText("张三")).toBeInTheDocument();
+    expect(screen.getByText("zhangsan@example.com")).toBeInTheDocument();
+    expect(screen.getByAltText(`${mockUser.name}的头像`)).toHaveAttribute("src", mockUser.avatar);
   });
 
-  it('应显示在线状态指示器', () => {
+  it("应显示在线状态指示器", () => {
     render(<UserCard user={mockUser} />);
 
-    const statusIndicator = screen.getByTestId('status-indicator');
-    expect(statusIndicator).toHaveClass('bg-green-500');
+    const statusIndicator = screen.getByTestId("status-indicator");
+    expect(statusIndicator).toHaveClass("bg-green-500");
   });
 
-  it('应显示管理员徽章', () => {
+  it("应显示管理员徽章", () => {
     render(<UserCard user={mockUser} />);
 
-    expect(screen.getByText('管理员')).toBeInTheDocument();
+    expect(screen.getByText("管理员")).toBeInTheDocument();
   });
 
-  it('点击应调用 onSelect 回调', async () => {
+  it("点击应调用 onSelect 回调", async () => {
     const handleSelect = jest.fn();
     render(<UserCard user={mockUser} onSelect={handleSelect} />);
 
-    await user.click(screen.getByRole('button'));
+    await user.click(screen.getByRole("button"));
 
     expect(handleSelect).toHaveBeenCalledWith(mockUser);
   });
 
-  it('悬浮应显示最后活跃时间', async () => {
+  it("悬浮应显示最后活跃时间", async () => {
     render(<UserCard user={mockUser} />);
 
-    await user.hover(screen.getByRole('button'));
+    await user.hover(screen.getByRole("button"));
 
     await waitFor(() => {
       expect(screen.getByText(/最后活跃/i)).toBeInTheDocument();
     });
   });
 
-  it('加载状态应显示 Skeleton', () => {
+  it("加载状态应显示 Skeleton", () => {
     render(<UserCard isLoading />);
 
-    expect(screen.getAllByTestId('skeleton')).toHaveLength(4);
+    expect(screen.getAllByTestId("skeleton")).toHaveLength(4);
   });
 
-  it('错误状态应显示错误信息', () => {
+  it("错误状态应显示错误信息", () => {
     render(<UserCard error="用户数据加载失败" />);
 
-    expect(screen.getByText('用户数据加载失败')).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText("用户数据加载失败")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 });
 ```
@@ -658,34 +665,34 @@ describe('UserCard 组件', () => {
 
 ```tsx
 // src/components/FileUploader/__tests__/FileUploader.test.tsx
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { FileUploader } from '../FileUploader';
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { FileUploader } from "../FileUploader";
 
-describe('FileUploader 组件', () => {
+describe("FileUploader 组件", () => {
   const user = userEvent.setup();
 
   const defaultProps = {
     onUpload: jest.fn(),
     maxSize: 10 * 1024 * 1024, // 10MB
-    accept: '.pdf,.doc,.docx,.txt',
+    accept: ".pdf,.doc,.docx,.txt",
     maxFiles: 5,
   };
 
-  it('应显示上传区域', () => {
+  it("应显示上传区域", () => {
     render(<FileUploader {...defaultProps} />);
 
     expect(screen.getByText(/拖拽文件到此处/i)).toBeInTheDocument();
     expect(screen.getByText(/或点击选择/i)).toBeInTheDocument();
   });
 
-  it('点击应触发文件选择', async () => {
+  it("点击应触发文件选择", async () => {
     render(<FileUploader {...defaultProps} />);
 
-    const input = screen.getByTestId('file-input');
-    const file = new File(['content'], 'test.pdf', { type: 'application/pdf' });
+    const input = screen.getByTestId("file-input");
+    const file = new File(["content"], "test.pdf", { type: "application/pdf" });
 
-    Object.defineProperty(input, 'files', {
+    Object.defineProperty(input, "files", {
       value: [file],
     });
 
@@ -696,16 +703,16 @@ describe('FileUploader 组件', () => {
     });
   });
 
-  it('应验证文件大小限制', async () => {
-    const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+  it("应验证文件大小限制", async () => {
+    const consoleSpy = jest.spyOn(console, "error").mockImplementation();
     render(<FileUploader {...defaultProps} />);
 
-    const input = screen.getByTestId('file-input');
-    const largeFile = new File(['x'.repeat(11 * 1024 * 1024)], 'large.pdf', {
-      type: 'application/pdf',
+    const input = screen.getByTestId("file-input");
+    const largeFile = new File(["x".repeat(11 * 1024 * 1024)], "large.pdf", {
+      type: "application/pdf",
     });
 
-    Object.defineProperty(input, 'files', {
+    Object.defineProperty(input, "files", {
       value: [largeFile],
     });
 
@@ -718,15 +725,15 @@ describe('FileUploader 组件', () => {
     consoleSpy.mockRestore();
   });
 
-  it('应验证文件类型', async () => {
+  it("应验证文件类型", async () => {
     render(<FileUploader {...defaultProps} />);
 
-    const input = screen.getByTestId('file-input');
-    const invalidFile = new File(['content'], 'image.png', {
-      type: 'image/png',
+    const input = screen.getByTestId("file-input");
+    const invalidFile = new File(["content"], "image.png", {
+      type: "image/png",
     });
 
-    Object.defineProperty(input, 'files', {
+    Object.defineProperty(input, "files", {
       value: [invalidFile],
     });
 
@@ -737,28 +744,28 @@ describe('FileUploader 组件', () => {
     });
   });
 
-  it('应显示已上传的文件列表', () => {
+  it("应显示已上传的文件列表", () => {
     const uploadedFiles = [
-      { id: '1', name: 'document.pdf', size: 1024000, status: 'completed' as const },
-      { id: '2', name: 'report.docx', size: 2048000, status: 'uploading' as const },
+      { id: "1", name: "document.pdf", size: 1024000, status: "completed" as const },
+      { id: "2", name: "report.docx", size: 2048000, status: "uploading" as const },
     ];
 
     render(<FileUploader {...defaultProps} files={uploadedFiles} />);
 
-    expect(screen.getByText('document.pdf')).toBeInTheDocument();
-    expect(screen.getByText('report.docx')).toBeInTheDocument();
-    expect(screen.getByTestId('progress-bar')).toBeInTheDocument();
+    expect(screen.getByText("document.pdf")).toBeInTheDocument();
+    expect(screen.getByText("report.docx")).toBeInTheDocument();
+    expect(screen.getByTestId("progress-bar")).toBeInTheDocument();
   });
 
-  it('应支持删除已上传文件', async () => {
+  it("应支持删除已上传文件", async () => {
     const handleDelete = jest.fn();
-    const files = [{ id: '1', name: 'test.pdf', size: 1024, status: 'completed' as const }];
+    const files = [{ id: "1", name: "test.pdf", size: 1024, status: "completed" as const }];
 
     render(<FileUploader {...defaultProps} files={files} onDelete={handleDelete} />);
 
-    await user.click(screen.getByTestId('delete-file-1'));
+    await user.click(screen.getByTestId("delete-file-1"));
 
-    expect(handleDelete).toHaveBeenCalledWith('1');
+    expect(handleDelete).toHaveBeenCalledWith("1");
   });
 });
 ```
@@ -769,46 +776,46 @@ describe('FileUploader 组件', () => {
 
 ### 必测场景清单 (P0 - Must Have)
 
-| 场景编号 | 场景名称               | 测试类型     | 验证点                           | 优先级 |
-| -------- | ---------------------- | ------------ | -------------------------------- | ------ |
-| CS-001   | 正常渲染               | Render Test  | 元素存在、文本正确、样式应用     | P0     |
-| CS-002   | Props传入              | Props Test   | Props正确接收和应用               | P0     |
-| CS-003   | 空数据处理             | Edge Case    | undefined/null/空数组处理        | P0     |
-| CS-004   | 加载状态               | State Test   | Loading indicator显示             | P0     |
-| CS-005   | 错误状态               | Error Test   | Error message显示、Error Boundary | P0     |
-| CS-006   | 点击交互               | Event Test   | onClick回调触发、参数正确         | P0     |
-| CS-007   | 表单输入               | Form Test   | 值更新、onChange回调、校验        | P0     |
-| CS-008   | 禁用状态               | Disabled Test| 不可交互、视觉反馈                | P0     |
-| CS-009   | 键盘导航               | A11y Test    | Tab顺序、Enter/Space激活          | P0     |
-| CS-010   | ARIA属性               | A11y Test    | role、label、description正确      | P0     |
+| 场景编号 | 场景名称   | 测试类型      | 验证点                            | 优先级 |
+| -------- | ---------- | ------------- | --------------------------------- | ------ |
+| CS-001   | 正常渲染   | Render Test   | 元素存在、文本正确、样式应用      | P0     |
+| CS-002   | Props传入  | Props Test    | Props正确接收和应用               | P0     |
+| CS-003   | 空数据处理 | Edge Case     | undefined/null/空数组处理         | P0     |
+| CS-004   | 加载状态   | State Test    | Loading indicator显示             | P0     |
+| CS-005   | 错误状态   | Error Test    | Error message显示、Error Boundary | P0     |
+| CS-006   | 点击交互   | Event Test    | onClick回调触发、参数正确         | P0     |
+| CS-007   | 表单输入   | Form Test     | 值更新、onChange回调、校验        | P0     |
+| CS-008   | 禁用状态   | Disabled Test | 不可交互、视觉反馈                | P0     |
+| CS-009   | 键盘导航   | A11y Test     | Tab顺序、Enter/Space激活          | P0     |
+| CS-010   | ARIA属性   | A11y Test     | role、label、description正确      | P0     |
 
 ### 推荐场景清单 (P1 - Should Have)
 
-| 场景编号 | 场景名称               | 测试类型     | 验证点                           | 优先级 |
-| -------- | ---------------------- | ------------ | -------------------------------- | ------ |
-| CS-011   | 异步数据加载           | Async Test   | loading → success/error 状态流转 | P1     |
-| CS-012   | Props变化响应          | Re-render    | 新Props正确渲染、旧状态清理       | P1     |
-| CS-013   | 列表渲染               | List Test    | 空列表、单条、多条、超长列表     | P1     |
-| CS-014   | 分页功能               | Pagination   | 页码切换、数据刷新               | P1     |
-| CS-015   | 搜索过滤               | Filter Test  | 实时搜索、防抖、结果高亮         | P1     |
-| CS-016   | 排序功能               | Sort Test    | 升序/降序、多字段排序            | P1     |
-| CS-017   | 模态框焦点管理         | Focus Trap   | 打开聚焦、关闭恢复、Tab循环      | P1     |
-| CS-018   | Tooltip提示            | Tooltip Test | 悬浮显示、隐藏延迟、位置正确     | P1     |
-| CS-019   | 响应式布局             | Responsive   | 断点切换、元素隐藏/显示           | P1     |
-| CS-020   | 主题切换               | Theme Test   | 明暗主题、颜色变量应用            | P1     |
+| 场景编号 | 场景名称       | 测试类型     | 验证点                           | 优先级 |
+| -------- | -------------- | ------------ | -------------------------------- | ------ |
+| CS-011   | 异步数据加载   | Async Test   | loading → success/error 状态流转 | P1     |
+| CS-012   | Props变化响应  | Re-render    | 新Props正确渲染、旧状态清理      | P1     |
+| CS-013   | 列表渲染       | List Test    | 空列表、单条、多条、超长列表     | P1     |
+| CS-014   | 分页功能       | Pagination   | 页码切换、数据刷新               | P1     |
+| CS-015   | 搜索过滤       | Filter Test  | 实时搜索、防抖、结果高亮         | P1     |
+| CS-016   | 排序功能       | Sort Test    | 升序/降序、多字段排序            | P1     |
+| CS-017   | 模态框焦点管理 | Focus Trap   | 打开聚焦、关闭恢复、Tab循环      | P1     |
+| CS-018   | Tooltip提示    | Tooltip Test | 悬浮显示、隐藏延迟、位置正确     | P1     |
+| CS-019   | 响应式布局     | Responsive   | 断点切换、元素隐藏/显示          | P1     |
+| CS-020   | 主题切换       | Theme Test   | 明暗主题、颜色变量应用           | P1     |
 
 ### 可选场景清单 (P2 - Nice to Have)
 
-| 场景编号 | 场景名称               | 测试类型     | 验证点                           | 优先级 |
-| -------- | ---------------------- | ------------ | -------------------------------- | ------ |
-| CS-021   | 动画过渡               | Animation    | 入场/退场动画、时长正确           | P2     |
-| CS-022   | 拖拽排序               | DragDrop     | 拖拽开始/结束、位置交换           | P2     |
-| CS-023   | 虚拟滚动               | Virtual Scroll| 大数据量渲染性能                | P2     |
-| CS-024   | 国际化(i18n)           | i18n Test    | 多语言切换、日期格式化            | P2     |
-| CS-025   | 快捷键                 | Shortcut     | Ctrl+S/Ctrl+Z等全局快捷键        | P2     |
-| CS-026   | 剪贴板操作             | Clipboard    | 复制/粘贴、格式保留               | P2     |
-| CS-027   | 打印优化               | Print Test   | 打印样式、分页符                  | P2     |
-| CS-028   | 截图分享               | Screenshot   | html2canvas/dom-to-image          | P2     |
+| 场景编号 | 场景名称     | 测试类型       | 验证点                    | 优先级 |
+| -------- | ------------ | -------------- | ------------------------- | ------ |
+| CS-021   | 动画过渡     | Animation      | 入场/退场动画、时长正确   | P2     |
+| CS-022   | 拖拽排序     | DragDrop       | 拖拽开始/结束、位置交换   | P2     |
+| CS-023   | 虚拟滚动     | Virtual Scroll | 大数据量渲染性能          | P2     |
+| CS-024   | 国际化(i18n) | i18n Test      | 多语言切换、日期格式化    | P2     |
+| CS-025   | 快捷键       | Shortcut       | Ctrl+S/Ctrl+Z等全局快捷键 | P2     |
+| CS-026   | 剪贴板操作   | Clipboard      | 复制/粘贴、格式保留       | P2     |
+| CS-027   | 打印优化     | Print Test     | 打印样式、分页符          | P2     |
+| CS-028   | 截图分享     | Screenshot     | html2canvas/dom-to-image  | P2     |
 
 ---
 
@@ -818,36 +825,36 @@ describe('FileUploader 组件', () => {
 
 ```typescript
 // vitest.config.ts
-import { defineConfig } from 'vitest/config';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
 export default defineConfig({
   plugins: [react()],
 
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      "@": path.resolve(__dirname, "./src"),
     },
   },
 
   test: {
     globals: true,
-    environment: 'jsdom',
+    environment: "jsdom",
 
-    setupFiles: ['./src/test/setup.ts'],
+    setupFiles: ["./src/test/setup.ts"],
 
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    include: ["src/**/*.{test,spec}.{ts,tsx}"],
 
     css: {
       modules: {
-        classNameStrategy: 'non-scoped',
+        classNameStrategy: "non-scoped",
       },
     },
 
     coverage: {
-      provider: 'v8',
-      reporter: ['text', 'html', 'lcov'],
+      provider: "v8",
+      reporter: ["text", "html", "lcov"],
 
       thresholds: {
         statements: 80,
@@ -857,11 +864,11 @@ export default defineConfig({
       },
 
       exclude: [
-        'src/**/*.test.{ts,tsx}',
-        'src/**/*.spec.{ts,tsx}',
-        'src/mocks/**',
-        'src/types/**',
-        '**/*.d.ts',
+        "src/**/*.test.{ts,tsx}",
+        "src/**/*.spec.{ts,tsx}",
+        "src/mocks/**",
+        "src/types/**",
+        "**/*.d.ts",
       ],
     },
   },
@@ -905,41 +912,41 @@ export { customRender as render };
 
 ```tsx
 // src/components/Button/__tests__/Button.styles.test.tsx
-import { render, screen } from '@testing-library/react';
-import { Button } from '../Button';
+import { render, screen } from "@testing-library/react";
+import { Button } from "../Button";
 
-describe('Button 样式测试', () => {
-  it('默认变体应有正确的背景色', () => {
+describe("Button 样式测试", () => {
+  it("默认变体应有正确的背景色", () => {
     render(<Button>Default</Button>);
-    const button = screen.getByRole('button');
+    const button = screen.getByRole("button");
 
-    expect(button).toHaveClass('bg-primary');
-    expect(button).toHaveClass('text-primary-foreground');
-    expect(button).toHaveClass('inline-flex');
+    expect(button).toHaveClass("bg-primary");
+    expect(button).toHaveClass("text-primary-foreground");
+    expect(button).toHaveClass("inline-flex");
   });
 
-  it('destructive 变体应有红色背景', () => {
+  it("destructive 变体应有红色背景", () => {
     render(<Button variant="destructive">Delete</Button>);
-    const button = screen.getByRole('button');
+    const button = screen.getByRole("button");
 
-    expect(button).toHaveClass('bg-destructive');
-    expect(button).toHaveClass('text-destructive-foreground');
+    expect(button).toHaveClass("bg-destructive");
+    expect(button).toHaveClass("text-destructive-foreground");
   });
 
-  it('尺寸变体应有正确的 padding', () => {
+  it("尺寸变体应有正确的 padding", () => {
     const { rerender } = render(<Button size="sm">Small</Button>);
-    let button = screen.getByRole('button');
-    expect(button).toHaveClass('h-9 px-3');
+    let button = screen.getByRole("button");
+    expect(button).toHaveClass("h-9 px-3");
 
     rerender(<Button size="lg">Large</Button>);
-    button = screen.getByRole('button');
-    expect(button).toHaveClass('h-11 px-8');
+    button = screen.getByRole("button");
+    expect(button).toHaveClass("h-11 px-8");
   });
 
-  it('全宽模式应占满容器宽度', () => {
+  it("全宽模式应占满容器宽度", () => {
     render(<Button fullWidth>Full Width</Button>);
 
-    expect(screen.getByRole('button')).toHaveClass('w-full');
+    expect(screen.getByRole("button")).toHaveClass("w-full");
   });
 });
 ```
@@ -948,11 +955,11 @@ describe('Button 样式测试', () => {
 
 ```tsx
 // src/components/Card/__tests__/Card.snapshot.test.tsx
-import { render } from '../test-utils';
-import { Card } from '../Card';
+import { render } from "../test-utils";
+import { Card } from "../Card";
 
-describe('Card 快照测试', () => {
-  it('基本卡片应匹配快照', () => {
+describe("Card 快照测试", () => {
+  it("基本卡片应匹配快照", () => {
     const { asFragment } = render(
       <Card>
         <CardHeader>
@@ -965,13 +972,13 @@ describe('Card 快照测试', () => {
         <CardFooter>
           <Button>Action</Button>
         </CardFooter>
-      </Card>
+      </Card>,
     );
 
     expect(asFragment()).toMatchSnapshot();
   });
 
-  it('带图片的卡片应匹配快照', () => {
+  it("带图片的卡片应匹配快照", () => {
     const { asFragment } = render(
       <Card>
         <img src="/card-image.jpg" alt="Card image" />
@@ -979,7 +986,7 @@ describe('Card 快照测试', () => {
           <h3>Title</h3>
           <p>Description</p>
         </CardContent>
-      </Card>
+      </Card>,
     );
 
     expect(asFragment()).toMatchSnapshot();
@@ -995,7 +1002,7 @@ describe('Card 快照测试', () => {
 
 ```tsx
 // src/test/accessibility.ts
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe, toHaveNoViolations } from "jest-axe";
 
 expect.extend(toHaveNoViolations);
 
@@ -1012,21 +1019,21 @@ export async function testAccessibility(html: HTMLElement) {
 
 ```tsx
 // src/components/Form/__tests__/Form.accessibility.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { LoginForm } from '../LoginForm';
-import { testAccessibility } from '@/test/accessibility';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { LoginForm } from "../LoginForm";
+import { testAccessibility } from "@/test/accessibility";
 
-describe('LoginForm 无障碍测试', () => {
+describe("LoginForm 无障碍测试", () => {
   const user = userEvent.setup();
 
-  it('应通过axe-core无障碍检查', async () => {
+  it("应通过axe-core无障碍检查", async () => {
     const { container } = render(<LoginForm />);
 
     await testAccessibility(container);
   });
 
-  it('所有表单字段都应有正确的label', () => {
+  it("所有表单字段都应有正确的label", () => {
     render(<LoginForm />);
 
     const emailInput = screen.getByLabelText(/邮箱/i);
@@ -1036,19 +1043,19 @@ describe('LoginForm 无障碍测试', () => {
     expect(passwordInput).toBeInTheDocument();
   });
 
-  it('错误消息应有关联的 aria-live 区域', () => {
+  it("错误消息应有关联的 aria-live 区域", () => {
     render(<LoginForm onSubmit={jest.fn()} />);
 
     // 提交空表单以触发验证错误
-    const submitButton = screen.getByRole('button', { name: /登录/i });
+    const submitButton = screen.getByRole("button", { name: /登录/i });
     user.click(submitButton);
 
     // 验证错误消息在 alert role 中
-    const errorMessage = screen.getByRole('alert');
+    const errorMessage = screen.getByRole("alert");
     expect(errorMessage).toBeInTheDocument();
   });
 
-  it('应支持完整的键盘导航', async () => {
+  it("应支持完整的键盘导航", async () => {
     render(<LoginForm />);
 
     // Tab 应该按顺序遍历表单字段
@@ -1059,20 +1066,20 @@ describe('LoginForm 无障碍测试', () => {
     expect(screen.getByLabelText(/密码/i)).toHaveFocus();
 
     await user.tab();
-    expect(screen.getByRole('checkbox')).toHaveFocus(); // 记住我
+    expect(screen.getByRole("checkbox")).toHaveFocus(); // 记住我
 
     await user.tab();
-    expect(screen.getByRole('button', { name: /登录/i })).toHaveFocus();
+    expect(screen.getByRole("button", { name: /登录/i })).toHaveFocus();
   });
 
-  it('提交按钮应有描述性的 accessible name', () => {
+  it("提交按钮应有描述性的 accessible name", () => {
     render(<LoginForm />);
 
-    const submitButton = screen.getByRole('button', { name: /登录/i });
+    const submitButton = screen.getByRole("button", { name: /登录/i });
     expect(submitButton).toBeInTheDocument();
   });
 
-  it('密码字段应有切换可见性按钮', () => {
+  it("密码字段应有切换可见性按钮", () => {
     render(<LoginForm />);
 
     const passwordInput = screen.getByLabelText(/密码/i);
@@ -1085,18 +1092,18 @@ describe('LoginForm 无障碍测试', () => {
 
 ### WCAG 2.1 AA 合规检查清单
 
-| 原则         | 准则                         | 检查项                             | 测试方法           |
-| ------------ | ---------------------------- | ---------------------------------- | ------------------ |
-| 可感知性     | 1.1.1 非文本内容             | 图片有 alt 文本                    | alt 属性检查       |
-|              | 1.3.1 信息与关系             | 表单 label 正确关联                | label/for 检查     |
-|              | 1.4.3 对比度（最小）         | 文本对比度 >= 4.5:1               | axe-core 自动检测  |
-|              | 1.4.11 非文本对比度           | UI组件对比度 >= 3:1               | axe-core 自动检测  |
-| 可操作性     | 2.1.1 键盘                   | 所有功能可通过键盘访问             | Tab 导航测试       |
-|              | 2.4.7 焦点可见               | 焦点指示器清晰可见                 | :focus-visible     |
-|              | 2.5.3 输入助手的标签          | name 属性有意义                    | name 属性检查      |
-| 可理解性     | 3.2.2 输入时的帮助            | 表单字段有帮助文本或说明           | helper text 检查   |
-|              | 3.3.1 错误建议               | 错误消息包含修正建议               | error message 检查 |
-| 健壮性       | 4.1.2 名称、角色、值          | ARIA 属性正确使用                  | axe-core 自动检测  |
+| 原则     | 准则                 | 检查项                   | 测试方法           |
+| -------- | -------------------- | ------------------------ | ------------------ |
+| 可感知性 | 1.1.1 非文本内容     | 图片有 alt 文本          | alt 属性检查       |
+|          | 1.3.1 信息与关系     | 表单 label 正确关联      | label/for 检查     |
+|          | 1.4.3 对比度（最小） | 文本对比度 >= 4.5:1      | axe-core 自动检测  |
+|          | 1.4.11 非文本对比度  | UI组件对比度 >= 3:1      | axe-core 自动检测  |
+| 可操作性 | 2.1.1 键盘           | 所有功能可通过键盘访问   | Tab 导航测试       |
+|          | 2.4.7 焦点可见       | 焦点指示器清晰可见       | :focus-visible     |
+|          | 2.5.3 输入助手的标签 | name 属性有意义          | name 属性检查      |
+| 可理解性 | 3.2.2 输入时的帮助   | 表单字段有帮助文本或说明 | helper text 检查   |
+|          | 3.3.1 错误建议       | 错误消息包含修正建议     | error message 检查 |
+| 健壮性   | 4.1.2 名称、角色、值 | ARIA 属性正确使用        | axe-core 自动检测  |
 
 ---
 
@@ -1104,18 +1111,18 @@ describe('LoginForm 无障碍测试', () => {
 
 ### 总体验收标准
 
-| 标准编号 | 验收项                        | 目标值       | 优先级 | 是否通过 | 实际值   |
-| -------- | ----------------------------- | ------------ | ------ | -------- | -------- |
-| COMP-01  | 原子组件覆盖率                | > 98%        | P0     | □        | XX%      |
-| COMP-02  | 分子组件覆盖率                | > 93%        | P0     | □        | XX%      |
-| COMP-03  | 有机体组件覆盖率              | > 90%        | P0     | □        | XX%      |
-| COMP-04  | 模板组件覆盖率                | > 88%        | P1     | □        | XX%      |
-| COMP-05  | 页面组件覆盖率                | > 85%        | P1     | □        | XX%      |
-| COMP-06  | 交互测试通过率                | > 99%        | P0     | □        | XX%      |
-| COMP-07  | 无障碍合规率                  | > 98%        | P0     | □        | XX%      |
-| COMP-08  | 快照测试通过率                | 100%         | P1     | □        | XX%      |
-| COMP-09  | 样式回归测试通过率            | 100%         | P1     | □        | XX%      |
-| COMP-10  | 错误边界覆盖率                | 100%         | P0     | □        | XX%      |
+| 标准编号 | 验收项             | 目标值 | 优先级 | 是否通过 | 实际值 |
+| -------- | ------------------ | ------ | ------ | -------- | ------ |
+| COMP-01  | 原子组件覆盖率     | > 98%  | P0     | □        | XX%    |
+| COMP-02  | 分子组件覆盖率     | > 93%  | P0     | □        | XX%    |
+| COMP-03  | 有机体组件覆盖率   | > 90%  | P0     | □        | XX%    |
+| COMP-04  | 模板组件覆盖率     | > 88%  | P1     | □        | XX%    |
+| COMP-05  | 页面组件覆盖率     | > 85%  | P1     | □        | XX%    |
+| COMP-06  | 交互测试通过率     | > 99%  | P0     | □        | XX%    |
+| COMP-07  | 无障碍合规率       | > 98%  | P0     | □        | XX%    |
+| COMP-08  | 快照测试通过率     | 100%   | P1     | □        | XX%    |
+| COMP-09  | 样式回归测试通过率 | 100%   | P1     | □        | XX%    |
+| COMP-10  | 错误边界覆盖率     | 100%   | P0     | □        | XX%    |
 
 ### 分级验收准则
 
@@ -1161,28 +1168,28 @@ describe('LoginForm 无障碍测试', () => {
 
 ## 📋 报告概要
 
-| 属性           | 值                                      |
-| -------------- | --------------------------------------- |
-| **报告编号**   | RPT-COMP-{YYYYMMDD}-{SEQUENCE}          |
-| **项目名称**   | {PROJECT_NAME}                          |
-| **报告日期**   | {YYYY-MM-DD HH:MM}                      |
-| **验收阶段**   | 第四阶段：组件测试验收                     |
-| **测试负责人** | {TEST_LEADER_NAME}                      |
-| **Git Commit** | {COMMIT_HASH}                           |
+| 属性           | 值                                             |
+| -------------- | ---------------------------------------------- |
+| **报告编号**   | RPT-COMP-{YYYYMMDD}-{SEQUENCE}                 |
+| **项目名称**   | {PROJECT_NAME}                                 |
+| **报告日期**   | {YYYY-MM-DD HH:MM}                             |
+| **验收阶段**   | 第四阶段：组件测试验收                         |
+| **测试负责人** | {TEST_LEADER_NAME}                             |
+| **Git Commit** | {COMMIT_HASH}                                  |
 | **测试环境**   | Node {VERSION}, React {VERSION}, RTL {VERSION} |
 
 ---
 
 ## 📊 组件测试总览
 
-| 组件类型       | 总数   | 已测试数 | 覆盖率 | 通过率 | 失败数 | 执行耗时 |
-| -------------- | ------ | -------- | ------ | ------ | ------ | -------- |
-| **原子组件**   | XX     | XX       | XX.X%  | XX.X%  | X      | XXs      |
-| **分子组件**   | XX     | XX       | XX.X%  | XX.X%  | X      | XXs      |
-| **有机体组件** | XX     | XX       | XX.X%  | XX.X%  | X      | XXs      |
-| **模板组件**   | XX     | XX       | XX.X%  | XX.X%  | X      | XXs      |
-| **页面组件**   | XX     | XX       | XX.X%  | XX.X%  | X      | XXs      |
-| **总计**       | XXX    | XXX      | XX.X%  | XX.X%  | XX     | XXmXXs   |
+| 组件类型       | 总数 | 已测试数 | 覆盖率 | 通过率 | 失败数 | 执行耗时 |
+| -------------- | ---- | -------- | ------ | ------ | ------ | -------- |
+| **原子组件**   | XX   | XX       | XX.X%  | XX.X%  | X      | XXs      |
+| **分子组件**   | XX   | XX       | XX.X%  | XX.X%  | X      | XXs      |
+| **有机体组件** | XX   | XX       | XX.X%  | XX.X%  | X      | XXs      |
+| **模板组件**   | XX   | XX       | XX.X%  | XX.X%  | X      | XXs      |
+| **页面组件**   | XX   | XX       | XX.X%  | XX.X%  | X      | XXs      |
+| **总计**       | XXX  | XXX      | XX.X%  | XX.X%  | XX     | XXmXXs   |
 
 ---
 
@@ -1190,29 +1197,29 @@ describe('LoginForm 无障碍测试', () => {
 
 ### 1. 原子组件 (Atoms)
 
-| 组件名称       | 文件路径                          | 测试数 | 通过 | 失败 | 覆盖率 | 状态   |
-| -------------- | --------------------------------- | ------ | ---- | ---- | ------ | ------ |
-| Button         | src/components/ui/Button.tsx      | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| Input          | src/components/ui/Input.tsx       | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| Select         | src/components/ui/Select.tsx      | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| Checkbox       | src/components/ui/Checkbox.tsx    | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| ...            | ...                               | ...    | ...  | ...  | ...    | ...    |
+| 组件名称 | 文件路径                       | 测试数 | 通过 | 失败 | 覆盖率 | 状态  |
+| -------- | ------------------------------ | ------ | ---- | ---- | ------ | ----- |
+| Button   | src/components/ui/Button.tsx   | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| Input    | src/components/ui/Input.tsx    | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| Select   | src/components/ui/Select.tsx   | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| Checkbox | src/components/ui/Checkbox.tsx | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| ...      | ...                            | ...    | ...  | ...  | ...    | ...   |
 
 ### 2. 分子组件 (Molecules)
 
-| 组件名称       | 文件路径                          | 测试数 | 通过 | 失败 | 覆盖率 | 状态   |
-| -------------- | --------------------------------- | ------ | ---- | ---- | ------ | ------ |
-| FormField      | src/components/FormField.tsx      | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| SearchInput    | src/components/SearchInput.tsx    | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| ...            | ...                               | ...    | ...  | ...  | ...    | ...    |
+| 组件名称    | 文件路径                       | 测试数 | 通过 | 失败 | 覆盖率 | 状态  |
+| ----------- | ------------------------------ | ------ | ---- | ---- | ------ | ----- |
+| FormField   | src/components/FormField.tsx   | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| SearchInput | src/components/SearchInput.tsx | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| ...         | ...                            | ...    | ...  | ...  | ...    | ...   |
 
 ### 3. 有机体组件 (Organisms)
 
-| 组件名称       | 文件路径                          | 测试数 | 通过 | 失败 | 覆盖率 | 状态   |
-| -------------- | --------------------------------- | ------ | ---- | ---- | ------ | ------ |
-| UserCard       | src/components/UserCard.tsx       | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| FileUploader   | src/components/FileUploader.tsx   | XX     | XX   | X    | XX.X%  | ✅/❌  |
-| ...            | ...                               | ...    | ...  | ...  | ...    | ...    |
+| 组件名称     | 文件路径                        | 测试数 | 通过 | 失败 | 覆盖率 | 状态  |
+| ------------ | ------------------------------- | ------ | ---- | ---- | ------ | ----- |
+| UserCard     | src/components/UserCard.tsx     | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| FileUploader | src/components/FileUploader.tsx | XX     | XX   | X    | XX.X%  | ✅/❌ |
+| ...          | ...                             | ...    | ...  | ...  | ...    | ...   |
 
 ---
 
@@ -1220,33 +1227,33 @@ describe('LoginForm 无障碍测试', () => {
 
 ### axe-core 违规统计
 
-| 严重程度   | 违规数量 | 主要违规项                                   | 影响组件               |
-| ---------- | -------- | -------------------------------------------- | ---------------------- |
-| Critical   | 0        | -                                            | -                      |
-| Serious    | X        | {具体违规描述}                                | {ComponentName}        |
-| Moderate   | X        | {具体违规描述}                                | {ComponentName}        |
-| Minor      | X        | {具体违规描述}                                | {ComponentName}        |
+| 严重程度 | 违规数量 | 主要违规项     | 影响组件        |
+| -------- | -------- | -------------- | --------------- |
+| Critical | 0        | -              | -               |
+| Serious  | X        | {具体违规描述} | {ComponentName} |
+| Moderate | X        | {具体违规描述} | {ComponentName} |
+| Minor    | X        | {具体违规描述} | {ComponentName} |
 
 ### WCAG 2.1 合规情况
 
-| 原则         | 通过准则数 | 总准则数 | 合格率 | 状态   |
-| ------------ | ---------- | -------- | ------ | ------ |
-| 可感知性     | XX/XX      | XX       | XX.X%  | ✅/❌  |
-| 可操作性     | XX/XX      | XX       | XX.X%  | ✅/❌  |
-| 可理解性     | XX/XX      | XX       | XX.X%  | ✅/❌  |
-| 健壮性       | XX/XX      | XX       | XX.X%  | ✅/❌  |
+| 原则     | 通过准则数 | 总准则数 | 合格率 | 状态  |
+| -------- | ---------- | -------- | ------ | ----- |
+| 可感知性 | XX/XX      | XX       | XX.X%  | ✅/❌ |
+| 可操作性 | XX/XX      | XX       | XX.X%  | ✅/❌ |
+| 可理解性 | XX/XX      | XX       | XX.X%  | ✅/❌ |
+| 健壮性   | XX/XX      | XX       | XX.X%  | ✅/❌ |
 
 ---
 
 ## 🎨 样式回归结果
 
-| 检查项               | 结果   | 备注                       |
-| -------------------- | ------ | -------------------------- |
-| Tailwind 类名正确性   | ✅/❌  | {具体说明}                 |
-| CSS Variables 应用   | ✅/❌  | {具体说明}                 |
-| 响应式断点           | ✅/❌  | {具体说明}                 |
-| 主题切换             | ✅/❌  | {具体说明}                 |
-| 快照对比             | ✅/❌  | {具体说明}                 |
+| 检查项              | 结果  | 备注       |
+| ------------------- | ----- | ---------- |
+| Tailwind 类名正确性 | ✅/❌ | {具体说明} |
+| CSS Variables 应用  | ✅/❌ | {具体说明} |
+| 响应式断点          | ✅/❌ | {具体说明} |
+| 主题切换            | ✅/❌ | {具体说明} |
+| 快照对比            | ✅/❌ | {具体说明} |
 
 ---
 
@@ -1254,17 +1261,17 @@ describe('LoginForm 无障碍测试', () => {
 
 ### 失败组件列表
 
-| 组件名称   | 失败用例数 | 主要失败原因               | 严重程度 | 修复负责人 | 截止日期 |
-| ---------- | ---------- | -------------------------- | -------- | ---------- | -------- |
-| ComponentA | X          | {原因描述}                 | High     | 张三       | YYYY-MM-DD|
-| ComponentB | X          | {原因描述}                 | Medium   | 李四       | YYYY-MM-DD|
+| 组件名称   | 失败用例数 | 主要失败原因 | 严重程度 | 修复负责人 | 截止日期   |
+| ---------- | ---------- | ------------ | -------- | ---------- | ---------- |
+| ComponentA | X          | {原因描述}   | High     | 张三       | YYYY-MM-DD |
+| ComponentB | X          | {原因描述}   | Medium   | 李四       | YYYY-MM-DD |
 
 ### 修复计划
 
-| 用例ID   | 问题根因 | 修复方案                   | 验证方式 | 状态   |
-| -------- | -------- | -------------------------- | -------- | ------ |
-| CT-001   | 异步时序问题 | 增加 waitFor + act()包裹 | 手动+CI | 进行中 |
-| CT-002   | Mock不完整 | 补充 Provider 和 Context | CI自动 | 待开始 |
+| 用例ID | 问题根因     | 修复方案                 | 验证方式 | 状态   |
+| ------ | ------------ | ------------------------ | -------- | ------ |
+| CT-001 | 异步时序问题 | 增加 waitFor + act()包裹 | 手动+CI  | 进行中 |
+| CT-002 | Mock不完整   | 补充 Provider 和 Context | CI自动   | 待开始 |
 
 ---
 
@@ -1305,12 +1312,12 @@ describe('LoginForm 无障碍测试', () => {
 
 ## 📝 签字确认
 
-| 角色           | 姓名   | 日期       | 意见   |
-| -------------- | ------ | ---------- | ------ |
-| 前端负责人     |        | YYYY-MM-DD |        |
-| UI/UX设计师   |        | YYYY-MM-DD |        |
-| QA工程师       |        | YYYY-MM-DD |        |
-| 技术负责人     |        | YYYY-MM-DD |        |
+| 角色        | 姓名 | 日期       | 意见 |
+| ----------- | ---- | ---------- | ---- |
+| 前端负责人  |      | YYYY-MM-DD |      |
+| UI/UX设计师 |      | YYYY-MM-DD |      |
+| QA工程师    |      | YYYY-MM-DD |      |
+| 技术负责人  |      | YYYY-MM-DD |      |
 
 ---
 
@@ -1333,8 +1340,8 @@ on:
   pull_request:
     branches: [main, develop]
     paths:
-      - 'src/components/**'
-      - 'src/**/*.{test,spec}.{ts,tsx}'
+      - "src/components/**"
+      - "src/**/*.{test,spec}.{ts,tsx}"
 
 jobs:
   component-test:
@@ -1346,7 +1353,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile
 
@@ -1405,8 +1412,8 @@ jobs:
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

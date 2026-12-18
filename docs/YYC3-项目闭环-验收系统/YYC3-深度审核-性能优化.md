@@ -79,13 +79,13 @@ complexity: advanced
 
 ### 核心价值
 
-| 维度 | 价值体现 | 业务影响 |
-|------|---------|---------|
-| **用户体验** | 确保页面加载快速、交互流畅，提升用户满意度 | 减少跳出率，增加用户停留时间 |
-| **资源效率** | 优化服务器资源使用，降低运营成本 | 提高服务器吞吐量，减少硬件投入 |
-| **可扩展性** | 建立性能基线，为业务增长提供支撑 | 应对流量高峰，保证服务稳定性 |
-| **竞争优势** | 性能领先于竞争对手，提升品牌形象 | 获得更好的 SEO 排名，提高转化率 |
-| **技术债务预防** | 及早发现和解决性能问题，避免技术债累积 | 降低后期维护成本，提高开发效率 |
+| 维度             | 价值体现                                   | 业务影响                        |
+| ---------------- | ------------------------------------------ | ------------------------------- |
+| **用户体验**     | 确保页面加载快速、交互流畅，提升用户满意度 | 减少跳出率，增加用户停留时间    |
+| **资源效率**     | 优化服务器资源使用，降低运营成本           | 提高服务器吞吐量，减少硬件投入  |
+| **可扩展性**     | 建立性能基线，为业务增长提供支撑           | 应对流量高峰，保证服务稳定性    |
+| **竞争优势**     | 性能领先于竞争对手，提升品牌形象           | 获得更好的 SEO 排名，提高转化率 |
+| **技术债务预防** | 及早发现和解决性能问题，避免技术债累积     | 降低后期维护成本，提高开发效率  |
 
 ---
 
@@ -111,22 +111,22 @@ interface PerformanceTimeMetrics {
     timeToInteractive: {
       value: number;
       target: number;
-      status: 'good' | 'needs-improvement' | 'poor';
+      status: "good" | "needs-improvement" | "poor";
     };
     largestContentfulPaint: {
       value: number;
       target: number;
-      status: 'good' | 'needs-improvement' | 'poor';
+      status: "good" | "needs-improvement" | "poor";
     };
     cumulativeLayoutShift: {
       value: number;
       target: number;
-      status: 'good' | 'needs-improvement' | 'poor';
+      status: "good" | "needs-improvement" | "poor";
     };
     firstInputDelay: {
       value: number;
       target: number;
-      status: 'good' | 'needs-improvement' | 'poor';
+      status: "good" | "needs-improvement" | "poor";
     };
   };
 
@@ -404,7 +404,7 @@ interface PerformanceAssociationMetrics {
   internalSystemIntegration: {
     microservicesCommunication: {
       interServiceLatency: number; // in ms
-      protocolEfficiency: 'grpc' | 'rest' | 'graphql';
+      protocolEfficiency: "grpc" | "rest" | "graphql";
       circuitBreakerStatus: boolean;
       retryMechanism: boolean;
     };
@@ -426,10 +426,10 @@ interface PerformanceAssociationMetrics {
 }
 
 interface CoreWebVitalsImpact {
-  lcp: 'positive' | 'negative' | 'neutral';
-  fid: 'positive' | 'negative' | 'neutral';
-  cls: 'positive' | 'negative' | 'neutral';
-  overall: 'significant' | 'moderate' | 'minimal';
+  lcp: "positive" | "negative" | "neutral";
+  fid: "positive" | "negative" | "neutral";
+  cls: "positive" | "negative" | "neutral";
+  overall: "significant" | "moderate" | "minimal";
 }
 ```
 
@@ -455,7 +455,7 @@ interface CoreWebVitalsBaseline {
     poor: number; // > 4s
     current: number;
     target: number;
-    trend: 'improving' | 'stable' | 'declining';
+    trend: "improving" | "stable" | "declining";
   };
 
   interactionToNextPaint: {
@@ -464,7 +464,7 @@ interface CoreWebVitalsBaseline {
     poor: number; // > 500ms
     current: number;
     target: number;
-    trend: 'improving' | 'stable' | 'declining';
+    trend: "improving" | "stable" | "declining";
   };
 
   cumulativeLayoutShift: {
@@ -473,7 +473,7 @@ interface CoreWebVitalsBaseline {
     poor: number; // > 0.25
     current: number;
     target: number;
-    trend: 'improving' | 'stable' | 'declining';
+    trend: "improving" | "stable" | "declining";
   };
 
   firstContentfulPaint: {
@@ -583,7 +583,7 @@ export class PerformanceBaselineManager {
 
   async measureAgainstBaseline(): Promise<BaselineComparison> {
     if (!this.baseline) {
-      throw new Error('Baseline not established. Call establishBaseline() first.');
+      throw new Error("Baseline not established. Call establishBaseline() first.");
     }
 
     const currentMeasurements = await this.collectCurrentMeasurements();
@@ -606,7 +606,7 @@ export class PerformanceBaselineManager {
         poor: 4001,
         current: 2800,
         target: 2200,
-        trend: 'stable',
+        trend: "stable",
       },
       interactionToNextPaint: {
         good: 200,
@@ -614,7 +614,7 @@ export class PerformanceBaselineManager {
         poor: 501,
         current: 180,
         target: 150,
-        trend: 'improving',
+        trend: "improving",
       },
       cumulativeLayoutShift: {
         good: 0.1,
@@ -622,7 +622,7 @@ export class PerformanceBaselineManager {
         poor: 0.26,
         current: 0.08,
         target: 0.05,
-        trend: 'stable',
+        trend: "stable",
       },
       firstContentfulPaint: {
         good: 1800,
@@ -722,29 +722,29 @@ export class PerformanceBaselineManager {
   }
 
   private compareWithBaseline(current: CurrentMeasurements): BaselineComparison {
-    if (!this.baseline) throw new Error('Baseline not set');
+    if (!this.baseline) throw new Error("Baseline not set");
 
     const metrics: MetricComparison[] = [
       {
-        name: 'Largest Contentful Paint',
+        name: "Largest Contentful Paint",
         baseline: this.baseline.coreWebVitals.largestContentfulPaint.current,
         current: current.lcp,
-        unit: 'ms',
+        unit: "ms",
         status: this.calculateStatus(
           current.lcp,
           this.baseline.coreWebVitals.largestContentfulPaint.current,
-          this.baseline.thresholds.alerts.warning
+          this.baseline.thresholds.alerts.warning,
         ),
       },
       {
-        name: 'Interaction to Next Paint',
+        name: "Interaction to Next Paint",
         baseline: this.baseline.coreWebVitals.interactionToNextPaint.current,
         current: current.inp,
-        unit: 'ms',
+        unit: "ms",
         status: this.calculateStatus(
           current.inp,
           this.baseline.coreWebVitals.interactionToNextPaint.current,
-          this.baseline.thresholds.alerts.warning
+          this.baseline.thresholds.alerts.warning,
         ),
       },
     ];
@@ -760,55 +760,51 @@ export class PerformanceBaselineManager {
     };
   }
 
-  private calculateStatus(
-    current: number,
-    baseline: number,
-    threshold: number
-  ): MetricStatus {
+  private calculateStatus(current: number, baseline: number, threshold: number): MetricStatus {
     const change = ((current - baseline) / baseline) * 100;
 
-    if (Math.abs(change) < threshold) return 'within-bounds';
-    if (change > 0 && change < threshold * 2) return 'warning';
-    if (change > 0) return 'critical';
-    if (change < -threshold) return 'improved';
-    return 'within-bounds';
+    if (Math.abs(change) < threshold) return "within-bounds";
+    if (change > 0 && change < threshold * 2) return "warning";
+    if (change > 0) return "critical";
+    if (change < -threshold) return "improved";
+    return "within-bounds";
   }
 
   private determineOverallStatus(comparisons: MetricComparison[]): OverallStatus {
-    const hasCritical = comparisons.some((m) => m.status === 'critical');
-    const hasWarning = comparisons.some((m) => m.status === 'warning');
-    const hasImproved = comparisons.some((m) => m.status === 'improved');
+    const hasCritical = comparisons.some((m) => m.status === "critical");
+    const hasWarning = comparisons.some((m) => m.status === "warning");
+    const hasImproved = comparisons.some((m) => m.status === "improved");
 
-    if (hasCritical) return 'critical';
-    if (hasWarning) return 'warning';
-    if (hasImproved) return 'improved';
-    return 'stable';
+    if (hasCritical) return "critical";
+    if (hasWarning) return "warning";
+    if (hasImproved) return "improved";
+    return "stable";
   }
 
   private generateRecommendations(_metrics: MetricComparison[]): Recommendation[] {
     return [
       {
-        priority: 'medium',
-        category: 'optimization',
-        title: 'Optimize Largest Contentful Paint',
-        description: 'Consider implementing image lazy loading and font optimization',
-        suggestedActions: ['Add loading="lazy" to below-fold images', 'Implement font-display: swap'],
-        expectedImprovement: 'Reduce LCP by 15-20%',
+        priority: "medium",
+        category: "optimization",
+        title: "Optimize Largest Contentful Paint",
+        description: "Consider implementing image lazy loading and font optimization",
+        suggestedActions: [
+          'Add loading="lazy" to below-fold images',
+          "Implement font-display: swap",
+        ],
+        expectedImprovement: "Reduce LCP by 15-20%",
       },
     ];
   }
 
-  private generateAlerts(
-    metrics: MetricComparison[],
-    thresholds: PerformanceThresholds
-  ): Alert[] {
+  private generateAlerts(metrics: MetricComparison[], thresholds: PerformanceThresholds): Alert[] {
     return metrics
-      .filter((m) => m.status === 'critical' || m.status === 'warning')
+      .filter((m) => m.status === "critical" || m.status === "warning")
       .map((m) => ({
         metric: m.name,
-        severity: m.status === 'critical' ? 'critical' : 'warning',
+        severity: m.status === "critical" ? "critical" : "warning",
         message: `${m.name} has ${m.status} deviation from baseline`,
-        threshold: thresholds.alerts[m.status === 'critical' ? 'critical' : 'warning'],
+        threshold: thresholds.alerts[m.status === "critical" ? "critical" : "warning"],
         actionRequired: true,
       }));
   }
@@ -847,16 +843,12 @@ interface MetricComparison {
   status: MetricStatus;
 }
 
-type MetricStatus =
-  | 'within-bounds'
-  | 'warning'
-  | 'critical'
-  | 'improved';
+type MetricStatus = "within-bounds" | "warning" | "critical" | "improved";
 
-type OverallStatus = 'stable' | 'warning' | 'critical' | 'improved';
+type OverallStatus = "stable" | "warning" | "critical" | "improved";
 
 interface Recommendation {
-  priority: 'high' | 'medium' | 'low';
+  priority: "high" | "medium" | "low";
   category: string;
   title: string;
   description: string;
@@ -866,7 +858,7 @@ interface Recommendation {
 
 interface Alert {
   metric: string;
-  severity: 'warning' | 'critical';
+  severity: "warning" | "critical";
   message: string;
   threshold: number;
   actionRequired: boolean;
@@ -894,7 +886,7 @@ interface BundleOptimizationReport {
     gzipped: number;
     brotli: number;
     target: number;
-    status: 'optimal' | 'acceptable' | 'needs-optimization';
+    status: "optimal" | "acceptable" | "needs-optimization";
   };
 
   codeSplitting: {
@@ -909,20 +901,20 @@ interface BundleOptimizationReport {
     effectiveness: number; // percentage
     deadCodeIdentified: DeadCodeReport;
     sideEffectsHandled: boolean;
-    moduleFormat: 'esm' | 'cjs' | 'mixed';
+    moduleFormat: "esm" | "cjs" | "mixed";
   };
 
   minification: {
     minificationRatio: number; // percentage
     sourceMapsAvailable: boolean;
-    obfuscationLevel: 'none' | 'basic' | 'advanced';
+    obfuscationLevel: "none" | "basic" | "advanced";
   };
 }
 
 interface ChunkSizeInfo {
   name: string;
   size: number;
-  type: 'initial' | 'lazy' | 'vendor';
+  type: "initial" | "lazy" | "vendor";
   contains: string[]; // major modules/packages
 }
 
@@ -935,7 +927,7 @@ interface DuplicateCodeReport {
 interface DeduplicationSuggestion {
   modules: string[];
   sharedCodeSize: number;
-  recommendedAction: 'extract-shared' | 'use-cdn' | 'inline-critical';
+  recommendedAction: "extract-shared" | "use-cdn" | "inline-critical";
   estimatedSavings: number; // in KB
 }
 
@@ -950,30 +942,30 @@ interface DynamicImportAnalysis {
 
 interface PreloadHintInfo {
   resource: string;
-  type: 'script' | 'style' | 'font';
-  trigger: 'route-prediction' | 'user-intent' | 'critical-path';
+  type: "script" | "style" | "font";
+  trigger: "route-prediction" | "user-intent" | "critical-path";
   effectiveness: number; // hit rate percentage
 }
 
 interface PrefetchHintInfo {
   resource: string;
-  type: 'route' | 'component' | 'data';
-  trigger: 'idle' | 'hover' | 'visible';
-  fetchPriority: 'low' | 'high';
+  type: "route" | "component" | "data";
+  trigger: "idle" | "hover" | "visible";
+  fetchPriority: "low" | "high";
 }
 
 interface DeadCodeReport {
   totalDeadCode: number; // in KB
   byCategory: Record<string, number>;
   topDeadCodeModules: DeadCodeModule[];
-  removalDifficulty: 'easy' | 'medium' | 'hard';
+  removalDifficulty: "easy" | "medium" | "hard";
 }
 
 interface DeadCodeModule {
   path: string;
   deadCodeSize: number;
-  reason: 'unused-export' | 'dead-branch' | 'unused-import' | 'polyfill';
-  removalRisk: 'safe' | 'risky' | 'unknown';
+  reason: "unused-export" | "dead-branch" | "unused-import" | "polyfill";
+  removalRisk: "safe" | "risky" | "unknown";
 }
 
 interface CodeExecutionAnalysis {
@@ -1001,10 +993,10 @@ interface CodeExecutionAnalysis {
 
 interface LongTaskInfo {
   duration: number;
-  type: 'script' | 'layout' | 'paint' | 'other';
+  type: "script" | "layout" | "paint" | "other";
   location: string;
   culprit: string;
-  userImpact: 'noticeable' | 'jank' | 'unresponsive';
+  userImpact: "noticeable" | "jank" | "unresponsive";
 }
 
 interface PromiseChainAnalysis {
@@ -1015,9 +1007,9 @@ interface PromiseChainAnalysis {
 }
 
 interface AntiPatternInstance {
-  pattern: 'callback-hell' | 'promise-pyramid' | 'nested-async' | 'memory-leak';
+  pattern: "callback-hell" | "promise-pyramid" | "nested-async" | "memory-leak";
   location: string;
-  severity: 'low' | 'medium' | 'high';
+  severity: "low" | "medium" | "high";
   suggestion: string;
 }
 
@@ -1026,7 +1018,7 @@ interface ParallelizationSuggestion {
   currentSequentialTime: number;
   estimatedParallelTime: number;
   savings: number; // percentage
-  implementationComplexity: 'easy' | 'medium' | 'hard';
+  implementationComplexity: "easy" | "medium" | "hard";
 }
 
 interface AsyncPatternAnalysis {
@@ -1045,16 +1037,16 @@ interface WorkerUtilizationReport {
 
 interface WorkerTaskInfo {
   task: string;
-  workerType: 'dedicated' | 'shared' | 'service';
+  workerType: "dedicated" | "shared" | "service";
   executionTime: number;
   dataTransferSize: number;
-  benefit: 'significant' | 'moderate' | 'minimal';
+  benefit: "significant" | "moderate" | "minimal";
 }
 
 interface EventListenerLeakRisk {
   element: string;
   eventType: string;
-  risk: 'memory-leak' | 'performance' | 'both';
+  risk: "memory-leak" | "performance" | "both";
   recommendation: string;
 }
 
@@ -1077,7 +1069,7 @@ interface RetainedSizeByType {
   retainedSize: number;
   instanceCount: number;
   averageSize: number;
-  growthTrend: 'stable' | 'growing' | 'rapidly-growing';
+  growthTrend: "stable" | "growing" | "rapidly-growing";
 }
 
 interface DominatorEntry {
@@ -1099,7 +1091,7 @@ interface GCAnalysis {
   collectionFrequency: number; // collections per minute
   averagePauseTime: number; // in ms
   maxPauseTime: number;
-  memoryPressure: 'low' | 'medium' | 'high';
+  memoryPressure: "low" | "medium" | "high";
   generationStats: GenerationStatistics;
 }
 
@@ -1127,18 +1119,18 @@ interface ConfirmedLeak {
   size: number; // bytes leaked per cycle
   growthRate: number; // bytes per minute
   cause: string;
-  fixDifficulty: 'easy' | 'medium' | 'hard';
+  fixDifficulty: "easy" | "medium" | "hard";
 }
 
 interface SuspectedLeak {
   location: string;
   evidence: string[];
-  confidence: 'low' | 'medium' | 'high';
+  confidence: "low" | "medium" | "high";
   investigationSteps: string[];
 }
 
 interface LeakPattern {
-  pattern: 'detached-dom' | 'closure' | 'timer' | 'event-listener' | 'cache';
+  pattern: "detached-dom" | "closure" | "timer" | "event-listener" | "cache";
   occurrences: number;
   totalImpact: number; // in MB
   commonCause: string;
@@ -1149,8 +1141,8 @@ interface MemoryOptimizationSuggestion {
   area: string;
   currentUsage: number;
   potentialSavings: number;
-  difficulty: 'easy' | 'medium' | 'hard';
-  impact: 'low' | 'medium' | 'high';
+  difficulty: "easy" | "medium" | "hard";
+  impact: "low" | "medium" | "high";
   implementation: string;
 }
 
@@ -1207,7 +1199,7 @@ interface PaintWorkAnalysis {
 interface ExpensivePaintInfo {
   element: string;
   paintTime: number;
-  reason: 'large-area' | 'complex-effects' | 'frequent-updates' | 'filter';
+  reason: "large-area" | "complex-effects" | "frequent-updates" | "filter";
   optimizationPotential: string;
 }
 
@@ -1227,7 +1219,7 @@ interface CompositeLayerAnalysis {
 
 interface LayerPromotionInfo {
   element: string;
-  reason: 'transform' | 'opacity' | 'will-change' | 'video' | 'canvas';
+  reason: "transform" | "opacity" | "will-change" | "video" | "canvas";
   size: number;
   necessary: boolean;
 }
@@ -1235,7 +1227,7 @@ interface LayerPromotionInfo {
 interface LayerSizeIssue {
   element: string;
   size: number;
-  issue: 'too-large' | 'too-many' | 'unnecessary';
+  issue: "too-large" | "too-many" | "unnecessary";
   recommendation: string;
 }
 
@@ -1261,24 +1253,24 @@ export class JavaScriptPerformanceAuditor {
         gzipped: 380,
         brotli: 340,
         target: 400,
-        status: 'acceptable',
+        status: "acceptable",
       },
       codeSplitting: {
         initialChunks: 3,
         lazyChunks: 12,
         chunkSizes: [
-          { name: 'main', size: 145, type: 'initial', contains: ['app', 'router'] },
-          { name: 'vendor-react', size: 85, type: 'initial', contains: ['react', 'react-dom'] },
-          { name: 'dashboard', size: 65, type: 'lazy', contains: ['charts', 'tables'] },
+          { name: "main", size: 145, type: "initial", contains: ["app", "router"] },
+          { name: "vendor-react", size: 85, type: "initial", contains: ["react", "react-dom"] },
+          { name: "dashboard", size: 65, type: "lazy", contains: ["charts", "tables"] },
         ],
         duplicateCode: {
           totalDuplicates: 45,
-          affectedModules: ['lodash', 'date-fns'],
+          affectedModules: ["lodash", "date-fns"],
           deduplicationOpportunity: [
             {
-              modules: ['lodash-es'],
+              modules: ["lodash-es"],
               sharedCodeSize: 35,
-              recommendedAction: 'extract-shared',
+              recommendedAction: "extract-shared",
               estimatedSavings: 28,
             },
           ],
@@ -1287,14 +1279,14 @@ export class JavaScriptPerformanceAuditor {
           totalDynamicImports: 18,
           routesLazyLoaded: 8,
           componentsLazyLoaded: 6,
-          librariesLazyLoaded: ['chart.js', 'pdf-lib'],
+          librariesLazyLoaded: ["chart.js", "pdf-lib"],
           preloadHints: [],
           prefetchHints: [
             {
-              resource: '/dashboard',
-              type: 'route',
-              trigger: 'idle',
-              fetchPriority: 'low',
+              resource: "/dashboard",
+              type: "route",
+              trigger: "idle",
+              fetchPriority: "low",
             },
           ],
         },
@@ -1303,24 +1295,24 @@ export class JavaScriptPerformanceAuditor {
         effectiveness: 87,
         deadCodeIdentified: {
           totalDeadCode: 120,
-          byCategory: { 'unused-functions': 45, 'dead-code': 38, 'polyfills': 37 },
+          byCategory: { "unused-functions": 45, "dead-code": 38, polyfills: 37 },
           topDeadCodeModules: [
             {
-              path: 'src/utils/deprecated.ts',
+              path: "src/utils/deprecated.ts",
               deadCodeSize: 25,
-              reason: 'unused-export',
-              removalRisk: 'safe',
+              reason: "unused-export",
+              removalRisk: "safe",
             },
           ],
-          removalDifficulty: 'medium',
+          removalDifficulty: "medium",
         },
         sideEffectsHandled: true,
-        moduleFormat: 'esm',
+        moduleFormat: "esm",
       },
       minification: {
         minificationRatio: 68,
         sourceMapsAvailable: true,
-        obfuscationLevel: 'none',
+        obfuscationLevel: "none",
       },
     };
   }
@@ -1332,17 +1324,17 @@ export class JavaScriptPerformanceAuditor {
         longTasks: [
           {
             duration: 85,
-            type: 'script',
-            location: 'src/components/Dashboard.tsx:142',
-            culprit: 'Large data processing in useEffect',
-            userImpact: 'jank',
+            type: "script",
+            location: "src/components/Dashboard.tsx:142",
+            culprit: "Large data processing in useEffect",
+            userImpact: "jank",
           },
           {
             duration: 62,
-            type: 'layout',
-            location: 'src/styles/global.css:89',
-            culprit: 'Complex CSS selector matching',
-            userImpact: 'noticeable',
+            type: "layout",
+            location: "src/styles/global.css:89",
+            culprit: "Complex CSS selector matching",
+            userImpact: "noticeable",
           },
         ],
         scriptExecutionTime: 245,
@@ -1355,19 +1347,19 @@ export class JavaScriptPerformanceAuditor {
           maxChainLength: 8,
           chainingAntiPatterns: [
             {
-              pattern: 'nested-async',
-              location: 'src/services/api.ts:234',
-              severity: 'medium',
-              suggestion: 'Flatten using Promise.all or async/await',
+              pattern: "nested-async",
+              location: "src/services/api.ts:234",
+              severity: "medium",
+              suggestion: "Flatten using Promise.all or async/await",
             },
           ],
           parallelizationOpportunities: [
             {
-              operations: ['fetchUserData', 'fetchPreferences', 'fetchNotifications'],
+              operations: ["fetchUserData", "fetchPreferences", "fetchNotifications"],
               currentSequentialTime: 450,
               estimatedParallelTime: 180,
               savings: 60,
-              implementationComplexity: 'easy',
+              implementationComplexity: "easy",
             },
           ],
         },
@@ -1381,11 +1373,11 @@ export class JavaScriptPerformanceAuditor {
           workersUsed: 2,
           offloadedTasks: [
             {
-              task: 'Image processing',
-              workerType: 'dedicated',
+              task: "Image processing",
+              workerType: "dedicated",
               executionTime: 120,
               dataTransferSize: 2.5,
-              benefit: 'significant',
+              benefit: "significant",
             },
           ],
           mainThreadRelief: 35,
@@ -1398,10 +1390,10 @@ export class JavaScriptPerformanceAuditor {
         delegatedListeners: 34,
         memoryLeakRisks: [
           {
-            element: '#infinite-scroll-container',
-            eventType: 'scroll',
-            risk: 'performance',
-            recommendation: 'Implement passive event listener and throttle handler',
+            element: "#infinite-scroll-container",
+            eventType: "scroll",
+            risk: "performance",
+            recommendation: "Implement passive event listener and throttle handler",
           },
         ],
       },
@@ -1413,26 +1405,57 @@ export class JavaScriptPerformanceAuditor {
       heapSnapshots: {
         totalHeapSize: 45.2,
         retainedSizeByType: [
-          { type: 'Object', retainedSize: 18.5, instanceCount: 1245, averageSize: 14.9, growthTrend: 'stable' },
-          { type: 'Array', retainedSize: 12.3, instanceCount: 567, averageSize: 21.7, growthTrend: 'growing' },
-          { type: 'String', retainedSize: 8.4, instanceCount: 2340, averageSize: 3.6, growthTrend: 'stable' },
+          {
+            type: "Object",
+            retainedSize: 18.5,
+            instanceCount: 1245,
+            averageSize: 14.9,
+            growthTrend: "stable",
+          },
+          {
+            type: "Array",
+            retainedSize: 12.3,
+            instanceCount: 567,
+            averageSize: 21.7,
+            growthTrend: "growing",
+          },
+          {
+            type: "String",
+            retainedSize: 8.4,
+            instanceCount: 2340,
+            averageSize: 3.6,
+            growthTrend: "stable",
+          },
         ],
         dominators: [
-          { object: 'Redux Store', retainedSize: 15.2, retainedCount: 1, children: ['state', 'reducers'], suspect: false },
-          { object: 'Component Cache', retainedSize: 8.7, retainedCount: 1, children: ['cachedComponents'], suspect: true },
+          {
+            object: "Redux Store",
+            retainedSize: 15.2,
+            retainedCount: 1,
+            children: ["state", "reducers"],
+            suspect: false,
+          },
+          {
+            object: "Component Cache",
+            retainedSize: 8.7,
+            retainedCount: 1,
+            children: ["cachedComponents"],
+            suspect: true,
+          },
         ],
         shallowVsRetained: {
           shallowSize: 12.4,
           retainedSize: 45.2,
           ratio: 3.64,
-          interpretation: 'Good ratio indicates efficient memory usage with minimal dangling references',
+          interpretation:
+            "Good ratio indicates efficient memory usage with minimal dangling references",
         },
       },
       garbageCollection: {
         collectionFrequency: 2.3,
         averagePauseTime: 12,
         maxPauseTime: 45,
-        memoryPressure: 'medium',
+        memoryPressure: "medium",
         generationStats: {
           youngGeneration: {
             size: 20,
@@ -1449,54 +1472,54 @@ export class JavaScriptPerformanceAuditor {
       memoryLeaks: {
         confirmedLeaks: [
           {
-            location: 'src/hooks/useInfiniteScroll.ts',
+            location: "src/hooks/useInfiniteScroll.ts",
             size: 256,
             growthRate: 128,
-            cause: 'Event listener not cleaned up on unmount',
-            fixDifficulty: 'easy',
+            cause: "Event listener not cleaned up on unmount",
+            fixDifficulty: "easy",
           },
         ],
         suspectedLeaks: [
           {
-            location: 'src/stores/cacheStore.ts',
-            evidence: ['Continuous growth over 30 minutes', 'No cleanup mechanism found'],
-            confidence: 'high',
-            investigationSteps: ['Add memory monitoring', 'Check cache eviction policy'],
+            location: "src/stores/cacheStore.ts",
+            evidence: ["Continuous growth over 30 minutes", "No cleanup mechanism found"],
+            confidence: "high",
+            investigationSteps: ["Add memory monitoring", "Check cache eviction policy"],
           },
         ],
         leakPatterns: [
           {
-            pattern: 'detached-dom',
+            pattern: "detached-dom",
             occurrences: 3,
             totalImpact: 2.1,
-            commonCause: 'Storing DOM references in closures',
-            preventionStrategy: 'Use WeakRef or clean up references explicitly',
+            commonCause: "Storing DOM references in closures",
+            preventionStrategy: "Use WeakRef or clean up references explicitly",
           },
           {
-            pattern: 'closure',
+            pattern: "closure",
             occurrences: 5,
             totalImpact: 1.8,
-            commonCause: 'Large closures capturing unnecessary variables',
-            preventionStrategy: 'Minimize closure scope, use refs for large objects',
+            commonCause: "Large closures capturing unnecessary variables",
+            preventionStrategy: "Minimize closure scope, use refs for large objects",
           },
         ],
       },
       optimizationOpportunities: [
         {
-          area: 'Image Cache',
+          area: "Image Cache",
           currentUsage: 12.5,
           potentialSavings: 8.2,
-          difficulty: 'medium',
-          impact: 'high',
-          implementation: 'Implement LRU cache with size limit and TTL',
+          difficulty: "medium",
+          impact: "high",
+          implementation: "Implement LRU cache with size limit and TTL",
         },
         {
-          area: 'Data Store Normalization',
+          area: "Data Store Normalization",
           currentUsage: 15.2,
           potentialSavings: 6.5,
-          difficulty: 'hard',
-          impact: 'medium',
-          implementation: 'Normalize Redux store structure to eliminate redundant data',
+          difficulty: "hard",
+          impact: "medium",
+          implementation: "Normalize Redux store structure to eliminate redundant data",
         },
       ],
     };
@@ -1508,28 +1531,28 @@ export class JavaScriptPerformanceAuditor {
         totalForcedReflows: 23,
         locations: [
           {
-            file: 'src/components/Table.tsx',
+            file: "src/components/Table.tsx",
             line: 189,
             column: 12,
-            property: 'offsetHeight',
+            property: "offsetHeight",
             cost: 4.5,
             frequency: 10,
           },
           {
-            file: 'src/utils/dom.ts',
+            file: "src/utils/dom.ts",
             line: 45,
             column: 8,
-            property: 'scrollTop',
+            property: "scrollTop",
             cost: 2.8,
             frequency: 5,
           },
         ],
         performanceImpact: 85,
         mostExpensive: {
-          file: 'src/components/Table.tsx',
+          file: "src/components/Table.tsx",
           line: 189,
           column: 12,
-          property: 'offsetHeight',
+          property: "offsetHeight",
           cost: 4.5,
           frequency: 10,
         },
@@ -1537,23 +1560,23 @@ export class JavaScriptPerformanceAuditor {
       layoutThrashing: {
         thrashingInstances: [
           {
-            readLocation: 'src/components/List.tsx:78',
-            writeLocation: 'src/components/List.tsx:82',
+            readLocation: "src/components/List.tsx:78",
+            writeLocation: "src/components/List.tsx:82",
             alternationCount: 15,
             wastedTime: 35,
           },
         ],
         totalWastedTime: 120,
         worstOffender: {
-          readLocation: 'src/components/List.tsx:78',
-          writeLocation: 'src/components/List.tsx:82',
+          readLocation: "src/components/List.tsx:78",
+          writeLocation: "src/components/List.tsx:82",
           alternationCount: 15,
           wastedTime: 35,
         },
         batchableOperations: [
           {
-            operations: ['Read scrollTop', 'Update scroll position'],
-            suggestedBatchMethod: 'requestAnimationFrame with cached reads',
+            operations: ["Read scrollTop", "Update scroll position"],
+            suggestedBatchMethod: "requestAnimationFrame with cached reads",
             estimatedSavings: 80,
           },
         ],
@@ -1563,23 +1586,23 @@ export class JavaScriptPerformanceAuditor {
         paintCount: 89,
         expensivePaints: [
           {
-            element: '.dashboard-chart',
+            element: ".dashboard-chart",
             paintTime: 45,
-            reason: 'large-area',
-            optimizationPotential: 'Implement canvas-based rendering or virtualization',
+            reason: "large-area",
+            optimizationPotential: "Implement canvas-based rendering or virtualization",
           },
           {
-            element: '.image-gallery',
+            element: ".image-gallery",
             paintTime: 32,
-            reason: 'complex-effects',
-            optimizationPotential: 'Use will-change and contain properties strategically',
+            reason: "complex-effects",
+            optimizationPotential: "Use will-change and contain properties strategically",
           },
         ],
         paintOptimizationOpportunities: [
           {
-            element: '.dashboard-chart',
-            currentApproach: 'SVG with complex filters',
-            recommendedApproach: 'Canvas with incremental updates',
+            element: ".dashboard-chart",
+            currentApproach: "SVG with complex filters",
+            recommendedApproach: "Canvas with incremental updates",
             expectedImprovement: 40,
           },
         ],
@@ -1588,24 +1611,24 @@ export class JavaScriptPerformanceAuditor {
         totalLayers: 18,
         layerPromotions: [
           {
-            element: '.sticky-header',
-            reason: 'transform',
+            element: ".sticky-header",
+            reason: "transform",
             size: 120,
             necessary: true,
           },
           {
-            element: '.animated-card',
-            reason: 'will-change',
+            element: ".animated-card",
+            reason: "will-change",
             size: 85,
             necessary: false,
           },
         ],
         layerSizeIssues: [
           {
-            element: '.full-page-background',
+            element: ".full-page-background",
             size: 2400,
-            issue: 'too-large',
-            recommendation: 'Remove layer promotion or reduce element size',
+            issue: "too-large",
+            recommendation: "Remove layer promotion or reduce element size",
           },
         ],
         compositingCost: 15,
@@ -1632,7 +1655,7 @@ export interface APIPerformanceAudit {
 
 interface EndpointPerformanceReport {
   endpoint: string;
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+  method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
   metrics: EndpointMetrics;
   bottlenecks: BottleneckAnalysis[];
   optimizations: OptimizationRecommendation[];
@@ -1665,7 +1688,7 @@ interface EndpointMetrics {
 }
 
 interface BottleneckAnalysis {
-  type: 'database' | 'external-api' | 'cpu-bound' | 'memory' | 'io' | 'network';
+  type: "database" | "external-api" | "cpu-bound" | "memory" | "io" | "network";
   location: string;
   impact: number; // in ms
   frequency: number; // as percentage of requests
@@ -1674,15 +1697,15 @@ interface BottleneckAnalysis {
 }
 
 interface OptimizationRecommendation {
-  priority: 'critical' | 'high' | 'medium' | 'low';
-  category: 'caching' | 'query-optimization' | 'indexing' | 'code-optimization' | 'architecture';
+  priority: "critical" | "high" | "medium" | "low";
+  category: "caching" | "query-optimization" | "indexing" | "code-optimization" | "architecture";
   title: string;
   description: string;
   currentPerformance: number;
   expectedPerformance: number;
   improvement: number; // percentage
-  effort: 'small' | 'medium' | 'large';
-  risk: 'low' | 'medium' | 'high';
+  effort: "small" | "medium" | "large";
+  risk: "low" | "medium" | "high";
 }
 
 interface DatabasePerformanceReport {
@@ -1705,10 +1728,10 @@ interface QueryPerformanceInfo {
 }
 
 interface QueryOptimizationSuggestion {
-  type: 'add-index' | 'rewrite-query' | 'partition-table' | 'denormalize' | 'materialized-view';
+  type: "add-index" | "rewrite-query" | "partition-table" | "denormalize" | "materialized-view";
   description: string;
   expectedImprovement: number; // percentage
-  complexity: 'easy' | 'medium' | 'hard';
+  complexity: "easy" | "medium" | "hard";
 }
 
 interface ConnectionPoolMetrics {
@@ -1718,7 +1741,7 @@ interface ConnectionPoolMetrics {
   waitingRequests: number;
   averageWaitTime: number; // in ms
   connectionLifetime: number; // in minutes
-  health: 'healthy' | 'stressed' | 'exhausted';
+  health: "healthy" | "stressed" | "exhausted";
 }
 
 interface IndexUsageReport {
@@ -1743,7 +1766,7 @@ interface UnusedIndexInfo {
   size: number;
   lastUsed: Date | null;
   creationDate: Date;
-  recommendation: 'drop' | 'monitor' | 'keep';
+  recommendation: "drop" | "monitor" | "keep";
   reason: string;
 }
 
@@ -1752,7 +1775,7 @@ interface MissingIndexSuggestion {
   columns: string[];
   queryPattern: string;
   estimatedBenefit: string;
-  priority: 'high' | 'medium' | 'low';
+  priority: "high" | "medium" | "low";
 }
 
 interface SlowQueryEntry {
@@ -1781,7 +1804,7 @@ interface CachingAnalysis {
 
 interface CacheLayerInfo {
   name: string;
-  type: 'memory' | 'redis' | 'cdn' | 'database';
+  type: "memory" | "redis" | "cdn" | "database";
   size: number; // in MB
   itemCount: number;
   hitRate: number;
@@ -1801,12 +1824,12 @@ interface CacheHitRateMetrics {
   overall: number;
   byCacheType: Record<string, number>;
   byEndpoint: Record<string, number>;
-  trend: 'improving' | 'stable' | 'declining';
+  trend: "improving" | "stable" | "declining";
   target: number;
 }
 
 interface CacheInvalidationReport {
-  strategy: 'time-based' | 'event-driven' | 'hybrid' | 'manual';
+  strategy: "time-based" | "event-driven" | "hybrid" | "manual";
   invalidationEvents: InvalidationEvent[];
   staleDataIncidents: StaleDataIncident[];
   propagationDelay: number; // in ms
@@ -1816,7 +1839,7 @@ interface InvalidationEvent {
   timestamp: Date;
   key: string;
   reason: string;
-  scope: 'single' | 'pattern' | 'all';
+  scope: "single" | "pattern" | "all";
   cascadeEffects: number;
 }
 
@@ -1824,7 +1847,7 @@ interface StaleDataIncident {
   key: string;
   staleness: number; // in seconds
   detectedAt: Date;
-  impact: 'low' | 'medium' | 'high';
+  impact: "low" | "medium" | "high";
   rootCause: string;
 }
 
@@ -1835,7 +1858,7 @@ interface CachingStrategyAssessment {
 }
 
 interface CachingStrategy {
-  pattern: 'cache-aside' | 'write-through' | 'write-behind' | 'refresh-ahead';
+  pattern: "cache-aside" | "write-through" | "write-behind" | "refresh-ahead";
   application: string;
   effectiveness: number;
 }
@@ -1851,8 +1874,8 @@ interface CachingRecommendation {
   strategy: string;
   targetArea: string;
   expectedHitRateImprovement: number;
-  implementationComplexity: 'easy' | 'medium' | 'hard';
-  riskLevel: 'low' | 'medium' | 'high';
+  implementationComplexity: "easy" | "medium" | "hard";
+  riskLevel: "low" | "medium" | "high";
 }
 
 interface ServerResourceReport {
@@ -1913,7 +1936,7 @@ interface MemoryByProcess {
 interface MemoryLeakIndicator {
   processName: string;
   memoryGrowthRate: number;
-  suspicionLevel: 'low' | 'medium' | 'high';
+  suspicionLevel: "low" | "medium" | "high";
   recommendation: string;
 }
 
@@ -1937,7 +1960,7 @@ interface IOStatistics {
 
 interface DiskHotspot {
   path: string;
-  operation: 'read' | 'write';
+  operation: "read" | "write";
   iops: number;
   bandwidth: number; // MB/s
   optimization: string;
@@ -2012,8 +2035,8 @@ export class APIPerformanceAuditor {
   private async analyzeEndpoints(): Promise<EndpointPerformanceReport[]> {
     return [
       {
-        endpoint: '/api/users/:id',
-        method: 'GET',
+        endpoint: "/api/users/:id",
+        method: "GET",
         metrics: {
           requestCount: 15420,
           averageResponseTime: 145,
@@ -2039,36 +2062,37 @@ export class APIPerformanceAuditor {
         },
         bottlenecks: [
           {
-            type: 'database',
-            location: 'UserService.getUserById()',
+            type: "database",
+            location: "UserService.getUserById()",
             impact: 85,
             frequency: 92,
-            rootCause: 'N+1 query problem in related data fetching',
-            evidence: 'Database access time accounts for 58% of total response time',
+            rootCause: "N+1 query problem in related data fetching",
+            evidence: "Database access time accounts for 58% of total response time",
           },
         ],
         optimizations: [
           {
-            priority: 'high',
-            category: 'query-optimization',
-            title: 'Eliminate N+1 Queries',
-            description: 'Replace multiple individual queries with a single joined query or batch loading',
+            priority: "high",
+            category: "query-optimization",
+            title: "Eliminate N+1 Queries",
+            description:
+              "Replace multiple individual queries with a single joined query or batch loading",
             currentPerformance: 85,
             expectedPerformance: 25,
             improvement: 71,
-            effort: 'medium',
-            risk: 'low',
+            effort: "medium",
+            risk: "low",
           },
           {
-            priority: 'medium',
-            category: 'caching',
-            title: 'Implement User Data Caching',
-            description: 'Cache frequently accessed user profiles with short TTL',
+            priority: "medium",
+            category: "caching",
+            title: "Implement User Data Caching",
+            description: "Cache frequently accessed user profiles with short TTL",
             currentPerformance: 145,
             expectedPerformance: 35,
             improvement: 76,
-            effort: 'small',
-            risk: 'low',
+            effort: "small",
+            risk: "low",
           },
         ],
       },
@@ -2079,13 +2103,13 @@ export class APIPerformanceAuditor {
     return {
       queries: [
         {
-          query: 'SELECT * FROM users WHERE id = ?',
-          hash: 'abc123',
+          query: "SELECT * FROM users WHERE id = ?",
+          hash: "abc123",
           averageExecutionTime: 12,
           executionCount: 15420,
           rowsAffected: 1,
-          tablesAccessed: ['users'],
-          indexUsed: 'PRIMARY',
+          tablesAccessed: ["users"],
+          indexUsed: "PRIMARY",
           fullTableScan: false,
           optimizationPotential: null,
         },
@@ -2097,15 +2121,15 @@ export class APIPerformanceAuditor {
         waitingRequests: 3,
         averageWaitTime: 25,
         connectionLifetime: 30,
-        health: 'stressed',
+        health: "stressed",
       },
       indexes: {
         totalIndexes: 45,
         usedIndexes: [
           {
-            indexName: 'PRIMARY',
-            table: 'users',
-            columns: ['id'],
+            indexName: "PRIMARY",
+            table: "users",
+            columns: ["id"],
             usageFrequency: 98,
             selectivity: 100,
             size: 0.5,
@@ -2113,37 +2137,38 @@ export class APIPerformanceAuditor {
         ],
         unusedIndexes: [
           {
-            indexName: 'idx_users_created_at',
-            table: 'users',
+            indexName: "idx_users_created_at",
+            table: "users",
             size: 2.3,
             lastUsed: null,
-            creationDate: new Date('2026-11-01'),
-            recommendation: 'drop',
-            reason: 'Never used since creation 16 months ago',
+            creationDate: new Date("2026-11-01"),
+            recommendation: "drop",
+            reason: "Never used since creation 16 months ago",
           },
         ],
         missingIndexes: [
           {
-            table: 'orders',
-            columns: ['user_id', 'status', 'created_at'],
-            queryPattern: 'SELECT * FROM orders WHERE user_id = ? AND status = ? ORDER BY created_at DESC',
-            estimatedBenefit: 'Reduce query time from 850ms to 45ms',
-            priority: 'high',
+            table: "orders",
+            columns: ["user_id", "status", "created_at"],
+            queryPattern:
+              "SELECT * FROM orders WHERE user_id = ? AND status = ? ORDER BY created_at DESC",
+            estimatedBenefit: "Reduce query time from 850ms to 45ms",
+            priority: "high",
           },
         ],
       },
       slowQueryLog: [
         {
-          queryId: 'slow_001',
-          query: 'SELECT * FROM orders JOIN users ON ... WHERE ...',
+          queryId: "slow_001",
+          query: "SELECT * FROM orders JOIN users ON ... WHERE ...",
           executionTime: 2850,
-          timestamp: new Date('2026-11-01T10:23:45Z'),
+          timestamp: new Date("2026-11-01T10:23:45Z"),
           analysis: {
-            cause: 'Missing composite index on orders(user_id, status)',
-            suggestion: 'Create index idx_orders_user_status on orders(user_id, status)',
-            tablesInvolved: ['orders', 'users'],
-            indexesAvailable: ['PRIMARY', 'idx_orders_user_id'],
-            indexesRecommended: ['idx_orders_user_status_created_at'],
+            cause: "Missing composite index on orders(user_id, status)",
+            suggestion: "Create index idx_orders_user_status on orders(user_id, status)",
+            tablesInvolved: ["orders", "users"],
+            indexesAvailable: ["PRIMARY", "idx_orders_user_id"],
+            indexesRecommended: ["idx_orders_user_status_created_at"],
           },
         },
       ],
@@ -2154,31 +2179,31 @@ export class APIPerformanceAuditor {
     return {
       layers: [
         {
-          name: 'Redis Cache',
-          type: 'redis',
+          name: "Redis Cache",
+          type: "redis",
           size: 512,
           itemCount: 125000,
           hitRate: 87,
           averageLatency: 2,
-          evictionPolicy: 'lru',
+          evictionPolicy: "lru",
           ttlConfiguration: {
             defaultTTL: 3600,
-            byCategory: { 'user-data': 300, 'session': 1800, 'config': 86400 },
+            byCategory: { "user-data": 300, session: 1800, config: 86400 },
             adaptiveTTL: true,
             staleWhileRevalidate: true,
           },
         },
         {
-          name: 'CDN Edge',
-          type: 'cdn',
+          name: "CDN Edge",
+          type: "cdn",
           size: 2048,
           itemCount: 85000,
           hitRate: 94,
           averageLatency: 15,
-          evictionPolicy: 'lru',
+          evictionPolicy: "lru",
           ttlConfiguration: {
             defaultTTL: 86400,
-            byCategory: { 'static-assets': 604800, 'api-responses': 300 },
+            byCategory: { "static-assets": 604800, "api-responses": 300 },
             adaptiveTTL: false,
             staleWhileRevalidate: true,
           },
@@ -2187,18 +2212,18 @@ export class APIPerformanceAuditor {
       hitRates: {
         overall: 91,
         byCacheType: { redis: 87, cdn: 94, memory: 72 },
-        byEndpoint: { '/api/users': 85, '/api/products': 92, '/api/config': 98 },
-        trend: 'stable',
+        byEndpoint: { "/api/users": 85, "/api/products": 92, "/api/config": 98 },
+        trend: "stable",
         target: 95,
       },
       invalidation: {
-        strategy: 'hybrid',
+        strategy: "hybrid",
         invalidationEvents: [
           {
-            timestamp: new Date('2026-11-01T11:00:00Z'),
-            key: 'user:12345:profile',
-            reason: 'User profile updated',
-            scope: 'single',
+            timestamp: new Date("2026-11-01T11:00:00Z"),
+            key: "user:12345:profile",
+            reason: "User profile updated",
+            scope: "single",
             cascadeEffects: 2,
           },
         ],
@@ -2208,26 +2233,26 @@ export class APIPerformanceAuditor {
       strategies: {
         currentStrategies: [
           {
-            pattern: 'cache-aside',
-            application: 'User profile retrieval',
+            pattern: "cache-aside",
+            application: "User profile retrieval",
             effectiveness: 85,
           },
         ],
         gaps: [
           {
-            area: 'Search results',
-            currentBehavior: 'No caching applied',
-            missedOpportunity: 'Frequent identical searches within short windows',
-            potentialImpact: 'Could reduce API load by 25% for search endpoints',
+            area: "Search results",
+            currentBehavior: "No caching applied",
+            missedOpportunity: "Frequent identical searches within short windows",
+            potentialImpact: "Could reduce API load by 25% for search endpoints",
           },
         ],
         recommendations: [
           {
-            strategy: 'Short-term result caching with search term hashing',
-            targetArea: 'Search API endpoints',
+            strategy: "Short-term result caching with search term hashing",
+            targetArea: "Search API endpoints",
             expectedHitRateImprovement: 15,
-            implementationComplexity: 'medium',
-            riskLevel: 'low',
+            implementationComplexity: "medium",
+            riskLevel: "low",
           },
         ],
       },
@@ -2241,8 +2266,8 @@ export class APIPerformanceAuditor {
         cores: 8,
         loadAverage: { one: 5.2, five: 4.8, fifteen: 4.5 },
         topProcesses: [
-          { pid: 1234, name: 'node', cpuPercent: 45, memoryPercent: 32, runtime: 86400 },
-          { pid: 5678, name: 'postgres', cpuPercent: 18, memoryPercent: 25, runtime: 172800 },
+          { pid: 1234, name: "node", cpuPercent: 45, memoryPercent: 32, runtime: 86400 },
+          { pid: 5678, name: "postgres", cpuPercent: 18, memoryPercent: 25, runtime: 172800 },
         ],
         throttling: null,
       },
@@ -2257,15 +2282,15 @@ export class APIPerformanceAuditor {
           swapOutRate: 0.3,
         },
         processes: [
-          { pid: 1234, name: 'node', rss: 1024, virtualMemory: 2048, growth: 5 },
-          { pid: 5678, name: 'postgres', rss: 2048, virtualMemory: 3072, growth: 0.2 },
+          { pid: 1234, name: "node", rss: 1024, virtualMemory: 2048, growth: 5 },
+          { pid: 5678, name: "postgres", rss: 2048, virtualMemory: 3072, growth: 0.2 },
         ],
         leaks: [
           {
-            processName: 'node',
+            processName: "node",
             memoryGrowthRate: 5,
-            suspicionLevel: 'medium',
-            recommendation: 'Monitor for 24 hours, investigate if growth continues',
+            suspicionLevel: "medium",
+            recommendation: "Monitor for 24 hours, investigate if growth continues",
           },
         ],
       },
@@ -2284,11 +2309,11 @@ export class APIPerformanceAuditor {
         },
         hotspots: [
           {
-            path: '/var/log/application.log',
-            operation: 'write',
+            path: "/var/log/application.log",
+            operation: "write",
             iops: 450,
             bandwidth: 25,
-            optimization: 'Implement log rotation and compression',
+            optimization: "Implement log rotation and compression",
           },
         ],
       },
@@ -2323,10 +2348,10 @@ export class APIPerformanceAuditor {
         averageUptime: 48,
         restarts: [
           {
-            process: 'worker-3',
+            process: "worker-3",
             restartCount: 3,
-            lastRestart: new Date('2026-11-01T08:30:00Z'),
-            reason: 'OOM killed',
+            lastRestart: new Date("2026-11-01T08:30:00Z"),
+            reason: "OOM killed",
             exitCode: 137,
           },
         ],
@@ -2342,29 +2367,29 @@ export class APIPerformanceAuditor {
 
 ### P0 - 必须通过标准（阻塞性）
 
-| 编号 | 验收项 | 验收标准 | 验证方法 | 权重 |
-|------|--------|----------|----------|------|
-| P0-01 | Core Web Vitals 达标 | LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 | Lighthouse / RUM | 20% |
-| P0-02 | 无严重内存泄漏 | 24小时内存增长 < 10%，无确认泄漏点 | 内存分析工具 | 15% |
-| P0-03 | API 响应时间达标 | P95 响应时间 < 500ms，无超时错误 | APM 工具 | 15% |
-| P0-04 | 无阻塞主线程任务 | TBT < 200ms，无超过 50ms 的长任务 | Chrome DevTools | 10% |
+| 编号  | 验收项               | 验收标准                           | 验证方法         | 权重 |
+| ----- | -------------------- | ---------------------------------- | ---------------- | ---- |
+| P0-01 | Core Web Vitals 达标 | LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 | Lighthouse / RUM | 20%  |
+| P0-02 | 无严重内存泄漏       | 24小时内存增长 < 10%，无确认泄漏点 | 内存分析工具     | 15%  |
+| P0-03 | API 响应时间达标     | P95 响应时间 < 500ms，无超时错误   | APM 工具         | 15%  |
+| P0-04 | 无阻塞主线程任务     | TBT < 200ms，无超过 50ms 的长任务  | Chrome DevTools  | 10%  |
 
 ### P1 - 强烈推荐标准（重要）
 
-| 编号 | 验收项 | 验收标准 | 验证方法 | 权重 |
-|------|--------|----------|----------|------|
-| P1-01 | 包大小优化 | JS 初始包 < 250KB (gzipped)，CSS < 100KB | Bundle Analyzer | 10% |
-| P1-02 | 缓存命中率 | 总体缓存命中率 ≥ 90%，CDN ≥ 95% | 缓存监控 | 8% |
-| P1-03 | 数据库查询优化 | 无全表扫描，慢查询 < 1% | 慢查询日志 | 7% |
-| P1-04 | 图片优化 | 所有图片使用 WebP 格式，实现懒加载 | PageSpeed Insights | 5% |
+| 编号  | 验收项         | 验收标准                                 | 验证方法           | 权重 |
+| ----- | -------------- | ---------------------------------------- | ------------------ | ---- |
+| P1-01 | 包大小优化     | JS 初始包 < 250KB (gzipped)，CSS < 100KB | Bundle Analyzer    | 10%  |
+| P1-02 | 缓存命中率     | 总体缓存命中率 ≥ 90%，CDN ≥ 95%          | 缓存监控           | 8%   |
+| P1-03 | 数据库查询优化 | 无全表扫描，慢查询 < 1%                  | 慢查询日志         | 7%   |
+| P1-04 | 图片优化       | 所有图片使用 WebP 格式，实现懒加载       | PageSpeed Insights | 5%   |
 
 ### P2 - 可选优化标准（增强）
 
-| 编号 | 验收项 | 验收标准 | 验证方法 | 权重 |
-|------|--------|----------|----------|------|
-| P2-01 | Service Worker 支持 | 离线可用性 ≥ 70%，首屏加速 > 20% | Lighthouse | 5% |
-| P2-02 | 预加载/预取策略 | 关键资源预加载覆盖率 ≥ 80% | Network Panel | 3% |
-| P2-03 | 代码分割效果 | 懒加载路由覆盖率 ≥ 90% | Bundle Report | 2% |
+| 编号  | 验收项              | 验收标准                         | 验证方法      | 权重 |
+| ----- | ------------------- | -------------------------------- | ------------- | ---- |
+| P2-01 | Service Worker 支持 | 离线可用性 ≥ 70%，首屏加速 > 20% | Lighthouse    | 5%   |
+| P2-02 | 预加载/预取策略     | 关键资源预加载覆盖率 ≥ 80%       | Network Panel | 3%   |
+| P2-03 | 代码分割效果        | 懒加载路由覆盖率 ≥ 90%           | Bundle Report | 2%   |
 
 ---
 
@@ -2390,14 +2415,15 @@ export class APIPerformanceAuditor {
 {{summary}}
 
 ### 性能概况
-| 维度 | 当前值 | 目标值 | 状态 | 改善幅度 |
-|------|--------|--------|------|----------|
-| LCP | {{lcp}}ms | ≤2500ms | {{lcpStatus}} | {{lcpImprovement}}% |
-| INP | {{inp}}ms | ≤200ms | {{inpStatus}} | {{inpImprovement}}% |
-| CLS | {{cls}} | ≤0.1 | {{clsStatus}} | {{clsImprovement}}% |
-| TBT | {{tbt}}ms | ≤200ms | {{tbtStatus}} | {{tbtImprovement}}% |
-| FCP | {{fcp}}ms | ≤1800ms | {{fcpStatus}} | {{fcpImprovement}}% |
-| TTFB | {{ttfb}}ms | ≤800ms | {{ttfbStatus}} | {{ttfbImprovement}}% |
+
+| 维度 | 当前值     | 目标值  | 状态           | 改善幅度             |
+| ---- | ---------- | ------- | -------------- | -------------------- |
+| LCP  | {{lcp}}ms  | ≤2500ms | {{lcpStatus}}  | {{lcpImprovement}}%  |
+| INP  | {{inp}}ms  | ≤200ms  | {{inpStatus}}  | {{inpImprovement}}%  |
+| CLS  | {{cls}}    | ≤0.1    | {{clsStatus}}  | {{clsImprovement}}%  |
+| TBT  | {{tbt}}ms  | ≤200ms  | {{tbtStatus}}  | {{tbtImprovement}}%  |
+| FCP  | {{fcp}}ms  | ≤1800ms | {{fcpStatus}}  | {{fcpImprovement}}%  |
+| TTFB | {{ttfb}}ms | ≤800ms  | {{ttfbStatus}} | {{ttfbImprovement}}% |
 
 ### 关键发现
 
@@ -2417,73 +2443,81 @@ export class APIPerformanceAuditor {
 ### 前端性能分析
 
 #### Core Web Vitals 详细数据
-| 指标 | P50 (中位数) | P75 | P95 | P99 | 目标 | 状态 |
-|------|-------------|-----|-----|-----|------|------|
-| LCP | {{lcpP50}}ms | {{lcpP75}}ms | {{lcpP95}}ms | {{lcpP99}}ms | ≤2500ms | {{lcpOverallStatus}} |
-| INP | {{inpP50}}ms | {{inpP75}}ms | {{inpP95}}ms | {{inpP99}}ms | ≤200ms | {{inpOverallStatus}} |
-| CLS | {{clsP50}} | {{clsP75}} | {{clsP95}} | {{clsP99}} | ≤0.1 | {{clsOverallStatus}} |
+
+| 指标 | P50 (中位数) | P75          | P95          | P99          | 目标    | 状态                 |
+| ---- | ------------ | ------------ | ------------ | ------------ | ------- | -------------------- |
+| LCP  | {{lcpP50}}ms | {{lcpP75}}ms | {{lcpP95}}ms | {{lcpP99}}ms | ≤2500ms | {{lcpOverallStatus}} |
+| INP  | {{inpP50}}ms | {{inpP75}}ms | {{inpP95}}ms | {{inpP99}}ms | ≤200ms  | {{inpOverallStatus}} |
+| CLS  | {{clsP50}}   | {{clsP75}}   | {{clsP95}}   | {{clsP99}}   | ≤0.1    | {{clsOverallStatus}} |
 
 #### 资源加载分析
-| 资源类型 | 大小 (gzipped) | 加载时间 | 阻塞渲染 | 优化状态 |
-|----------|---------------|----------|---------|----------|
-| JavaScript | {{jsSize}}KB | {{jsLoadTime}}ms | {{jsBlocking}} | {{jsOptimization}} |
-| CSS | {{cssSize}}KB | {{cssLoadTime}}ms | {{cssBlocking}} | {{cssOptimization}} |
-| Images | {{imagesSize}}KB | {{imagesLoadTime}}ms | N/A | {{imagesOptimization}} |
-| Fonts | {{fontsSize}}KB | {{fontsLoadTime}}ms | {{fontsBlocking}} | {{fontsOptimization}} |
+
+| 资源类型   | 大小 (gzipped)   | 加载时间             | 阻塞渲染          | 优化状态               |
+| ---------- | ---------------- | -------------------- | ----------------- | ---------------------- |
+| JavaScript | {{jsSize}}KB     | {{jsLoadTime}}ms     | {{jsBlocking}}    | {{jsOptimization}}     |
+| CSS        | {{cssSize}}KB    | {{cssLoadTime}}ms    | {{cssBlocking}}   | {{cssOptimization}}    |
+| Images     | {{imagesSize}}KB | {{imagesLoadTime}}ms | N/A               | {{imagesOptimization}} |
+| Fonts      | {{fontsSize}}KB  | {{fontsLoadTime}}ms  | {{fontsBlocking}} | {{fontsOptimization}}  |
 
 #### 渲染性能分析
-| 指标 | 数值 | 目标 | 状态 | 建议 |
-|------|------|------|------|------|
-| First Paint | {{fp}}ms | ≤1000ms | {{fpStatus}} | {{fpRecommendation}} |
-| Contentful Paint | {{fcpDetailed}}ms | ≤1800ms | {{fcpDetailedStatus}} | {{fcpDetailedRecommendation}} |
+
+| 指标                     | 数值              | 目标    | 状态                  | 建议                          |
+| ------------------------ | ----------------- | ------- | --------------------- | ----------------------------- |
+| First Paint              | {{fp}}ms          | ≤1000ms | {{fpStatus}}          | {{fpRecommendation}}          |
+| Contentful Paint         | {{fcpDetailed}}ms | ≤1800ms | {{fcpDetailedStatus}} | {{fcpDetailedRecommendation}} |
 | Largest Contentful Paint | {{lcpDetailed}}ms | ≤2500ms | {{lcpDetailedStatus}} | {{lcpDetailedRecommendation}} |
-| Time to Interactive | {{tti}}ms | ≤3800ms | {{ttiStatus}} | {{ttiRecommendation}} |
-| Total Blocking Time | {{tbtDetailed}}ms | ≤200ms | {{tbtDetailedStatus}} | {{tbtDetailedRecommendation}} |
-| Speed Index | {{si}} | ≤3400 | {{siStatus}} | {{siRecommendation}} |
+| Time to Interactive      | {{tti}}ms         | ≤3800ms | {{ttiStatus}}         | {{ttiRecommendation}}         |
+| Total Blocking Time      | {{tbtDetailed}}ms | ≤200ms  | {{tbtDetailedStatus}} | {{tbtDetailedRecommendation}} |
+| Speed Index              | {{si}}            | ≤3400   | {{siStatus}}          | {{siRecommendation}}          |
 
 ### 后端性能分析
 
 #### API 性能概览
-| API 类别 | 平均响应时间 | P95 响应时间 | 错误率 | 吞吐量 (RPS) | 状态 |
-|----------|-------------|-------------|--------|--------------|------|
-| 用户相关 | {{userApiAvg}}ms | {{userApiP95}}ms | {{userApiErrorRate}}% | {{userApiThroughput}} | {{userApiStatus}} |
+
+| API 类别 | 平均响应时间        | P95 响应时间        | 错误率                   | 吞吐量 (RPS)             | 状态                 |
+| -------- | ------------------- | ------------------- | ------------------------ | ------------------------ | -------------------- |
+| 用户相关 | {{userApiAvg}}ms    | {{userApiP95}}ms    | {{userApiErrorRate}}%    | {{userApiThroughput}}    | {{userApiStatus}}    |
 | 内容管理 | {{contentApiAvg}}ms | {{contentApiP95}}ms | {{contentApiErrorRate}}% | {{contentApiThroughput}} | {{contentApiStatus}} |
-| 数据查询 | {{queryApiAvg}}ms | {{queryApiP95}}ms | {{queryApiErrorRate}}% | {{queryApiThroughput}} | {{queryApiStatus}} |
-| 文件操作 | {{fileApiAvg}}ms | {{fileApiP95}}ms | {{fileApiErrorRate}}% | {{fileApiThroughput}} | {{fileApiStatus}} |
+| 数据查询 | {{queryApiAvg}}ms   | {{queryApiP95}}ms   | {{queryApiErrorRate}}%   | {{queryApiThroughput}}   | {{queryApiStatus}}   |
+| 文件操作 | {{fileApiAvg}}ms    | {{fileApiP95}}ms    | {{fileApiErrorRate}}%    | {{fileApiThroughput}}    | {{fileApiStatus}}    |
 
 #### 数据库性能
-| 指标 | 当前值 | 目标值 | 状态 | 改善措施 |
-|------|--------|--------|------|----------|
-| 慢查询比例 | {{slowQueryRatio}}% | <1% | {{slowQueryStatus}} | {{slowQueryImprovement}} |
-| 平均查询时间 | {{avgQueryTime}}ms | <100ms | {{avgQueryTimeStatus}} | {{avgQueryTimeImprovement}} |
-| 连接池利用率 | {{connectionPoolUsage}}% | <80% | {{connectionPoolStatus}} | {{connectionPoolImprovement}} |
-| 索引命中率 | {{indexHitRate}}% | >95% | {{indexHitStatus}} | {{indexHitImprovement}} |
+
+| 指标         | 当前值                   | 目标值 | 状态                     | 改善措施                      |
+| ------------ | ------------------------ | ------ | ------------------------ | ----------------------------- |
+| 慢查询比例   | {{slowQueryRatio}}%      | <1%    | {{slowQueryStatus}}      | {{slowQueryImprovement}}      |
+| 平均查询时间 | {{avgQueryTime}}ms       | <100ms | {{avgQueryTimeStatus}}   | {{avgQueryTimeImprovement}}   |
+| 连接池利用率 | {{connectionPoolUsage}}% | <80%   | {{connectionPoolStatus}} | {{connectionPoolImprovement}} |
+| 索引命中率   | {{indexHitRate}}%        | >95%   | {{indexHitStatus}}       | {{indexHitImprovement}}       |
 
 #### 缓存效果分析
-| 缓存层 | 命中率 | 平均响应时间 | 失效策略 | 状态 |
-|--------|--------|-------------|----------|------|
+
+| 缓存层     | 命中率                   | 平均响应时间                   | 失效策略            | 状态                   |
+| ---------- | ------------------------ | ------------------------------ | ------------------- | ---------------------- |
 | 浏览器缓存 | {{browserCacheHitRate}}% | {{browserCacheResponseTime}}ms | {{browserCacheTTL}} | {{browserCacheStatus}} |
-| CDN 缓存 | {{cdnCacheHitRate}}% | {{cdnCacheResponseTime}}ms | {{cdnCacheTTL}} | {{cdnCacheStatus}} |
-| 应用缓存 | {{appCacheHitRate}}% | {{appCacheResponseTime}}ms | {{appCacheTTL}} | {{appCacheStatus}} |
-| Redis 缓存 | {{redisCacheHitRate}}% | {{redisCacheResponseTime}}ms | {{redisCacheTTL}} | {{redisCacheStatus}} |
+| CDN 缓存   | {{cdnCacheHitRate}}%     | {{cdnCacheResponseTime}}ms     | {{cdnCacheTTL}}     | {{cdnCacheStatus}}     |
+| 应用缓存   | {{appCacheHitRate}}%     | {{appCacheResponseTime}}ms     | {{appCacheTTL}}     | {{appCacheStatus}}     |
+| Redis 缓存 | {{redisCacheHitRate}}%   | {{redisCacheResponseTime}}ms   | {{redisCacheTTL}}   | {{redisCacheStatus}}   |
 
 ### 内存与资源利用
 
 #### 内存使用情况
-| 时间段 | 堆内存使用 | DOM 节点数 | 事件监听器数 | 内存增长趋势 | 状态 |
-|--------|-----------|-----------|-------------|------------|------|
-| 初始加载 | {{initialHeap}}MB | {{initialDOMNodes}} | {{initialEventListeners}} | - | {{initialMemoryStatus}} |
-| 10分钟后 | {{heapAfter10min}}MB | {{domAfter10min}} | {{listenersAfter10min}} | {{growthAfter10min}}%/h | {{memoryAfter10minStatus}} |
-| 30分钟后 | {{heapAfter30min}}MB | {{domAfter30min}} | {{listenersAfter30min}} | {{growthAfter30min}}%/h | {{memoryAfter30minStatus}} |
-| 1小时后 | {{heapAfter1hour}}MB | {{domAfter1hour}} | {{listenersAfter1hour}} | {{growthAfter1hour}}%/h | {{memoryAfter1hourStatus}} |
+
+| 时间段   | 堆内存使用           | DOM 节点数          | 事件监听器数              | 内存增长趋势            | 状态                       |
+| -------- | -------------------- | ------------------- | ------------------------- | ----------------------- | -------------------------- |
+| 初始加载 | {{initialHeap}}MB    | {{initialDOMNodes}} | {{initialEventListeners}} | -                       | {{initialMemoryStatus}}    |
+| 10分钟后 | {{heapAfter10min}}MB | {{domAfter10min}}   | {{listenersAfter10min}}   | {{growthAfter10min}}%/h | {{memoryAfter10minStatus}} |
+| 30分钟后 | {{heapAfter30min}}MB | {{domAfter30min}}   | {{listenersAfter30min}}   | {{growthAfter30min}}%/h | {{memoryAfter30minStatus}} |
+| 1小时后  | {{heapAfter1hour}}MB | {{domAfter1hour}}   | {{listenersAfter1hour}}   | {{growthAfter1hour}}%/h | {{memoryAfter1hourStatus}} |
 
 #### CPU 使用率
-| 场景 | CPU 使用率 | 主线程阻塞时间 | 长任务数量 | 状态 |
-|------|-----------|---------------|-----------|------|
-| 页面加载 | {{loadCpuUsage}}% | {{loadMainThreadBlock}}ms | {{loadLongTasks}} | {{loadCpuStatus}} |
+
+| 场景     | CPU 使用率               | 主线程阻塞时间                   | 长任务数量               | 状态                     |
+| -------- | ------------------------ | -------------------------------- | ------------------------ | ------------------------ |
+| 页面加载 | {{loadCpuUsage}}%        | {{loadMainThreadBlock}}ms        | {{loadLongTasks}}        | {{loadCpuStatus}}        |
 | 用户交互 | {{interactionCpuUsage}}% | {{interactionMainThreadBlock}}ms | {{interactionLongTasks}} | {{interactionCpuStatus}} |
-| 数据请求 | {{requestCpuUsage}}% | {{requestMainThreadBlock}}ms | {{requestLongTasks}} | {{requestCpuStatus}} |
-| 动画渲染 | {{animationCpuUsage}}% | {{animationMainThreadBlock}}ms | {{animationLongTasks}} | {{animationCpuStatus}} |
+| 数据请求 | {{requestCpuUsage}}%     | {{requestMainThreadBlock}}ms     | {{requestLongTasks}}     | {{requestCpuStatus}}     |
+| 动画渲染 | {{animationCpuUsage}}%   | {{animationMainThreadBlock}}ms   | {{animationLongTasks}}   | {{animationCpuStatus}}   |
 
 ---
 
@@ -2506,22 +2540,24 @@ export class APIPerformanceAuditor {
 ## 📊 性能对比分析
 
 ### 优化前后对比
-| 指标 | 优化前 | 优化后 | 改善幅度 | 达标情况 |
-|------|--------|--------|----------|----------|
-| LCP | {{beforeLcp}}ms | {{afterLcp}}ms | {{lcpImprovementDetailed}}% | {{lcpCompliance}} |
-| INP | {{beforeInp}}ms | {{afterInp}}ms | {{inpImprovementDetailed}}% | {{inpCompliance}} |
-| CLS | {{beforeCls}} | {{afterCls}} | {{clsImprovementDetailed}}% | {{clsCompliance}} |
-| TBT | {{beforeTbt}}ms | {{afterTbt}}ms | {{tbtImprovementDetailed}}% | {{tbtCompliance}} |
-| FCP | {{beforeFcp}}ms | {{afterFcp}}ms | {{fcpImprovementDetailed}}% | {{fcpCompliance}} |
-| JS Bundle Size | {{beforeJsSize}}KB | {{afterJsSize}}KB | {{jsSizeImprovement}}% | {{jsSizeCompliance}} |
-| API P95 Response | {{beforeApiP95}}ms | {{afterApiP95}}ms | {{apiP95Improvement}}% | {{apiP95Compliance}} |
+
+| 指标             | 优化前             | 优化后            | 改善幅度                    | 达标情况             |
+| ---------------- | ------------------ | ----------------- | --------------------------- | -------------------- |
+| LCP              | {{beforeLcp}}ms    | {{afterLcp}}ms    | {{lcpImprovementDetailed}}% | {{lcpCompliance}}    |
+| INP              | {{beforeInp}}ms    | {{afterInp}}ms    | {{inpImprovementDetailed}}% | {{inpCompliance}}    |
+| CLS              | {{beforeCls}}      | {{afterCls}}      | {{clsImprovementDetailed}}% | {{clsCompliance}}    |
+| TBT              | {{beforeTbt}}ms    | {{afterTbt}}ms    | {{tbtImprovementDetailed}}% | {{tbtCompliance}}    |
+| FCP              | {{beforeFcp}}ms    | {{afterFcp}}ms    | {{fcpImprovementDetailed}}% | {{fcpCompliance}}    |
+| JS Bundle Size   | {{beforeJsSize}}KB | {{afterJsSize}}KB | {{jsSizeImprovement}}%      | {{jsSizeCompliance}} |
+| API P95 Response | {{beforeApiP95}}ms | {{afterApiP95}}ms | {{apiP95Improvement}}%      | {{apiP95Compliance}} |
 
 ### 与行业基准对比
-| 指标 | 本项目 | 行业平均 | 行业优秀 | 相对位置 |
-|------|--------|---------|---------|----------|
-| LCP | {{projectLcp}}ms | {{industryAvgLcp}}ms | {{industryGoodLcp}}ms | {{lcpPosition}} |
-| INP | {{projectInp}}ms | {{industryAvgInp}}ms | {{industryGoodInp}}ms | {{inpPosition}} |
-| CLS | {{projectCls}} | {{industryAvgCls}} | {{industryGoodCls}} | {{clsPosition}} |
+
+| 指标              | 本项目           | 行业平均             | 行业优秀              | 相对位置          |
+| ----------------- | ---------------- | -------------------- | --------------------- | ----------------- |
+| LCP               | {{projectLcp}}ms | {{industryAvgLcp}}ms | {{industryGoodLcp}}ms | {{lcpPosition}}   |
+| INP               | {{projectInp}}ms | {{industryAvgInp}}ms | {{industryGoodInp}}ms | {{inpPosition}}   |
+| CLS               | {{projectCls}}   | {{industryAvgCls}}   | {{industryGoodCls}}   | {{clsPosition}}   |
 | Performance Score | {{projectScore}} | {{industryAvgScore}} | {{industryGoodScore}} | {{scorePosition}} |
 
 ---
@@ -2545,21 +2581,24 @@ export class APIPerformanceAuditor {
 ## ✅ 验收结论
 
 ### 总体评估
+
 **综合评分**: {{overallScore}}/100
 **验收等级**: {{grade}}
 **验收结论**: {{finalConclusion}}
 
 ### 各维度评分
-| 维度 | 得分 | 权重 | 加权得分 | 等级 |
-|------|------|------|----------|------|
-| 核心Web Vitals | {{cwvScore}} | 25% | {{cwvWeightedScore}} | {{cwvGrade}} |
-| 前端资源优化 | {{frontendScore}} | 20% | {{frontendWeightedScore}} | {{frontendGrade}} |
-| 后端API性能 | {{backendScore}} | 20% | {{backendWeightedScore}} | {{backendGrade}} |
-| 数据库性能 | {{databaseScore}} | 15% | {{databaseWeightedScore}} | {{databaseGrade}} |
-| 内存管理 | {{memoryScore}} | 10% | {{memoryWeightedScore}} | {{memoryGrade}} |
-| 可扩展性 | {{scalabilityScore}} | 10% | {{scalabilityWeightedScore}} | {{scalabilityGrade}} |
+
+| 维度           | 得分                 | 权重 | 加权得分                     | 等级                 |
+| -------------- | -------------------- | ---- | ---------------------------- | -------------------- |
+| 核心Web Vitals | {{cwvScore}}         | 25%  | {{cwvWeightedScore}}         | {{cwvGrade}}         |
+| 前端资源优化   | {{frontendScore}}    | 20%  | {{frontendWeightedScore}}    | {{frontendGrade}}    |
+| 后端API性能    | {{backendScore}}     | 20%  | {{backendWeightedScore}}     | {{backendGrade}}     |
+| 数据库性能     | {{databaseScore}}    | 15%  | {{databaseWeightedScore}}    | {{databaseGrade}}    |
+| 内存管理       | {{memoryScore}}      | 10%  | {{memoryWeightedScore}}      | {{memoryGrade}}      |
+| 可扩展性       | {{scalabilityScore}} | 10%  | {{scalabilityWeightedScore}} | {{scalabilityGrade}} |
 
 ### 通过标准验证
+
 - [ ] **P0 必须通过项**: {{p0Result}} ({{p0Count}}/{{p0Total}})
 - [ ] **P1 强烈推荐项**: {{p1Result}} ({{p1Count}}/{{p1Total}})
 - [ ] **P2 可选优化项**: {{p2Result}} ({{p2Count}}/{{p2Total}})
@@ -2568,18 +2607,18 @@ export class APIPerformanceAuditor {
 ```
 
 ┌─────────────────────────────────────────────────────┐
-│                                                     │
-│   验收结果: {{verdict}}                              │
-│   有效期: {{validityPeriod}}                         │
-│   下次审核: {{nextAuditDate}}                        │
-│                                                     │
-│   签字确认:                                          │
-│   ┌──────────┐  ┌──────────┐  ┌──────────┐         │
-│   │ 验收负责人 │  │ 技术负责人 │  │ 项目经理  │         │
-│   │          │  │          │  │          │         │
-│   │ 日期:    │  │ 日期:    │  │ 日期:    │         │
-│   └──────────┘  └──────────┘  └──────────┘         │
-│                                                     │
+│ │
+│ 验收结果: {{verdict}} │
+│ 有效期: {{validityPeriod}} │
+│ 下次审核: {{nextAuditDate}} │
+│ │
+│ 签字确认: │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ │
+│ │ 验收负责人 │ │ 技术负责人 │ │ 项目经理 │ │
+│ │ │ │ │ │ │ │
+│ │ 日期: │ │ 日期: │ │ 日期: │ │
+│ └──────────┘ └──────────┘ └──────────┘ │
+│ │
 └─────────────────────────────────────────────────────┘
 
 ```
@@ -2630,7 +2669,7 @@ interface PerformanceMonitoringConfig {
     diskUsage: { warning: number; critical: number };
   };
   alerting: {
-    channels: ('email' | 'slack' | 'webhook')[];
+    channels: ("email" | "slack" | "webhook")[];
     escalationPolicy: EscalationConfig;
     quietHours?: { start: string; end: string };
   };
@@ -2707,17 +2746,19 @@ class PerformanceAlertEngine {
   }
 
   private checkRule(rule: AlertRule, metrics: PerformanceMetric[]): RuleViolation | null {
-    const relevantMetrics = metrics.filter(m => m.name === rule.metricName);
+    const relevantMetrics = metrics.filter((m) => m.name === rule.metricName);
 
     switch (rule.condition) {
-      case 'threshold_exceeded':
-        const avgValue = this.calculateAverage(relevantMetrics.map(m => m.value));
-        return avgValue > rule.threshold ? { actualValue: avgValue, expectedValue: rule.threshold } : null;
+      case "threshold_exceeded":
+        const avgValue = this.calculateAverage(relevantMetrics.map((m) => m.value));
+        return avgValue > rule.threshold
+          ? { actualValue: avgValue, expectedValue: rule.threshold }
+          : null;
 
-      case 'degradation_detected':
+      case "degradation_detected":
         return this.detectDegradation(relevantMetrics, rule.degradationThreshold);
 
-      case 'anomaly_detected':
+      case "anomaly_detected":
         return this.detectAnomaly(relevantMetrics, rule.sensitivity);
 
       default:
@@ -2766,17 +2807,21 @@ class PerformanceBaselineGuardian {
   }
 
   private checkCoreWebVitals(current: CoreWebVitals): BaselineViolation | null {
-    const lcpDegradation = (current.lcp - this.baseline.coreWebVitals.lcp) / this.baseline.coreWebVitals.lcp * 100;
-    const inpDegradation = (current.inp - this.baseline.coreWebVitals.inp) / this.baseline.coreWebVitals.inp * 100;
+    const lcpDegradation =
+      ((current.lcp - this.baseline.coreWebVitals.lcp) / this.baseline.coreWebVitals.lcp) * 100;
+    const inpDegradation =
+      ((current.inp - this.baseline.coreWebVitals.inp) / this.baseline.coreWebVitals.inp) * 100;
     const clsDegradation = current.cls - this.baseline.coreWebVitals.cls;
 
-    if (lcpDegradation > this.tolerance.maxLCPDegradation ||
-        inpDegradation > this.tolerance.maxINPDegradation ||
-        clsDegradation > this.tolerance.maxCLSDegradation) {
+    if (
+      lcpDegradation > this.tolerance.maxLCPDegradation ||
+      inpDegradation > this.tolerance.maxINPDegradation ||
+      clsDegradation > this.tolerance.maxCLSDegradation
+    ) {
       return {
-        type: 'core_web_vitals',
-        severity: 'critical',
-        metric: 'Core Web Vitals',
+        type: "core_web_vitals",
+        severity: "critical",
+        metric: "Core Web Vitals",
         baseline: this.baseline.coreWebVitals,
         current,
         degradation: { lcp: lcpDegradation, inp: inpDegradation, cls: clsDegradation },
@@ -2834,17 +2879,17 @@ export class PerformanceRegressionTestSuite {
     const startTime = performance.now();
 
     switch (test.type) {
-      case 'lcp':
+      case "lcp":
         return await this.testLCP(test);
-      case 'inp':
+      case "inp":
         return await this.testINP(test);
-      case 'cls':
+      case "cls":
         return await this.testCLS(test);
-      case 'bundle_size':
+      case "bundle_size":
         return await this.testBundleSize(test);
-      case 'api_performance':
+      case "api_performance":
         return await this.testAPIPerformance(test);
-      case 'memory_usage':
+      case "memory_usage":
         return await this.testMemoryUsage(test);
       default:
         throw new Error(`未知的测试类型: ${test.type}`);
@@ -2852,8 +2897,8 @@ export class PerformanceRegressionTestSuite {
   }
 
   private generateReport(): TestSuiteResult {
-    const passed = this.results.filter(r => r.passed).length;
-    const failed = this.results.filter(r => !r.passed).length;
+    const passed = this.results.filter((r) => r.passed).length;
+    const failed = this.results.filter((r) => !r.passed).length;
 
     return {
       totalTests: this.results.length,
@@ -2876,7 +2921,7 @@ export class PerformanceRegressionTestSuite {
 ```typescript
 // 性能优化工作流管理器
 class PerformanceOptimizationWorkflow {
-  private currentPhase: OptimizationPhase = 'measurement';
+  private currentPhase: OptimizationPhase = "measurement";
   private optimizationHistory: OptimizationRecord[] = [];
 
   async runOptimizationCycle(): Promise<OptimizationCycleResult> {
@@ -2887,23 +2932,23 @@ class PerformanceOptimizationWorkflow {
 
     try {
       // Phase 1: 测量
-      this.currentPhase = 'measurement';
+      this.currentPhase = "measurement";
       const baseline = await this.measureCurrentState();
 
       // Phase 2: 分析
-      this.currentPhase = 'analysis';
+      this.currentPhase = "analysis";
       const bottlenecks = await this.analyzeBottlenecks(baseline);
 
       // Phase 3: 规划
-      this.currentPhase = 'planning';
+      this.currentPhase = "planning";
       const plan = await this.createOptimizationPlan(bottlenecks);
 
       // Phase 4: 实施
-      this.currentPhase = 'implementation';
+      this.currentPhase = "implementation";
       const implementationResults = await this.implementOptimizations(plan);
 
       // Phase 5: 验证
-      this.currentPhase = 'verification';
+      this.currentPhase = "verification";
       const verificationResults = await this.verifyImprovements(baseline, implementationResults);
 
       // 记录优化历史
@@ -2918,7 +2963,10 @@ class PerformanceOptimizationWorkflow {
           implementation: implementationResults,
           verification: verificationResults,
         },
-        overallImprovement: this.calculateOverallImprovement(baseline, verificationResults.afterMetrics),
+        overallImprovement: this.calculateOverallImprovement(
+          baseline,
+          verificationResults.afterMetrics,
+        ),
       };
 
       this.optimizationHistory.push(record);
@@ -2930,7 +2978,6 @@ class PerformanceOptimizationWorkflow {
         summary: this.generateCycleSummary(record),
         nextSteps: this.generateNextSteps(record),
       };
-
     } catch (error) {
       return {
         success: false,
@@ -2963,42 +3010,42 @@ class PerformanceOptimizationWorkflow {
     // 分析 Core Web Vitals
     if (snapshot.webVitals.lcp > 2500) {
       bottlenecks.push({
-        category: 'performance',
-        type: 'lcp',
-        severity: snapshot.webVitals.lcp > 4000 ? 'critical' : 'warning',
+        category: "performance",
+        type: "lcp",
+        severity: snapshot.webVitals.lcp > 4000 ? "critical" : "warning",
         currentValue: snapshot.webVitals.lcp,
         targetValue: 2500,
-        impact: '用户体验严重受损，影响SEO排名',
+        impact: "用户体验严重受损，影响SEO排名",
         potentialCauses: this.analyzeLCPCauses(snapshot),
-        estimatedEffort: this.estimateOptimizationEffort('lcp'),
+        estimatedEffort: this.estimateOptimizationEffort("lcp"),
       });
     }
 
     // 分析 INP
     if (snapshot.webVitals.inp > 200) {
       bottlenecks.push({
-        category: 'responsiveness',
-        type: 'inp',
-        severity: snapshot.webVitals.inp > 500 ? 'critical' : 'warning',
+        category: "responsiveness",
+        type: "inp",
+        severity: snapshot.webVitals.inp > 500 ? "critical" : "warning",
         currentValue: snapshot.webVitals.inp,
         targetValue: 200,
-        impact: '用户交互响应迟钝，影响操作体验',
+        impact: "用户交互响应迟钝，影响操作体验",
         potentialCauses: this.analyzeINPCauses(snapshot),
-        estimatedEffort: this.estimateOptimizationEffort('inp'),
+        estimatedEffort: this.estimateOptimizationEffort("inp"),
       });
     }
 
     // 分析 CLS
     if (snapshot.webVitals.cls > 0.1) {
       bottlenecks.push({
-        category: 'visual_stability',
-        type: 'cls',
-        severity: snapshot.webVitals.cls > 0.25 ? 'critical' : 'warning',
+        category: "visual_stability",
+        type: "cls",
+        severity: snapshot.webVitals.cls > 0.25 ? "critical" : "warning",
         currentValue: snapshot.webVitals.cls,
         targetValue: 0.1,
-        impact: '页面布局不稳定，用户可能误触',
+        impact: "页面布局不稳定，用户可能误触",
         potentialCauses: this.analyzeCLSCauses(snapshot),
-        estimatedEffort: this.estimateOptimizationEffort('cls'),
+        estimatedEffort: this.estimateOptimizationEffort("cls"),
       });
     }
 
@@ -3006,14 +3053,14 @@ class PerformanceOptimizationWorkflow {
     for (const [endpoint, metrics] of Object.entries(snapshot.apiPerformance)) {
       if (metrics.p95 > 500) {
         bottlenecks.push({
-          category: 'api_performance',
-          type: 'api_response_time',
-          severity: metrics.p95 > 2000 ? 'critical' : 'warning',
+          category: "api_performance",
+          type: "api_response_time",
+          severity: metrics.p95 > 2000 ? "critical" : "warning",
           currentValue: metrics.p95,
           targetValue: 500,
           impact: `API ${endpoint} 响应缓慢`,
           potentialCauses: this.analyzeAPICauses(endpoint, metrics),
-          estimatedEffort: this.estimateOptimizationEffort('api'),
+          estimatedEffort: this.estimateOptimizationEffort("api"),
         });
       }
     }
@@ -3057,7 +3104,7 @@ interface PerformanceBudget {
     };
   };
   enforcement: {
-    mode: 'warn-only' | 'error-on-breach' | 'block-deploy';
+    mode: "warn-only" | "error-on-breach" | "block-deploy";
     exceptions: Array<{
       rule: string;
       reason: string;
@@ -3087,7 +3134,7 @@ class PerformanceBudgetChecker {
     breaches.push(...quantityBreaches);
 
     // 过滤已批准的例外
-    const activeBreaches = breaches.filter(b => !this.isExceptionApproved(b));
+    const activeBreaches = breaches.filter((b) => !this.isExceptionApproved(b));
 
     return {
       withinBudget: activeBreaches.length === 0,
@@ -3100,37 +3147,37 @@ class PerformanceBudgetChecker {
 
   private determineAction(breaches: BudgetBreach[]): BudgetCheckAction {
     if (breaches.length === 0) {
-      return { status: 'pass', message: '✅ 所有性能预算检查通过' };
+      return { status: "pass", message: "✅ 所有性能预算检查通过" };
     }
 
-    const criticalBreaches = breaches.filter(b => b.severity === 'critical');
+    const criticalBreaches = breaches.filter((b) => b.severity === "critical");
 
     switch (this.budget.enforcement.mode) {
-      case 'warn-only':
+      case "warn-only":
         return {
-          status: 'warn',
+          status: "warn",
           message: `⚠️ 发现 ${breaches.length} 个性能预算超限（${criticalBreaches.length} 个严重）`,
           breaches,
         };
 
-      case 'error-on-breach':
+      case "error-on-breach":
         if (criticalBreaches.length > 0) {
           return {
-            status: 'error',
+            status: "error",
             message: `❌ 存在 ${criticalBreaches.length} 个严重性能预算违规，阻止部署`,
             breaches,
             blocked: true,
           };
         }
         return {
-          status: 'warn',
+          status: "warn",
           message: `⚠️ 发现 ${breaches.length} 个性能预算警告`,
           breaches,
         };
 
-      case 'block-deploy':
+      case "block-deploy":
         return {
-          status: 'error',
+          status: "error",
           message: `🚫 部署被阻止：存在 ${breaches.length} 个性能预算违规`,
           breaches,
           blocked: true,
@@ -3207,7 +3254,7 @@ class PerformanceDegradationResponder {
     // 如果所有步骤都未能解决问题，触发升级
     return {
       success: false,
-      message: '标准响应流程未能解决问题，需要人工介入',
+      message: "标准响应流程未能解决问题，需要人工介入",
       alert,
       executionLog,
       escalationNeeded: true,
@@ -3216,37 +3263,37 @@ class PerformanceDegradationResponder {
 
   private initializePlaybooks(): void {
     // LCP 退化响应手册
-    this.responsePlaybooks.set('lcp_degradation', {
-      name: 'LCP 退化响应',
-      priority: 'high',
+    this.responsePlaybooks.set("lcp_degradation", {
+      name: "LCP 退化响应",
+      priority: "high",
       steps: [
         {
-          name: '确认警报准确性',
-          action: 'verify_alert',
+          name: "确认警报准确性",
+          action: "verify_alert",
           critical: true,
           timeout: 300000, // 5分钟
         },
         {
-          name: '检查最近部署',
-          action: 'check_recent_deploys',
+          name: "检查最近部署",
+          action: "check_recent_deploys",
           critical: true,
           timeout: 600000, // 10分钟
         },
         {
-          name: '分析资源加载',
-          action: 'analyze_resource_loading',
+          name: "分析资源加载",
+          action: "analyze_resource_loading",
           critical: false,
           timeout: 900000, // 15分钟
         },
         {
-          name: '评估回滚选项',
-          action: 'evaluate_rollback',
+          name: "评估回滚选项",
+          action: "evaluate_rollback",
           critical: false,
           timeout: 300000, // 5分钟
         },
         {
-          name: '实施紧急优化',
-          action: 'apply_emergency_optimization',
+          name: "实施紧急优化",
+          action: "apply_emergency_optimization",
           critical: false,
           timeout: 1800000, // 30分钟
         },
@@ -3254,31 +3301,31 @@ class PerformanceDegradationResponder {
     });
 
     // INP 退化响应手册
-    this.responsePlaybooks.set('inp_degradation', {
-      name: 'INP 退化响应',
-      priority: 'high',
+    this.responsePlaybooks.set("inp_degradation", {
+      name: "INP 退化响应",
+      priority: "high",
       steps: [
         {
-          name: '识别阻塞主线程的任务',
-          action: 'identify_blocking_tasks',
+          name: "识别阻塞主线程的任务",
+          action: "identify_blocking_tasks",
           critical: true,
           timeout: 300000,
         },
         {
-          name: '检查事件处理逻辑',
-          action: 'check_event_handlers',
+          name: "检查事件处理逻辑",
+          action: "check_event_handlers",
           critical: true,
           timeout: 600000,
         },
         {
-          name: '分析第三方脚本影响',
-          action: 'analyze_third_party_scripts',
+          name: "分析第三方脚本影响",
+          action: "analyze_third_party_scripts",
           critical: false,
           timeout: 900000,
         },
         {
-          name: '优化长任务执行',
-          action: 'optimize_long_tasks',
+          name: "优化长任务执行",
+          action: "optimize_long_tasks",
           critical: false,
           timeout: 1800000,
         },
@@ -3286,37 +3333,37 @@ class PerformanceDegradationResponder {
     });
 
     // 内存泄漏响应手册
-    this.responsePlaybooks.set('memory_leak', {
-      name: '内存泄漏响应',
-      priority: 'critical',
+    this.responsePlaybooks.set("memory_leak", {
+      name: "内存泄漏响应",
+      priority: "critical",
       steps: [
         {
-          name: '捕获堆快照',
-          action: 'capture_heap_snapshot',
+          name: "捕获堆快照",
+          action: "capture_heap_snapshot",
           critical: true,
           timeout: 300000,
         },
         {
-          name: '分析内存分配',
-          action: 'analyze_memory_allocations',
+          name: "分析内存分配",
+          action: "analyze_memory_allocations",
           critical: true,
           timeout: 900000,
         },
         {
-          name: '定位泄漏源',
-          action: 'identify_leak_source',
+          name: "定位泄漏源",
+          action: "identify_leak_source",
           critical: true,
           timeout: 1800000,
         },
         {
-          name: '应用修复补丁',
-          action: 'apply_fix',
+          name: "应用修复补丁",
+          action: "apply_fix",
           critical: true,
           timeout: 600000,
         },
         {
-          name: '验证修复效果',
-          action: 'verify_fix',
+          name: "验证修复效果",
+          action: "verify_fix",
           critical: true,
           timeout: 1200000,
         },
@@ -3342,19 +3389,19 @@ class PerformanceHealthCheckScheduler {
   private initializeScheduler(): void {
     // 每日轻量级检查
     this.scheduleJob(this.schedule.daily, async () => {
-      console.log('📊 执行每日性能健康检查...');
+      console.log("📊 执行每日性能健康检查...");
       return this.runDailyHealthCheck();
     });
 
     // 每周深度检查
     this.scheduleJob(this.schedule.weekly, async () => {
-      console.log('🔍 执行每周深度性能检查...');
+      console.log("🔍 执行每周深度性能检查...");
       return this.runWeeklyDeepCheck();
     });
 
     // 每月全面审计
     this.scheduleJob(this.schedule.monthly, async () => {
-      console.log('📋 执行每月全面性能审计...');
+      console.log("📋 执行每月全面性能审计...");
       return this.runMonthlyFullAudit();
     });
   }
@@ -3370,7 +3417,7 @@ class PerformanceHealthCheckScheduler {
     const results = await Promise.allSettled(checks);
 
     return {
-      checkType: 'daily',
+      checkType: "daily",
       timestamp: new Date(),
       results: this.processResults(results),
       overallStatus: this.determineOverallStatus(results),
@@ -3391,7 +3438,7 @@ class PerformanceHealthCheckScheduler {
     const results = await Promise.allSettled(checks);
 
     const report = {
-      checkType: 'weekly',
+      checkType: "weekly",
       timestamp: new Date(),
       results: this.processResults(results),
       overallStatus: this.determineOverallStatus(results),
@@ -3407,7 +3454,7 @@ class PerformanceHealthCheckScheduler {
   }
 
   private async runMonthlyFullAudit(): Promise<HealthCheckResult> {
-    console.log('🎯 开始月度全面性能审计...');
+    console.log("🎯 开始月度全面性能审计...");
 
     const auditData = {
       period: this.getLastMonthRange(),
@@ -3419,7 +3466,7 @@ class PerformanceHealthCheckScheduler {
     };
 
     const auditReport = {
-      checkType: 'monthly',
+      checkType: "monthly",
       timestamp: new Date(),
       auditData,
       findings: this.compileFindings(auditData),
@@ -3432,7 +3479,7 @@ class PerformanceHealthCheckScheduler {
     await this.generateAndDistributeMonthlyReport(auditReport);
 
     // 更新性能基线
-    if (auditReport.scorecard.overall === 'excellent') {
+    if (auditReport.scorecard.overall === "excellent") {
       await this.updateBaseline(auditData.baseline);
     }
 
@@ -3519,8 +3566,8 @@ class PerformanceHealthCheckScheduler {
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

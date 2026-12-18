@@ -27,19 +27,19 @@ React 18.3 单页应用（无路由库，路由为页面状态模型）+ TypeScr
 
 ## 二、目录与模块职责
 
-| 路径 | 职责 |
-| ---- | ---- |
-| `index.html` | HTML 模板，`figma:lang/title/head/body` 占位符由构建配置注入；favicon 指向 `public/yyc3-icons/web` |
-| `src/main.tsx` | 入口：挂载 React 应用并初始化 `src/i18n` |
-| `src/i18n/index.ts` | 双语 i18n 基础设施：`I18nEngine` 实例、`zh-CN`/`en` 词典、`t()`、`useLocale()` |
-| `src/app/App.tsx` | 编辑器主应用（约 1400 行）：类型定义、区块渲染器 ×13、三面板交互、撤销重做 |
-| `src/app/components/ui/` | shadcn/ui 基础组件库（当前主应用未直接使用，供扩展） |
-| `src/app/components/figma/` | `ImageWithFallback` 图片组件 |
-| `src/styles/` | 全局样式（Tailwind 4 入口） |
-| `public/yyc3-family.png` | README 顶图（1800×450，Git LFS） |
-| `public/yyc3-icons/` | 全端图标（web/iOS/Android/macOS/Windows/tvOS/watchOS） |
-| `.figma/make/` | Figma Make 工具链：site.json（标题/语言）、deploy、dev、install 脚本 |
-| `.github/` | `dependabot.yml`（仅根目录 npm 更新）、`workflows/ci.yml`（构建+类型检查） |
+| 路径                        | 职责                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `index.html`                | HTML 模板，`figma:lang/title/head/body` 占位符由构建配置注入；favicon 指向 `public/yyc3-icons/web` |
+| `src/main.tsx`              | 入口：挂载 React 应用并初始化 `src/i18n`                                                           |
+| `src/i18n/index.ts`         | 双语 i18n 基础设施：`I18nEngine` 实例、`zh-CN`/`en` 词典、`t()`、`useLocale()`                     |
+| `src/app/App.tsx`           | 编辑器主应用（约 1400 行）：类型定义、区块渲染器 ×13、三面板交互、撤销重做                         |
+| `src/app/components/ui/`    | shadcn/ui 基础组件库（当前主应用未直接使用，供扩展）                                               |
+| `src/app/components/figma/` | `ImageWithFallback` 图片组件                                                                       |
+| `src/styles/`               | 全局样式（Tailwind 4 入口）                                                                        |
+| `public/yyc3-family.png`    | README 顶图（1800×450，Git LFS）                                                                   |
+| `public/yyc3-icons/`        | 全端图标（web/iOS/Android/macOS/Windows/tvOS/watchOS）                                             |
+| `.figma/make/`              | Figma Make 工具链：site.json（标题/语言）、deploy、dev、install 脚本                               |
+| `.github/`                  | `dependabot.yml`（仅根目录 npm 更新）、`workflows/ci.yml`（构建+类型检查）                         |
 
 ## 三、核心数据流
 

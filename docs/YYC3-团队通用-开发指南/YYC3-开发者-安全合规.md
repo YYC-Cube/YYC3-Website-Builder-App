@@ -37,13 +37,13 @@ phase: production
 
 ## 一、五高安全映射
 
-| 五高维度 | 安全落地 |
-| ---- | ---- |
+| 五高维度   | 安全落地                                      |
+| ---------- | --------------------------------------------- |
 | **高可用** | ErrorBoundary 故障隔离 + 单插件崩溃不影响全局 |
-| **高性能** | 前端加密不阻塞主线程（Web Worker） |
-| **高安全** | 命名空间隔离 + 密钥不入前端 + XSS 防护 |
-| **高扩展** | 权限模型与插件解耦 |
-| **高智能** | 异常行为检测 + 智能审计日志 |
+| **高性能** | 前端加密不阻塞主线程（Web Worker）            |
+| **高安全** | 命名空间隔离 + 密钥不入前端 + XSS 防护        |
+| **高扩展** | 权限模型与插件解耦                            |
+| **高智能** | 异常行为检测 + 智能审计日志                   |
 
 ---
 
@@ -60,17 +60,17 @@ storage.set("lastResult", data);
 // 实际 Key: yyc3:target:lastResult
 
 // ❌ 禁止：直接操作 localStorage
-localStorage.setItem("myKey", data);  // 无命名空间，易冲突
+localStorage.setItem("myKey", data); // 无命名空间，易冲突
 ```
 
 #### 禁止存储的数据
 
-| 数据类型 | 禁止原因 |
-| ---- | ---- |
-| API 密钥 | 前端存储可被提取 |
-| 用户密码 | 明文/哈希均不可 |
+| 数据类型     | 禁止原因             |
+| ------------ | -------------------- |
+| API 密钥     | 前端存储可被提取     |
+| 用户密码     | 明文/哈希均不可      |
 | 敏感个人信息 | 身份证/银行卡/手机号 |
-| 认证 Token | 使用 HttpOnly Cookie |
+| 认证 Token   | 使用 HttpOnly Cookie |
 
 ### 2.2 数据传输安全
 
@@ -112,7 +112,7 @@ const OPENAI_KEY = process.env.OPENAI_API_KEY; // 从服务器环境变量读取
 
 export async function handler(req, res) {
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
-    headers: { "Authorization": `Bearer ${OPENAI_KEY}` },
+    headers: { Authorization: `Bearer ${OPENAI_KEY}` },
     method: "POST",
     body: JSON.stringify(req.body),
   });
@@ -178,11 +178,11 @@ pnpm audit --fix
 
 ### 5.2 依赖红线
 
-| 规则 | 要求 |
-| ---- | ---- |
-| 新增依赖 | 必须 review，记录用途 |
-| 版本锁定 | 使用 `pnpm-lock.yaml` |
-| 定期审计 | 每月执行 `pnpm audit` |
+| 规则     | 要求                    |
+| -------- | ----------------------- |
+| 新增依赖 | 必须 review，记录用途   |
+| 版本锁定 | 使用 `pnpm-lock.yaml`   |
+| 定期审计 | 每月执行 `pnpm audit`   |
 | 禁止来源 | 禁止安装非 npm 官方源包 |
 
 ---
@@ -214,14 +214,14 @@ pnpm audit --fix
 
 ## 七、代码安全 Checklist
 
-| # | 检查项 | 验证 |
-| ---- | ---- | ---- |
-| 1 | API 密钥不在前端代码中 | `grep -r "sk-" src/` 无结果 |
-| 2 | localStorage 使用命名空间 | 所有调用通过 `createSystemStorage` |
-| 3 | AI 回复经过 XSS 净化 | DOMPurify 覆盖所有动态 HTML |
-| 4 | 依赖无已知漏洞 | `pnpm audit` 零高危 |
-| 5 | HTTPS 强制 | 生产环境 HTTP 自动跳转 HTTPS |
-| 6 | 错误信息不泄露敏感数据 | catch 块不返回堆栈/SQL |
+| #   | 检查项                    | 验证                               |
+| --- | ------------------------- | ---------------------------------- |
+| 1   | API 密钥不在前端代码中    | `grep -r "sk-" src/` 无结果        |
+| 2   | localStorage 使用命名空间 | 所有调用通过 `createSystemStorage` |
+| 3   | AI 回复经过 XSS 净化      | DOMPurify 覆盖所有动态 HTML        |
+| 4   | 依赖无已知漏洞            | `pnpm audit` 零高危                |
+| 5   | HTTPS 强制                | 生产环境 HTTP 自动跳转 HTTPS       |
+| 6   | 错误信息不泄露敏感数据    | catch 块不返回堆栈/SQL             |
 
 ---
 
@@ -234,9 +234,9 @@ pnpm audit --fix
 
 ```typescript
 // ✅ 正确：opaque origin 沙箱
-sandbox="allow-scripts allow-popups allow-forms allow-modals"
+sandbox = "allow-scripts allow-popups allow-forms allow-modals";
 // ❌ 禁止：与 allow-scripts 组合将使沙箱完全失效
-sandbox="allow-scripts allow-same-origin ..."
+sandbox = "allow-scripts allow-same-origin ...";
 ```
 
 - 任何用户/AI 生成内容进 iframe 前**必须**过 Sanitizer（Markdown 整体转义、SVG svg-profile、HTML 白名单无 script/iframe）
@@ -280,8 +280,8 @@ lighthouse → performance ≥0.9
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                          | 作者      |
+| ------ | ---------- | --------------------------------------------------------------------------------- | --------- |
 | v1.2.0 | 2026-11-01 | 统一标头标尾 · 品牌标识统一为 YYC³ · 排版与语法规范化 · 时间基准统一为 2026-11-01 | YYC³ Team |
 
 ---

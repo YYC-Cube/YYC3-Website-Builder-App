@@ -11,14 +11,14 @@ PNG透明底原图，**直接落地的方案**，「代码批量生成」，完�
 新建 `gen-yanyu-cloud-logo.js`，内容如下：
 
 ```javascript
-const sharp = require('sharp');
-const fs = require('fs');
-const path = require('path');
+const sharp = require("sharp");
+const fs = require("fs");
+const path = require("path");
 
 // 言语云 Logo 专属尺寸：PWA + Web + 桌面 全刚需
 const sizes = [16, 32, 48, 64, 128, 192, 256, 512];
-const inputPath = './yanyu-cloud-logo.png'; // 替换成你的Logo文件名
-const outDir = './yanyu-cloud-logo-dist';
+const inputPath = "./yanyu-cloud-logo.png"; // 替换成你的Logo文件名
+const outDir = "./yanyu-cloud-logo-dist";
 
 // 创建输出文件夹
 if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
@@ -29,9 +29,9 @@ async function generateLogos() {
     const outputPath = path.join(outDir, `yanyu_cloud_${size}x${size}.png`);
     await sharp(inputPath)
       .resize(size, size, {
-        fit: 'contain', // 等比例缩放，不裁切Logo
+        fit: "contain", // 等比例缩放，不裁切Logo
         background: { r: 0, g: 0, b: 0, alpha: 0 }, // 透明底
-        kernel: sharp.kernel.lanczos3 // 高清缩放算法，保证Logo清晰
+        kernel: sharp.kernel.lanczos3, // 高清缩放算法，保证Logo清晰
       })
       .png({ quality: 100, compressionLevel: 9 }) // 最高质量+最大压缩
       .toFile(outputPath);
@@ -40,13 +40,13 @@ async function generateLogos() {
 
   // 额外生成Windows用favicon.ico（内嵌16/32/48/256尺寸）
   await sharp(inputPath)
-    .resize(256, 256, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .toFile(path.join(outDir, 'favicon.ico'));
+    .resize(256, 256, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .toFile(path.join(outDir, "favicon.ico"));
 
-  console.log('\n🎉 言语云 Logo 全尺寸生成完毕！输出文件夹：', outDir);
+  console.log("\n🎉 言语云 Logo 全尺寸生成完毕！输出文件夹：", outDir);
 }
 
-generateLogos().catch(err => console.error('❌ 生成失败：', err));
+generateLogos().catch((err) => console.error("❌ 生成失败：", err));
 ```
 
 ### 2. 执行步骤
@@ -54,15 +54,15 @@ generateLogos().catch(err => console.error('❌ 生成失败：', err));
 1. 把「言语云」Logo PNG文件放到脚本同目录，命名为 `yanyu-cloud-logo.png`
 2. 安装依赖：
 
-    ```bash
-    npm install sharp
-    ```
+   ```bash
+   npm install sharp
+   ```
 
 3. 运行脚本：
 
-    ```bash
-    node gen-yanyu-cloud-logo.js
-    ```
+   ```bash
+   node gen-yanyu-cloud-logo.js
+   ```
 
 4. 生成的文件在 `yanyu-cloud-logo-dist` 文件夹，直接拖进项目用就行。
 
@@ -70,15 +70,15 @@ generateLogos().catch(err => console.error('❌ 生成失败：', err));
 
 ## 三、言语云 Logo 专属尺寸清单（最终版，无冗余）
 
-| 用途 | 尺寸 | 文件名 |
-| :--- | :--- | :--- |
-| 浏览器标签小图标 | 16×16 | `yanyu_cloud_16x16.png` |
-| 浏览器标签/书签 | 32×32 | `yanyu_cloud_32x32.png` |
-| 浏览器收藏夹/桌面快捷方式 | 48×48 | `yanyu_cloud_48x48.png` |
-| 网页大图标/书签 | 64×64 / 128×128 | `yanyu_cloud_64x64.png` / `yanyu_cloud_128x128.png` |
-| PWA 常规图标 | 192×192 | `yanyu_cloud_192x192.png` |
-| 桌面大图/开机页 | 256×256 / 512×512 | `yanyu_cloud_256x256.png` / `yanyu_cloud_512x512.png` |
-| Windows 兼容ICO | 多尺寸内嵌 | `favicon.ico` |
+| 用途                      | 尺寸              | 文件名                                                |
+| :------------------------ | :---------------- | :---------------------------------------------------- |
+| 浏览器标签小图标          | 16×16             | `yanyu_cloud_16x16.png`                               |
+| 浏览器标签/书签           | 32×32             | `yanyu_cloud_32x32.png`                               |
+| 浏览器收藏夹/桌面快捷方式 | 48×48             | `yanyu_cloud_48x48.png`                               |
+| 网页大图标/书签           | 64×64 / 128×128   | `yanyu_cloud_64x64.png` / `yanyu_cloud_128x128.png`   |
+| PWA 常规图标              | 192×192           | `yanyu_cloud_192x192.png`                             |
+| 桌面大图/开机页           | 256×256 / 512×512 | `yanyu_cloud_256x256.png` / `yanyu_cloud_512x512.png` |
+| Windows 兼容ICO           | 多尺寸内嵌        | `favicon.ico`                                         |
 
 ---
 

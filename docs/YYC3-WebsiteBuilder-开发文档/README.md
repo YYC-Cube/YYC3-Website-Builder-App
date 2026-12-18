@@ -25,11 +25,11 @@ complexity: basic
 
 ## 一、文档清单
 
-| 序号 | 文档 | 说明 | 版本 | 状态 |
-| ---- | ---- | ---- | ---- | ---- |
-| 01 | [YYC3-WebsiteBuilder-架构说明](./YYC3-WebsiteBuilder-架构说明.md) | 项目定位、模块划分、数据流与依赖关系 | v1.0.0 | stable |
-| 02 | [YYC3-WebsiteBuilder-快速开始-构建测试](./YYC3-WebsiteBuilder-快速开始-构建测试.md) | 环境准备、安装、构建、类型检查、测试验证 | v1.0.0 | stable |
-| 03 | [YYC3-WebsiteBuilder-发布运维-FAQ](./YYC3-WebsiteBuilder-发布运维-FAQ.md) | Figma Make 发布、多端图标、CI/Dependabot、常见问题 | v1.0.0 | stable |
+| 序号 | 文档                                                                                | 说明                                               | 版本   | 状态   |
+| ---- | ----------------------------------------------------------------------------------- | -------------------------------------------------- | ------ | ------ |
+| 01   | [YYC3-WebsiteBuilder-架构说明](./YYC3-WebsiteBuilder-架构说明.md)                   | 项目定位、模块划分、数据流与依赖关系               | v1.0.0 | stable |
+| 02   | [YYC3-WebsiteBuilder-快速开始-构建测试](./YYC3-WebsiteBuilder-快速开始-构建测试.md) | 环境准备、安装、构建、类型检查、测试验证           | v1.0.0 | stable |
+| 03   | [YYC3-WebsiteBuilder-发布运维-FAQ](./YYC3-WebsiteBuilder-发布运维-FAQ.md)           | Figma Make 发布、多端图标、CI/Dependabot、常见问题 | v1.0.0 | stable |
 
 ## 二、团队规范入口
 
@@ -51,12 +51,12 @@ npm i @yyc3/i18n-core
 
 全链路（含 Web 标签 favicon）统一使用 `public/yyc3-icons`：
 
-| 端 | 路径 |
-| ---- | ---- |
-| Web | `public/yyc3-icons/web/favicon-{16..512}.png` |
-| iOS | `public/yyc3-icons/ios/AppIcon.appiconset/` |
-| Android | `public/yyc3-icons/android/mipmap-*/ic_launcher.png` |
-| macOS / Windows / tvOS / watchOS | `public/yyc3-icons/{macos,windows,tvos,watchos}/` |
+| 端                               | 路径                                                 |
+| -------------------------------- | ---------------------------------------------------- |
+| Web                              | `public/yyc3-icons/web/favicon-{16..512}.png`        |
+| iOS                              | `public/yyc3-icons/ios/AppIcon.appiconset/`          |
+| Android                          | `public/yyc3-icons/android/mipmap-*/ic_launcher.png` |
+| macOS / Windows / tvOS / watchOS | `public/yyc3-icons/{macos,windows,tvos,watchos}/`    |
 
 README 顶图统一使用 `public/yyc3-family.png`（1800×450），保持原尺寸展示。
 

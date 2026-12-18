@@ -80,13 +80,13 @@ complexity: advanced
 
 ### 核心价值
 
-| 维度 | 价值体现 | 业务影响 |
-|------|---------|---------|
+| 维度         | 价值体现                       | 业务影响                   |
+| ------------ | ------------------------------ | -------------------------- |
 | **全局视野** | 打破信息孤岛，建立项目全景视图 | 提升决策质量，避免局部优化 |
-| **数据驱动** | 基于客观数据而非主观判断 | 减少决策偏差，提高准确性 |
-| **前瞻性** | 识别潜在风险和机会 | 降低未来成本，把握发展先机 |
-| **可操作性** | 提供具体可行的行动方案 | 缩短从分析到实施的周期 |
-| **闭环性** | 建立持续改进的良性循环 | 确保优化措施落地见效 |
+| **数据驱动** | 基于客观数据而非主观判断       | 减少决策偏差，提高准确性   |
+| **前瞻性**   | 识别潜在风险和机会             | 降低未来成本，把握发展先机 |
+| **可操作性** | 提供具体可行的行动方案         | 缩短从分析到实施的周期     |
+| **闭环性**   | 建立持续改进的良性循环         | 确保优化措施落地见效       |
 
 ### 与其他阶段的关系
 
@@ -98,17 +98,17 @@ graph LR
     C --> E[优势总结]
     C --> F[机会识别]
     C --> G[风险评估]
-    
+
     D --> H[优化建议]
     E --> I[经验沉淀]
     F --> J[路线图规划]
     G --> K[预案制定]
-    
+
     H --> L[实施计划]
     I --> M[知识库更新]
     J --> N[版本规划]
     K --> O[监控预警]
-    
+
     L & M & N & O --> P[闭环反馈]
     P --> Q[下一轮迭代]
 ```
@@ -144,7 +144,7 @@ interface TimeDimensionMetrics {
       hotfixResponseTime: number; // in hours;
     };
   };
-  
+
   technicalDebt: {
     codeAgeMetrics: {
       averageFileAge: number; // in days
@@ -167,7 +167,7 @@ interface TimeDimensionMetrics {
       changelogCompleteness: number; // percentage
     };
   };
-  
+
   responsiveness: {
     issueResolutionTime: {
       criticalIssues: { avgHours: number; maxHours: number };
@@ -181,7 +181,7 @@ interface TimeDimensionMetrics {
       reviewCycleTime: number; // in hours;
     };
   };
-  
+
   timeScore: number; // 0-100 composite score
   timeTrends: {
     improving: string[];
@@ -240,7 +240,7 @@ interface SpaceDimensionMetrics {
       antiPatternDetection: Array<{
         pattern: string;
         location: string;
-        severity: 'high' | 'medium' | 'low';
+        severity: "high" | "medium" | "low";
         suggestion: string;
       }>;
       architecturalSmells: Array<{
@@ -257,7 +257,7 @@ interface SpaceDimensionMetrics {
       componentDependencyGraph: object;
     };
   };
-  
+
   resourceUtilization: {
     bundleAnalysis: {
       totalBundleSize: number; // in KB
@@ -278,7 +278,7 @@ interface SpaceDimensionMetrics {
       assetOptimizationRate: number; // percentage
     };
   };
-  
+
   modularityAssessment: {
     separationOfConcerns: {
       layerAdherence: Record<string, boolean>; // presentation, business, data layers
@@ -297,7 +297,7 @@ interface SpaceDimensionMetrics {
       microservicesMigrationPotential: number; // 0-100
     };
   };
-  
+
   spaceScore: number;
   spaceVisualization: {
     architectureMap: string; // URL or base64 encoded diagram
@@ -367,7 +367,7 @@ interface AttributeDimensionMetrics {
         dependencyInjectionUsage: number;
       };
     };
-    
+
     reliability: {
       errorHandling: {
         tryCatchCoverage: number; // percentage
@@ -385,7 +385,7 @@ interface AttributeDimensionMetrics {
         meanTimeBetweenFailures: number; // in hours
       };
     };
-    
+
     securityPosture: {
       vulnerabilityAssessment: {
         criticalVulnerabilities: number;
@@ -406,7 +406,7 @@ interface AttributeDimensionMetrics {
         securityHeadersImplemented: number; // out of recommended headers
       };
     };
-    
+
     performanceCharacteristics: {
       speedMetrics: {
         firstContentfulPaint: number; // in ms
@@ -427,7 +427,7 @@ interface AttributeDimensionMetrics {
       };
     };
   };
-  
+
   attributeScore: number;
   attributeHeatmap: {
     strengths: Array<{ attribute: string; score: number; evidence: string }>;
@@ -493,7 +493,7 @@ interface EventDimensionMetrics {
       loadingStateManagement: number;
     };
   };
-  
+
   exceptionManagement: {
     errorCapture: {
       globalErrorHandler: boolean;
@@ -514,7 +514,7 @@ interface EventDimensionMetrics {
       circuitBreakerPatterns: number;
     };
   };
-  
+
   loggingSystem: {
     logCompleteness: {
       coverageByModule: Record<string, number>; // percentage per module
@@ -535,7 +535,7 @@ interface EventDimensionMetrics {
       dashboardAvailability: boolean;
     };
   };
-  
+
   monitoringCoverage: {
     applicationPerformanceMonitoring: {
       apmTool: string;
@@ -556,7 +556,7 @@ interface EventDimensionMetrics {
       errorImpactAnalysis: boolean;
     };
   };
-  
+
   eventScore: number;
   eventFlowDiagram: string; // URL or base64 encoded diagram
 }
@@ -609,7 +609,7 @@ interface AssociationDimensionMetrics {
       thirdPartyAPIs: Array<{
         name: string;
         purpose: string;
-        status: 'active' | 'deprecated' | 'unstable';
+        status: "active" | "deprecated" | "unstable";
         fallbackAvailable: boolean;
         rateLimitHandling: boolean;
       }>;
@@ -624,7 +624,7 @@ interface AssociationDimensionMetrics {
       mockServerUsage: number;
     };
   };
-  
+
   apiDesignQuality: {
     restfulCompliance: {
       endpointNamingConvention: boolean;
@@ -645,7 +645,7 @@ interface AssociationDimensionMetrics {
       sdkGenerationAvailable: boolean;
     };
   };
-  
+
   dependencyManagement: {
     directDependencies: {
       total: number;
@@ -673,7 +673,7 @@ interface AssociationDimensionMetrics {
       treeShakingImprovements: string[];
     };
   };
-  
+
   ecosystemCompatibility: {
     frameworkCompatibility: {
       nextjsVersion: string;
@@ -694,7 +694,7 @@ interface AssociationDimensionMetrics {
       semverFollowed: boolean;
     };
   };
-  
+
   associationScore: number;
   dependencyGraph: string; // URL or visualization
   riskMatrix: {
@@ -838,9 +838,9 @@ echo "请查看各 *-report.txt 文件获取详细信息"
 
 ```typescript
 // src/lib/audit/architecture-health.ts
-import { execSync } from 'child_process';
-import * as fs from 'fs';
-import * as path from 'path';
+import { execSync } from "child_process";
+import * as fs from "fs";
+import * as path from "path";
 
 export interface ArchitectureHealthCheckResult {
   timestamp: string;
@@ -857,10 +857,10 @@ export interface ArchitectureHealthCheckResult {
 interface StructureHealth {
   score: number;
   details: {
-    directoryDepth: { value: number; status: 'good' | 'warning' | 'critical' };
-    fileBalance: { balance: number; status: 'good' | 'warning' | 'critical' };
-    moduleCohesion: { score: number; status: 'good' | 'warning' | 'critical' };
-    couplingLevel: { level: number; status: 'good' | 'warning' | 'critical' };
+    directoryDepth: { value: number; status: "good" | "warning" | "critical" };
+    fileBalance: { balance: number; status: "good" | "warning" | "critical" };
+    moduleCohesion: { score: number; status: "good" | "warning" | "critical" };
+    couplingLevel: { level: number; status: "good" | "warning" | "critical" };
   };
 }
 
@@ -874,7 +874,7 @@ interface PatternHealth {
 interface AntiPatternFinding {
   pattern: string;
   location: string;
-  severity: 'high' | 'medium' | 'low';
+  severity: "high" | "medium" | "low";
   description: string;
   remediation: string;
 }
@@ -914,17 +914,17 @@ interface ComplexFile {
 }
 
 interface Recommendation {
-  priority: 'critical' | 'high' | 'medium' | 'low';
+  priority: "critical" | "high" | "medium" | "low";
   category: string;
   title: string;
   description: string;
-  effort: 'small' | 'medium' | 'large' | 'xlarge';
-  impact: 'high' | 'medium' | 'low';
+  effort: "small" | "medium" | "large" | "xlarge";
+  impact: "high" | "medium" | "low";
   estimatedBenefit: string;
 }
 
 export async function performArchitectureHealthCheck(
-  projectRoot: string = process.cwd()
+  projectRoot: string = process.cwd(),
 ): Promise<ArchitectureHealthCheckResult> {
   const result: ArchitectureHealthCheckResult = {
     timestamp: new Date().toISOString(),
@@ -945,31 +945,31 @@ export async function performArchitectureHealthCheck(
 }
 
 async function checkStructure(root: string): Promise<StructureHealth> {
-  const srcPath = path.join(root, 'src');
-  
+  const srcPath = path.join(root, "src");
+
   const directoryDepth = calculateMaxDirectoryDepth(srcPath);
   const fileBalance = calculateFileBalance(srcPath);
   const moduleCohesion = assessModuleCohesion(srcPath);
   const couplingLevel = assessCouplingLevel(root);
-  
+
   return {
     score: calculateStructureScore(directoryDepth, fileBalance, moduleCohesion, couplingLevel),
     details: {
       directoryDepth: {
         value: directoryDepth,
-        status: directoryDepth <= 5 ? 'good' : directoryDepth <= 8 ? 'warning' : 'critical',
+        status: directoryDepth <= 5 ? "good" : directoryDepth <= 8 ? "warning" : "critical",
       },
       fileBalance: {
         balance: fileBalance,
-        status: fileBalance > 0.7 ? 'good' : fileBalance > 0.4 ? 'warning' : 'critical',
+        status: fileBalance > 0.7 ? "good" : fileBalance > 0.4 ? "warning" : "critical",
       },
       moduleCohesion: {
         score: moduleCohesion,
-        status: moduleCohesion >= 80 ? 'good' : moduleCohesion >= 60 ? 'warning' : 'critical',
+        status: moduleCohesion >= 80 ? "good" : moduleCohesion >= 60 ? "warning" : "critical",
       },
       couplingLevel: {
         level: couplingLevel,
-        status: couplingLevel <= 30 ? 'good' : couplingLevel <= 60 ? 'warning' : 'critical',
+        status: couplingLevel <= 30 ? "good" : couplingLevel <= 60 ? "warning" : "critical",
       },
     },
   };
@@ -977,15 +977,15 @@ async function checkStructure(root: string): Promise<StructureHealth> {
 
 function calculateMaxDirectoryDepth(dirPath: string, currentDepth: number = 0): number {
   let maxDepth = currentDepth;
-  
+
   try {
     const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-    
+
     for (const entry of entries) {
-      if (entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules') {
+      if (entry.isDirectory() && !entry.name.startsWith(".") && entry.name !== "node_modules") {
         const childDepth = calculateMaxDirectoryDepth(
           path.join(dirPath, entry.name),
-          currentDepth + 1
+          currentDepth + 1,
         );
         maxDepth = Math.max(maxDepth, childDepth);
       }
@@ -993,17 +993,17 @@ function calculateMaxDirectoryDepth(dirPath: string, currentDepth: number = 0): 
   } catch (error) {
     console.error(`Error reading directory ${dirPath}:`, error);
   }
-  
+
   return maxDepth;
 }
 
 function calculateFileBalance(srcPath: string): number {
   const filesByDir: Record<string, number> = {};
-  
+
   function scanDir(dirPath: string) {
     try {
       const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-      
+
       for (const entry of entries) {
         if (entry.isDirectory()) {
           scanDir(path.join(dirPath, entry.name));
@@ -1016,17 +1016,18 @@ function calculateFileBalance(srcPath: string): number {
       console.error(`Error scanning ${dirPath}:`, error);
     }
   }
-  
+
   scanDir(srcPath);
-  
+
   const counts = Object.values(filesByDir);
   if (counts.length === 0) return 1;
-  
+
   const total = counts.reduce((sum, count) => sum + count, 0);
   const average = total / counts.length;
-  const variance = counts.reduce((sum, count) => sum + Math.pow(count - average, 2), 0) / counts.length;
+  const variance =
+    counts.reduce((sum, count) => sum + Math.pow(count - average, 2), 0) / counts.length;
   const stdDev = Math.sqrt(variance);
-  
+
   return stdDev === 0 ? 1 : Math.max(0, 1 - stdDev / average);
 }
 
@@ -1034,59 +1035,59 @@ function calculateFileBalance(srcPath: string): number {
 
 function generateRecommendations(result: ArchitectureHealthCheckResult): Recommendation[] {
   const recommendations: Recommendation[] = [];
-  
+
   const { structure, patterns, dependencies, quality } = result.categories;
-  
-  if (structure.details.directoryDepth.status === 'critical') {
+
+  if (structure.details.directoryDepth.status === "critical") {
     recommendations.push({
-      priority: 'high',
-      category: '结构优化',
-      title: '降低目录嵌套深度',
+      priority: "high",
+      category: "结构优化",
+      title: "降低目录嵌套深度",
       description: `当前最大目录深度为 ${structure.details.directoryDepth.value}，超过推荐值（≤5）。深嵌套会增加认知负担和维护难度。`,
-      effort: 'medium',
-      impact: 'high',
-      estimatedBenefit: '提升代码可读性和维护效率约 20%',
+      effort: "medium",
+      impact: "high",
+      estimatedBenefit: "提升代码可读性和维护效率约 20%",
     });
   }
-  
+
   if (dependencies.details.circularDependencies > 0) {
     recommendations.push({
-      priority: 'critical',
-      category: '依赖管理',
-      title: '消除循环依赖',
+      priority: "critical",
+      category: "依赖管理",
+      title: "消除循环依赖",
       description: `发现 ${dependencies.details.circularDependencies} 个循环依赖。循环依赖会导致模块加载顺序不确定，增加调试难度。`,
-      effort: 'large',
-      impact: 'high',
-      estimatedBenefit: '消除潜在的运行时错误，提升构建稳定性',
+      effort: "large",
+      impact: "high",
+      estimatedBenefit: "消除潜在的运行时错误，提升构建稳定性",
     });
   }
-  
+
   if (quality.metrics.codeDuplication > 15) {
     recommendations.push({
-      priority: 'medium',
-      category: '代码质量',
-      title: '减少代码重复',
+      priority: "medium",
+      category: "代码质量",
+      title: "减少代码重复",
       description: `代码重复率为 ${quality.metrics.codeDuplication}%，超过推荐阈值（<10%）。高重复率增加维护成本和出错概率。`,
-      effort: 'medium',
-      impact: 'medium',
-      estimatedBenefit: '减少维护工作量约 25%，降低 Bug 引入风险',
+      effort: "medium",
+      impact: "medium",
+      estimatedBenefit: "减少维护工作量约 25%，降低 Bug 引入风险",
     });
   }
-  
+
   if (patterns.architecturalSmells.length > 0) {
     for (const smell of patterns.architecturalSmells.slice(0, 3)) {
       recommendations.push({
-        priority: smell.impact.includes('严重') ? 'high' : 'medium',
-        category: '架构优化',
+        priority: smell.impact.includes("严重") ? "high" : "medium",
+        category: "架构优化",
         title: `修复架构异味: ${smell.smell}`,
-        description: `${smell.smell} 影响组件: ${smell.components.join(', ')}。${smell.impact}`,
-        effort: 'large',
-        impact: 'high',
+        description: `${smell.smell} 影响组件: ${smell.components.join(", ")}。${smell.impact}`,
+        effort: "large",
+        impact: "high",
         estimatedBenefit: smell.suggestedFix,
       });
     }
   }
-  
+
   return recommendations.sort((a, b) => {
     const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
     return priorityOrder[a.priority] - priorityOrder[b.priority];
@@ -1100,65 +1101,78 @@ function calculateOverallScore(result: ArchitectureHealthCheckResult): number {
     dependencies: 0.25,
     quality: 0.25,
   };
-  
+
   return Math.round(
     result.categories.structure.score * weights.structure +
-    result.categories.patterns.score * weights.patterns +
-    result.categories.dependencies.score * weights.dependencies +
-    result.categories.quality.score * weights.quality
+      result.categories.patterns.score * weights.patterns +
+      result.categories.dependencies.score * weights.dependencies +
+      result.categories.quality.score * weights.quality,
   );
 }
 
 export function generateArchitectureHealthReport(result: ArchitectureHealthCheckResult): string {
   const lines: string[] = [];
-  
-  lines.push('# 🏥 YYC3 架构健康度检查报告');
-  lines.push('');
+
+  lines.push("# 🏥 YYC3 架构健康度检查报告");
+  lines.push("");
   lines.push(`**检查时间**: ${result.timestamp}`);
   lines.push(`**总体评分**: ${result.overallScore}/100`);
-  lines.push('');
-  
-  lines.push('## 📊 各维度评分');
-  lines.push('');
-  lines.push('| 维度 | 评分 | 状态 |');
-  lines.push('|------|------|------|');
-  lines.push(`| 结构健康 | ${result.categories.structure.score}/100 | ${getScoreEmoji(result.categories.structure.score)} |`);
-  lines.push(`| 模式健康 | ${result.categories.patterns.score}/100 | ${getScoreEmoji(result.categories.patterns.score)} |`);
-  lines.push(`| 依赖健康 | ${result.categories.dependencies.score}/100 | ${getScoreEmoji(result.categories.dependencies.score)} |`);
-  lines.push(`| 质量健康 | ${result.categories.quality.score}/100 | ${getScoreEmoji(result.categories.quality.score)} |`);
-  lines.push('');
-  
-  lines.push('## 🎯 优化建议');
-  lines.push('');
-  
+  lines.push("");
+
+  lines.push("## 📊 各维度评分");
+  lines.push("");
+  lines.push("| 维度 | 评分 | 状态 |");
+  lines.push("|------|------|------|");
+  lines.push(
+    `| 结构健康 | ${result.categories.structure.score}/100 | ${getScoreEmoji(result.categories.structure.score)} |`,
+  );
+  lines.push(
+    `| 模式健康 | ${result.categories.patterns.score}/100 | ${getScoreEmoji(result.categories.patterns.score)} |`,
+  );
+  lines.push(
+    `| 依赖健康 | ${result.categories.dependencies.score}/100 | ${getScoreEmoji(result.categories.dependencies.score)} |`,
+  );
+  lines.push(
+    `| 质量健康 | ${result.categories.quality.score}/100 | ${getScoreEmoji(result.categories.quality.score)} |`,
+  );
+  lines.push("");
+
+  lines.push("## 🎯 优化建议");
+  lines.push("");
+
   for (const rec of result.recommendations) {
     lines.push(`### ${getPriorityEmoji(rec.priority)} ${rec.title}`);
-    lines.push('');
+    lines.push("");
     lines.push(`- **类别**: ${rec.category}`);
     lines.push(`- **优先级**: ${rec.priority.toUpperCase()}`);
     lines.push(`- **工作量**: ${rec.effort}`);
     lines.push(`- **影响**: ${rec.impact}`);
     lines.push(`- **描述**: ${rec.description}`);
     lines.push(`- **预期收益**: ${rec.estimatedBenefit}`);
-    lines.push('');
+    lines.push("");
   }
-  
-  return lines.join('\n');
+
+  return lines.join("\n");
 }
 
 function getScoreEmoji(score: number): string {
-  if (score >= 80) return '✅ 健康';
-  if (score >= 60) return '⚠️ 需关注';
-  return '🚨 需改善';
+  if (score >= 80) return "✅ 健康";
+  if (score >= 60) return "⚠️ 需关注";
+  return "🚨 需改善";
 }
 
 function getPriorityEmoji(priority: string): string {
   switch (priority) {
-    case 'critical': return '🚨';
-    case 'high': return '⚠️';
-    case 'medium': return '💡';
-    case 'low': return 'ℹ️';
-    default: return '📌';
+    case "critical":
+      return "🚨";
+    case "high":
+      return "⚠️";
+    case "medium":
+      return "💡";
+    case "low":
+      return "ℹ️";
+    default:
+      return "📌";
   }
 }
 ```
@@ -1169,9 +1183,9 @@ function getPriorityEmoji(priority: string): string {
 
 ```typescript
 // src/lib/audit/technical-debt.ts
-import { execSync } from 'child_process';
-import * as fs from 'fs';
-import * as path from 'path';
+import { execSync } from "child_process";
+import * as fs from "fs";
+import * as path from "path";
 
 export interface TechnicalDebtAnalysis {
   summary: DebtSummary;
@@ -1209,7 +1223,7 @@ interface DebtItem {
   id: string;
   description: string;
   location: string;
-  severity: 'critical' | 'major' | 'minor';
+  severity: "critical" | "major" | "minor";
   estimatedHours: number;
   interestPerMonth: number;
 }
@@ -1222,7 +1236,7 @@ interface DebtHotspot {
 }
 
 interface DebtTrend {
-  direction: 'increasing' | 'stable' | 'decreasing';
+  direction: "increasing" | "stable" | "decreasing";
   monthlyChange: number;
   projection: ProjectedDebt;
 }
@@ -1242,7 +1256,7 @@ interface RemediationStep {
 }
 
 export async function analyzeTechnicalDebt(
-  projectRoot: string = process.cwd()
+  projectRoot: string = process.cwd(),
 ): Promise<TechnicalDebtAnalysis> {
   const analysis: TechnicalDebtAnalysis = {
     summary: await calculateDebtSummary(projectRoot),
@@ -1284,9 +1298,9 @@ async function estimateCodeQualityDebt(root: string): Promise<number> {
   let debtHours = 0;
 
   try {
-    const eslintOutput = execSync('pnpm eslint . --format json', {
+    const eslintOutput = execSync("pnpm eslint . --format json", {
       cwd: root,
-      encoding: 'utf-8',
+      encoding: "utf-8",
       timeout: 60000,
     });
 
@@ -1301,14 +1315,15 @@ async function estimateCodeQualityDebt(root: string): Promise<number> {
       }
     }
   } catch (error) {
-    console.warn('ESLint analysis failed:', error);
+    console.warn("ESLint analysis failed:", error);
   }
 
   try {
-    const complexityOutput = execSync(
-      'npx complexity-report src/ --format json',
-      { cwd: root, encoding: 'utf-8', timeout: 60000 }
-    );
+    const complexityOutput = execSync("npx complexity-report src/ --format json", {
+      cwd: root,
+      encoding: "utf-8",
+      timeout: 60000,
+    });
 
     const complexityResults = JSON.parse(complexityOutput);
     for (const report of complexityResults.reports || []) {
@@ -1317,7 +1332,7 @@ async function estimateCodeQualityDebt(root: string): Promise<number> {
       }
     }
   } catch (error) {
-    console.warn('Complexity analysis failed:', error);
+    console.warn("Complexity analysis failed:", error);
   }
 
   return Math.round(debtHours);
@@ -1327,9 +1342,9 @@ async function estimateTestingDebt(root: string): Promise<number> {
   let debtHours = 0;
 
   try {
-    const coverageOutput = execSync('pnpm test:coverage --json', {
+    const coverageOutput = execSync("pnpm test:coverage --json", {
       cwd: root,
-      encoding: 'utf-8',
+      encoding: "utf-8",
       timeout: 120000,
     });
 
@@ -1340,7 +1355,7 @@ async function estimateTestingDebt(root: string): Promise<number> {
       debtHours += (80 - totalCoverage) * 2;
     }
   } catch (error) {
-    console.warn('Coverage analysis failed:', error);
+    console.warn("Coverage analysis failed:", error);
     debtHours += 40;
   }
 
@@ -1356,12 +1371,13 @@ async function estimateDocumentationDebt(root: string): Promise<number> {
 
     for (const entry of entries) {
       if (entry.isDirectory()) {
-        if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
+        if (!entry.name.startsWith(".") && entry.name !== "node_modules") {
           scanFiles(path.join(dir, entry.name));
         }
       } else if (entry.name.match(/\.(ts|tsx)$/)) {
-        const content = fs.readFileSync(path.join(dir, entry.name), 'utf-8');
-        const exports = content.match(/export\s+(?:default\s+)?(?:function|class|const|interface|type)/g) || [];
+        const content = fs.readFileSync(path.join(dir, entry.name), "utf-8");
+        const exports =
+          content.match(/export\s+(?:default\s+)?(?:function|class|const|interface|type)/g) || [];
         const jsdocComments = content.match(/\/\*\*[\s\S]*?\*\//g) || [];
 
         totalCount += exports.length;
@@ -1370,7 +1386,7 @@ async function estimateDocumentationDebt(root: string): Promise<number> {
     }
   }
 
-  scanFiles(path.join(root, 'src'));
+  scanFiles(path.join(root, "src"));
 
   return Math.round((undocumentedCount / Math.max(totalCount, 1)) * 50);
 }
@@ -1379,18 +1395,18 @@ async function estimateArchitectureDebt(root: string): Promise<number> {
   let debtHours = 0;
 
   try {
-    const madgeOutput = execSync('npx madge --circular src/', {
+    const madgeOutput = execSync("npx madge --circular src/", {
       cwd: root,
-      encoding: 'utf-8',
+      encoding: "utf-8",
       timeout: 30000,
     });
 
     if (madgeOutput.trim()) {
-      const circularDeps = madgeOutput.trim().split('\n').length;
+      const circularDeps = madgeOutput.trim().split("\n").length;
       debtHours += circularDeps * 4;
     }
   } catch (error) {
-    console.warn('Circular dependency check failed:', error);
+    console.warn("Circular dependency check failed:", error);
   }
 
   return Math.round(debtHours);
@@ -1400,9 +1416,9 @@ async function estimateSecurityDebt(root: string): Promise<number> {
   let debtHours = 0;
 
   try {
-    const auditOutput = execSync('pnpm audit --json', {
+    const auditOutput = execSync("pnpm audit --json", {
       cwd: root,
-      encoding: 'utf-8',
+      encoding: "utf-8",
       timeout: 30000,
     });
 
@@ -1412,22 +1428,22 @@ async function estimateSecurityDebt(root: string): Promise<number> {
     for (const [severity, vulns] of Object.entries(vulnerabilities)) {
       const count = (vulns as any[]).length;
       switch (severity) {
-        case 'critical':
+        case "critical":
           debtHours += count * 8;
           break;
-        case 'high':
+        case "high":
           debtHours += count * 4;
           break;
-        case 'moderate':
+        case "moderate":
           debtHours += count * 2;
           break;
-        case 'low':
+        case "low":
           debtHours += count * 0.5;
           break;
       }
     }
   } catch (error) {
-    console.warn('Security audit failed:', error);
+    console.warn("Security audit failed:", error);
   }
 
   return Math.round(debtHours);
@@ -1436,10 +1452,10 @@ async function estimateSecurityDebt(root: string): Promise<number> {
 async function estimatePerformanceDebt(_root: string): Promise<number> {
   let debtHours = 0;
 
-  const lighthouseCategories = ['performance', 'accessibility', 'best-practices', 'seo'];
+  const lighthouseCategories = ["performance", "accessibility", "best-practices", "seo"];
 
   for (const category of lighthouseCategories) {
-    const targetScore = category === 'performance' ? 90 : 85;
+    const targetScore = category === "performance" ? 90 : 85;
     debtHours += (targetScore - 75) * 0.5;
   }
 
@@ -1461,7 +1477,7 @@ function countPrincipalItems(root: string): number {
 
     for (const entry of entries) {
       if (entry.isDirectory()) {
-        if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
+        if (!entry.name.startsWith(".") && entry.name !== "node_modules") {
           scanFiles(path.join(dir, entry.name));
         }
       } else if (entry.name.match(/\.(ts|tsx)$/)) {
@@ -1470,7 +1486,7 @@ function countPrincipalItems(root: string): number {
     }
   }
 
-  scanFiles(path.join(root, 'src'));
+  scanFiles(path.join(root, "src"));
   return count;
 }
 
@@ -1522,21 +1538,17 @@ async function breakDownByCategory(root: string): Promise<DebtCategoryBreakdown>
 function identifyDebtHotspots(_root: string): DebtHotspot[] {
   return [
     {
-      filePath: 'src/components/ui/complex-component.tsx',
+      filePath: "src/components/ui/complex-component.tsx",
       debtConcentration: 85,
-      contributingFactors: ['高圈复杂度', '低测试覆盖', '缺少文档'],
-      recommendedActions: [
-        '拆分为多个小组件',
-        '补充单元测试',
-        '添加 JSDoc 注释',
-      ],
+      contributingFactors: ["高圈复杂度", "低测试覆盖", "缺少文档"],
+      recommendedActions: ["拆分为多个小组件", "补充单元测试", "添加 JSDoc 注释"],
     },
   ];
 }
 
 function analyzeDebtTrends(_root: string): DebtTrend {
   return {
-    direction: 'stable',
+    direction: "stable",
     monthlyChange: 5,
     projection: {
       threeMonths: 500,
@@ -1550,34 +1562,26 @@ function generateRemediationPlan(): RemediationStep[] {
   return [
     {
       phase: 1,
-      focusArea: '紧急修复',
+      focusArea: "紧急修复",
       actions: [
-        '修复所有 Critical 和 High 级别的安全问题',
-        '消除循环依赖',
-        '修复导致构建失败的问题',
+        "修复所有 Critical 和 High 级别的安全问题",
+        "消除循环依赖",
+        "修复导致构建失败的问题",
       ],
       estimatedHours: 40,
       expectedReduction: 20,
     },
     {
       phase: 2,
-      focusArea: '质量提升',
-      actions: [
-        '提高测试覆盖率到 80%+',
-        '重构高复杂度函数',
-        '统一代码风格',
-      ],
+      focusArea: "质量提升",
+      actions: ["提高测试覆盖率到 80%+", "重构高复杂度函数", "统一代码风格"],
       estimatedHours: 80,
       expectedReduction: 35,
     },
     {
       phase: 3,
-      focusArea: '长期优化',
-      actions: [
-        '完善文档体系',
-        '优化架构设计',
-        '建立预防机制',
-      ],
+      focusArea: "长期优化",
+      actions: ["完善文档体系", "优化架构设计", "建立预防机制"],
       estimatedHours: 120,
       expectedReduction: 45,
     },
@@ -1587,64 +1591,74 @@ function generateRemediationPlan(): RemediationStep[] {
 export function generateTechnicalDebtReport(analysis: TechnicalDebtAnalysis): string {
   const lines: string[] = [];
 
-  lines.push('# 💳 YYC3 技术债务分析报告');
-  lines.push('');
-  lines.push('## 📈 债务总览');
-  lines.push('');
+  lines.push("# 💳 YYC3 技术债务分析报告");
+  lines.push("");
+  lines.push("## 📈 债务总览");
+  lines.push("");
   lines.push(`| 指标 | 数值 | 说明 |`);
-  lines.push('|------|------|------|');
+  lines.push("|------|------|------|");
   lines.push(`| 总债务工时 | ${analysis.summary.totalDebtHours} 小时 | 修复所有已知问题所需时间 |`);
-  lines.push(`| 债务比率 | ${(analysis.summary.debtRatio * 100).toFixed(1)}% | 债务占总工作量的比例 |`);
+  lines.push(
+    `| 债务比率 | ${(analysis.summary.debtRatio * 100).toFixed(1)}% | 债务占总工作量的比例 |`,
+  );
   lines.push(`| 月利息率 | ${(analysis.summary.interestRate * 100).toFixed(1)}% | 债务增长速度 |`);
   lines.push(`| 本金项数 | ${analysis.summary.principalItems} 个 | 产生债务的源文件数 |`);
   lines.push(`| 利息项数 | ${analysis.summary.interestItems} 个 | 因债务产生的新问题数 |`);
-  lines.push('');
+  lines.push("");
 
-  lines.push('## 📊 分类明细');
-  lines.push('');
-  lines.push('| 类别 | 债务工时 | 占比 |');
-  lines.push('|------|----------|------|');
+  lines.push("## 📊 分类明细");
+  lines.push("");
+  lines.push("| 类别 | 债务工时 | 占比 |");
+  lines.push("|------|----------|------|");
 
   const categories = analysis.categories;
   const totalHours = analysis.summary.totalDebtHours;
 
   for (const [key, value] of Object.entries(categories)) {
-    const categoryName = key.replace(/([A-Z])/g, ' $1').trim();
+    const categoryName = key.replace(/([A-Z])/g, " $1").trim();
     const percentage = ((value.hours / totalHours) * 100).toFixed(1);
     lines.push(`| ${categoryName} | ${value.hours}h | ${percentage}% |`);
   }
 
-  lines.push('');
+  lines.push("");
 
-  lines.push('## 🔮 趋势预测');
-  lines.push('');
-  lines.push(`**当前趋势**: ${analysis.trends.direction === 'increasing' ? '📈 上升' : analysis.trends.direction === 'decreasing' ? '📉 下降' : '➡️ 稳定'} (${analysis.trends.monthlyChange} 小时/月)`);
-  lines.push('');
-  lines.push('| 时间范围 | 预计债务工时 | 较现在增长 |');
-  lines.push('|----------|-------------|-----------|');
-  lines.push(`| 3 个月后 | ${analysis.trends.projection.threeMonths}h | +${analysis.trends.projection.threeMonths - analysis.summary.totalDebtHours}h |`);
-  lines.push(`| 6 个月后 | ${analysis.trends.projection.sixMonths}h | +${analysis.trends.projection.sixMonths - analysis.summary.totalDebtHours}h |`);
-  lines.push(`| 12个月后 | ${analysis.trends.projection.twelveMonths}h | +${analysis.trends.projection.twelveMonths - analysis.summary.totalDebtHours}h |`);
-  lines.push('');
+  lines.push("## 🔮 趋势预测");
+  lines.push("");
+  lines.push(
+    `**当前趋势**: ${analysis.trends.direction === "increasing" ? "📈 上升" : analysis.trends.direction === "decreasing" ? "📉 下降" : "➡️ 稳定"} (${analysis.trends.monthlyChange} 小时/月)`,
+  );
+  lines.push("");
+  lines.push("| 时间范围 | 预计债务工时 | 较现在增长 |");
+  lines.push("|----------|-------------|-----------|");
+  lines.push(
+    `| 3 个月后 | ${analysis.trends.projection.threeMonths}h | +${analysis.trends.projection.threeMonths - analysis.summary.totalDebtHours}h |`,
+  );
+  lines.push(
+    `| 6 个月后 | ${analysis.trends.projection.sixMonths}h | +${analysis.trends.projection.sixMonths - analysis.summary.totalDebtHours}h |`,
+  );
+  lines.push(
+    `| 12个月后 | ${analysis.trends.projection.twelveMonths}h | +${analysis.trends.projection.twelveMonths - analysis.summary.totalDebtHours}h |`,
+  );
+  lines.push("");
 
-  lines.push('## 🛠️ 清偿计划');
-  lines.push('');
+  lines.push("## 🛠️ 清偿计划");
+  lines.push("");
 
   for (const step of analysis.remediationPlan) {
     lines.push(`### 阶段 ${step.phase}: ${step.focusArea}`);
-    lines.push('');
-    lines.push('- **预估工时**: ' + step.estimatedHours + ' 小时');
-    lines.push('- **预期减少**: ' + step.expectedReduction + '% 的技术债务');
-    lines.push('');
-    lines.push('**行动计划**:');
-    lines.push('');
+    lines.push("");
+    lines.push("- **预估工时**: " + step.estimatedHours + " 小时");
+    lines.push("- **预期减少**: " + step.expectedReduction + "% 的技术债务");
+    lines.push("");
+    lines.push("**行动计划**:");
+    lines.push("");
     for (const action of step.actions) {
       lines.push(`- [ ] ${action}`);
     }
-    lines.push('');
+    lines.push("");
   }
 
-  return lines.join('\n');
+  return lines.join("\n");
 }
 ```
 
@@ -1683,7 +1697,7 @@ interface SWOTItem {
   id: string;
   description: string;
   evidence: string;
-  impact: 'high' | 'medium' | 'low';
+  impact: "high" | "medium" | "low";
   category: string;
   relatedItems: string[];
 }
@@ -1704,7 +1718,7 @@ interface ActionItem {
   description: string;
   owner: string;
   dueDate: string;
-  status: 'pending' | 'in-progress' | 'completed' | 'blocked';
+  status: "pending" | "in-progress" | "completed" | "blocked";
   dependencies: string[];
   successCriteria: string[];
 }
@@ -1743,56 +1757,56 @@ export class SWOTAnalyzer {
 
     if (data.codeQuality.score >= 85) {
       strengths.push({
-        id: 'S1',
-        description: '优秀的代码质量基础',
+        id: "S1",
+        description: "优秀的代码质量基础",
         evidence: `代码质量评分为 ${data.codeQuality.score}/100`,
-        impact: 'high',
-        category: '代码质量',
-        relatedItems: ['W1'],
+        impact: "high",
+        category: "代码质量",
+        relatedItems: ["W1"],
       });
     }
 
     if (data.testCoverage.coverage >= 85) {
       strengths.push({
-        id: 'S2',
-        description: '完善的测试覆盖体系',
+        id: "S2",
+        description: "完善的测试覆盖体系",
         evidence: `测试覆盖率达到 ${data.testCoverage.coverage}%`,
-        impact: 'high',
-        category: '测试保障',
-        relatedItems: ['O2'],
+        impact: "high",
+        category: "测试保障",
+        relatedItems: ["O2"],
       });
     }
 
     if (data.architecture.modularity >= 80) {
       strengths.push({
-        id: 'S3',
-        description: '良好的模块化架构设计',
+        id: "S3",
+        description: "良好的模块化架构设计",
         evidence: `模块化评分为 ${data.architecture.modularity}/100`,
-        impact: 'medium',
-        category: '架构设计',
-        relatedItems: ['W3'],
+        impact: "medium",
+        category: "架构设计",
+        relatedItems: ["W3"],
       });
     }
 
     if (data.performance.lighthouseScore >= 90) {
       strengths.push({
-        id: 'S4',
-        description: '卓越的性能表现',
+        id: "S4",
+        description: "卓越的性能表现",
         evidence: `Lighthouse 性能得分为 ${data.performance.lighthouseScore}`,
-        impact: 'high',
-        category: '性能优化',
-        relatedItems: ['O1'],
+        impact: "high",
+        category: "性能优化",
+        relatedItems: ["O1"],
       });
     }
 
     if (data.security.vulnerabilities.critical === 0) {
       strengths.push({
-        id: 'S5',
-        description: '坚实的安全防线',
-        evidence: '无 Critical 级别安全漏洞',
-        impact: 'high',
-        category: '安全保障',
-        relatedItems: ['T1'],
+        id: "S5",
+        description: "坚实的安全防线",
+        evidence: "无 Critical 级别安全漏洞",
+        impact: "high",
+        category: "安全保障",
+        relatedItems: ["T1"],
       });
     }
 
@@ -1804,45 +1818,45 @@ export class SWOTAnalyzer {
 
     if (data.codeQuality.technicalDebt > 500) {
       weaknesses.push({
-        id: 'W1',
-        description: '较高的技术债务积累',
+        id: "W1",
+        description: "较高的技术债务积累",
         evidence: `技术债务达到 ${data.codeQuality.technicalDebt} 小时`,
-        impact: 'high',
-        category: '技术债务',
-        relatedItems: ['S1', 'T2'],
+        impact: "high",
+        category: "技术债务",
+        relatedItems: ["S1", "T2"],
       });
     }
 
     if (data.documentation.completeness < 70) {
       weaknesses.push({
-        id: 'W2',
-        description: '文档体系不够完善',
+        id: "W2",
+        description: "文档体系不够完善",
         evidence: `文档完整度为 ${data.documentation.completeness}%`,
-        impact: 'medium',
-        category: '知识管理',
-        relatedItems: ['O3'],
+        impact: "medium",
+        category: "知识管理",
+        relatedItems: ["O3"],
       });
     }
 
     if (data.architecture.coupling > 60) {
       weaknesses.push({
-        id: 'W3',
-        description: '模块间耦合度过高',
+        id: "W3",
+        description: "模块间耦合度过高",
         evidence: `耦合度达到 ${data.architecture.coupling}%`,
-        impact: 'high',
-        category: '架构设计',
-        relatedItems: ['S3', 'T3'],
+        impact: "high",
+        category: "架构设计",
+        relatedItems: ["S3", "T3"],
       });
     }
 
     if (data.team.knowledgeDistribution < 60) {
       weaknesses.push({
-        id: 'W4',
-        description: '团队知识分布不均',
+        id: "W4",
+        description: "团队知识分布不均",
         evidence: `知识集中度偏高，分布指数为 ${data.team.knowledgeDistribution}`,
-        impact: 'medium',
-        category: '团队协作',
-        relatedItems: ['O4', 'T4'],
+        impact: "medium",
+        category: "团队协作",
+        relatedItems: ["O4", "T4"],
       });
     }
 
@@ -1852,47 +1866,47 @@ export class SWOTAnalyzer {
   private identifyOpportunities(data: AuditData): SWOTItem[] {
     const opportunities: SWOTItem[] = [];
 
-    if (data.market.aiAdoption === 'growing') {
+    if (data.market.aiAdoption === "growing") {
       opportunities.push({
-        id: 'O1',
-        description: 'AI 技术快速发展的市场机遇',
-        evidence: '市场 AI 采用率呈上升趋势',
-        impact: 'high',
-        category: '市场趋势',
-        relatedItems: ['S4'],
+        id: "O1",
+        description: "AI 技术快速发展的市场机遇",
+        evidence: "市场 AI 采用率呈上升趋势",
+        impact: "high",
+        category: "市场趋势",
+        relatedItems: ["S4"],
       });
     }
 
     if (data.techStack.modernFrameworkReady) {
       opportunities.push({
-        id: 'O2',
-        description: '现代化框架升级机会',
-        evidence: '当前技术栈支持平滑升级到最新版本',
-        impact: 'medium',
-        category: '技术演进',
-        relatedItems: ['S2'],
+        id: "O2",
+        description: "现代化框架升级机会",
+        evidence: "当前技术栈支持平滑升级到最新版本",
+        impact: "medium",
+        category: "技术演进",
+        relatedItems: ["S2"],
       });
     }
 
-    if (data.business.scalabilityDemand === 'high') {
+    if (data.business.scalabilityDemand === "high") {
       opportunities.push({
-        id: 'O3',
-        description: '业务扩展需求带来的架构优化契机',
-        evidence: '业务规模增长需要更强的扩展能力',
-        impact: 'high',
-        category: '业务发展',
-        relatedItems: ['W2'],
+        id: "O3",
+        description: "业务扩展需求带来的架构优化契机",
+        evidence: "业务规模增长需要更强的扩展能力",
+        impact: "high",
+        category: "业务发展",
+        relatedItems: ["W2"],
       });
     }
 
-    if (data.ecosystem.toolingImprovement === 'available') {
+    if (data.ecosystem.toolingImprovement === "available") {
       opportunities.push({
-        id: 'O4',
-        description: '开发工具生态持续完善',
-        evidence: '新的开发工具可以显著提升效率',
-        impact: 'medium',
-        category: '工具生态',
-        relatedItems: ['W4'],
+        id: "O4",
+        description: "开发工具生态持续完善",
+        evidence: "新的开发工具可以显著提升效率",
+        impact: "medium",
+        category: "工具生态",
+        relatedItems: ["W4"],
       });
     }
 
@@ -1902,47 +1916,47 @@ export class SWOTAnalyzer {
   private identifyThreats(data: AuditData): SWOTItem[] {
     const threats: SWOTItem[] = [];
 
-    if (data.security.supplyChainRisk === 'elevated') {
+    if (data.security.supplyChainRisk === "elevated") {
       threats.push({
-        id: 'T1',
-        description: '供应链安全威胁加剧',
-        evidence: '开源依赖的安全风险上升',
-        impact: 'high',
-        category: '安全威胁',
-        relatedItems: ['S5'],
+        id: "T1",
+        description: "供应链安全威胁加剧",
+        evidence: "开源依赖的安全风险上升",
+        impact: "high",
+        category: "安全威胁",
+        relatedItems: ["S5"],
       });
     }
 
-    if (data.market.competition === 'intense') {
+    if (data.market.competition === "intense") {
       threats.push({
-        id: 'T2',
-        description: '市场竞争加剧导致的技术追赶压力',
-        evidence: '竞品迭代速度加快',
-        impact: 'high',
-        category: '市场竞争',
-        relatedItems: ['W1'],
+        id: "T2",
+        description: "市场竞争加剧导致的技术追赶压力",
+        evidence: "竞品迭代速度加快",
+        impact: "high",
+        category: "市场竞争",
+        relatedItems: ["W1"],
       });
     }
 
-    if (data.talent.retentionRisk === 'high') {
+    if (data.talent.retentionRisk === "high") {
       threats.push({
-        id: 'T3',
-        description: '核心人才流失风险',
-        evidence: '关键技术人员可能离职',
-        impact: 'high',
-        category: '人才风险',
-        relatedItems: ['W3'],
+        id: "T3",
+        description: "核心人才流失风险",
+        evidence: "关键技术人员可能离职",
+        impact: "high",
+        category: "人才风险",
+        relatedItems: ["W3"],
       });
     }
 
-    if (data.regulatory.compliancePressure === 'increasing') {
+    if (data.regulatory.compliancePressure === "increasing") {
       threats.push({
-        id: 'T4',
-        description: '法规合规要求日益严格',
-        evidence: '新的数据保护法规即将生效',
-        impact: 'medium',
-        category: '合规风险',
-        relatedItems: ['W4'],
+        id: "T4",
+        description: "法规合规要求日益严格",
+        evidence: "新的数据保护法规即将生效",
+        impact: "medium",
+        category: "合规风险",
+        relatedItems: ["W4"],
       });
     }
 
@@ -1953,47 +1967,47 @@ export class SWOTAnalyzer {
     const strategies: StrategicRecommendation[] = [];
 
     strategies.push({
-      strategy: 'SO 策略：发挥优势，抓住机遇',
-      rationale: '利用现有技术优势和市场机遇，实现跨越式发展',
-      involvedSWOTItems: ['S4', 'S5', 'O1'],
+      strategy: "SO 策略：发挥优势，抓住机遇",
+      rationale: "利用现有技术优势和市场机遇，实现跨越式发展",
+      involvedSWOTItems: ["S4", "S5", "O1"],
       priority: 1,
-      timeframe: '短期 (1-3个月)',
-      resources: ['前端团队', 'AI 研究组', '安全专家'],
-      expectedOutcome: '在 AI 功能和安全领域建立竞争优势',
-      risks: ['市场需求变化', '技术实现难度超预期'],
+      timeframe: "短期 (1-3个月)",
+      resources: ["前端团队", "AI 研究组", "安全专家"],
+      expectedOutcome: "在 AI 功能和安全领域建立竞争优势",
+      risks: ["市场需求变化", "技术实现难度超预期"],
     });
 
     strategies.push({
-      strategy: 'WO 策略：克服劣势，利用机遇',
-      rationale: '通过解决技术债务和文档问题，为业务扩展做好准备',
-      involvedSWOTItems: ['W1', 'W2', 'O3'],
+      strategy: "WO 策略：克服劣势，利用机遇",
+      rationale: "通过解决技术债务和文档问题，为业务扩展做好准备",
+      involvedSWOTItems: ["W1", "W2", "O3"],
       priority: 2,
-      timeframe: '中期 (3-6个月)',
-      resources: ['全栈团队', '技术文档专员', 'QA 团队'],
-      expectedOutcome: '显著降低技术债务，提升团队效率',
-      risks: ['业务优先级冲突', '资源投入不足'],
+      timeframe: "中期 (3-6个月)",
+      resources: ["全栈团队", "技术文档专员", "QA 团队"],
+      expectedOutcome: "显著降低技术债务，提升团队效率",
+      risks: ["业务优先级冲突", "资源投入不足"],
     });
 
     strategies.push({
-      strategy: 'ST 策略：利用优势，应对威胁',
-      rationale: '基于现有安全和性能优势，抵御外部威胁',
-      involvedSWOTItems: ['S5', 'S2', 'T1', 'T2'],
+      strategy: "ST 策略：利用优势，应对威胁",
+      rationale: "基于现有安全和性能优势，抵御外部威胁",
+      involvedSWOTItems: ["S5", "S2", "T1", "T2"],
       priority: 3,
-      timeframe: '短期 (1-3个月)',
-      resources: ['安全团队', 'DevOps 团队', '测试团队'],
-      expectedOutcome: '增强安全防护能力，保持性能领先',
-      risks: ['新型攻击手段', '竞争对手模仿'],
+      timeframe: "短期 (1-3个月)",
+      resources: ["安全团队", "DevOps 团队", "测试团队"],
+      expectedOutcome: "增强安全防护能力，保持性能领先",
+      risks: ["新型攻击手段", "竞争对手模仿"],
     });
 
     strategies.push({
-      strategy: 'WT 策略：减少劣势，回避威胁',
-      rationale: '通过解耦和知识共享，降低人才流失和合规风险',
-      involvedSWOTItems: ['W3', 'W4', 'T3', 'T4'],
+      strategy: "WT 策略：减少劣势，回避威胁",
+      rationale: "通过解耦和知识共享，降低人才流失和合规风险",
+      involvedSWOTItems: ["W3", "W4", "T3", "T4"],
       priority: 4,
-      timeframe: '中长期 (6-12个月)',
-      resources: ['架构师', '技术负责人', 'HR 配合'],
-      expectedOutcome: '提升系统韧性，确保业务连续性',
-      risks: ['重构成本高昂', '文化变革阻力'],
+      timeframe: "中长期 (6-12个月)",
+      resources: ["架构师", "技术负责人", "HR 配合"],
+      expectedOutcome: "提升系统韧性，确保业务连续性",
+      risks: ["重构成本高昂", "文化变革阻力"],
     });
 
     return strategies.sort((a, b) => a.priority - b.priority);
@@ -2009,11 +2023,11 @@ export class SWOTAnalyzer {
       actions.push({
         id: `A${actionId++}`,
         description: `[${strategy.strategy}] ${baseDescription}`,
-        owner: '',
-        dueDate: '',
-        status: 'pending',
+        owner: "",
+        dueDate: "",
+        status: "pending",
         dependencies: [],
-        successCriteria: strategy.expectedOutcome.split('，'),
+        successCriteria: strategy.expectedOutcome.split("，"),
       });
     }
 
@@ -2021,7 +2035,7 @@ export class SWOTAnalyzer {
   }
 
   private extractActionFromStrategy(strategy: StrategicRecommendation): string {
-    return strategy.rationale.split('，')[0];
+    return strategy.rationale.split("，")[0];
   }
 }
 
@@ -2216,7 +2230,7 @@ export class MaturityAssessor {
     const matchCount = indicators.filter(i =>
       requirements.some(r => i.toLowerCase().includes(r.toLowerCase()))
     ).length;
-    
+
     return matchCount >= Math.ceil(requirements.length * 0
 
 ```
@@ -2227,8 +2241,8 @@ export class MaturityAssessor {
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

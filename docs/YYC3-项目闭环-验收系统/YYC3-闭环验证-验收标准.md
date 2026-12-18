@@ -35,12 +35,12 @@ complexity: advanced
 
 ## 📋 文档概览
 
-| 维度 | 内容 |
-|------|------|
-| **验收阶段** | 第六阶段：全链路闭环验证 |
-| **核心目标** | 确保从需求到交付的全链路可追溯、可验证、可改进 |
-| **适用范围** | 项目交付前的最终闭环验证 |
-| **输出产物** | 闭环验证报告 + 改进建议清单 |
+| 维度         | 内容                                                                                                                                          |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **验收阶段** | 第六阶段：全链路闭环验证                                                                                                                      |
+| **核心目标** | 确保从需求到交付的全链路可追溯、可验证、可改进                                                                                                |
+| **适用范围** | 项目交付前的最终闭环验证                                                                                                                      |
+| **输出产物** | 闭环验证报告 + 改进建议清单                                                                                                                   |
 | **关联文档** | [代码语法测试核验](./YYC3-代码语法-测试核验.md) \| [功能逻辑验收](./YYC3-功能逻辑-验收标准.md) \| [测试用例审核](./YYC3-测试用例-审核验收.md) |
 
 ---
@@ -247,8 +247,8 @@ interface EventDimensionHandling {
   riskEvents: Array<{
     id: string;
     description: string;
-    severity: 'high' | 'medium' | 'low';
-    status: 'mitigated' | 'accepted' | 'transferred';
+    severity: "high" | "medium" | "low";
+    status: "mitigated" | "accepted" | "transferred";
     mitigationAction?: string;
   }>;
 }
@@ -323,7 +323,7 @@ interface RequirementTraceabilityMatrix {
   description: string;
 
   /** 优先级 */
-  priority: 'P0' | 'P1' | 'P2' | 'P3';
+  priority: "P0" | "P1" | "P2" | "P3";
 
   /** 关联设计文档 */
   linkedDesignDocs: string[];
@@ -339,20 +339,20 @@ interface RequirementTraceabilityMatrix {
   linkedTestCases: Array<{
     id: string;
     name: string;
-    type: 'unit' | 'integration' | 'e2e';
-    status: 'passed' | 'failed' | 'skipped' | 'pending';
+    type: "unit" | "integration" | "e2e";
+    status: "passed" | "failed" | "skipped" | "pending";
   }>;
 
   /** 关联缺陷 */
   linkedDefects: Array<{
     id: string;
     title: string;
-    status: 'open' | 'in-progress' | 'fixed' | 'verified' | 'closed';
-    severity: 'critical' | 'major' | 'minor' | 'trivial';
+    status: "open" | "in-progress" | "fixed" | "verified" | "closed";
+    severity: "critical" | "major" | "minor" | "trivial";
   }>;
 
   /** 验证状态 */
-  verificationStatus: 'not-started' | 'in-progress' | 'verified' | 'blocked';
+  verificationStatus: "not-started" | "in-progress" | "verified" | "blocked";
 
   /** 验证人 */
   verifier: string;
@@ -380,10 +380,10 @@ class RequirementsTraceabilityVerifier {
         linkedCodeFiles: await this.findLinkedCode(req.requirementId),
         linkedTestCases: await this.findLinkedTests(req.requirementId),
         linkedDefects: await this.findLinkedDefects(req.requirementId),
-        verificationStatus: 'not-started' as const,
-        verifier: '',
-        verificationDate: '',
-      }))
+        verificationStatus: "not-started" as const,
+        verifier: "",
+        verificationDate: "",
+      })),
     );
 
     return this.matrix;
@@ -393,39 +393,39 @@ class RequirementsTraceabilityVerifier {
    * 验证单个需求的闭环
    */
   async verifyRequirement(requirementId: string): Promise<VerificationResult> {
-    const req = this.matrix.find(r => r.requirementId === requirementId);
+    const req = this.matrix.find((r) => r.requirementId === requirementId);
     if (!req) {
       throw new Error(`Requirement ${requirementId} not found`);
     }
 
     const checks = [
       {
-        name: '设计文档关联',
+        name: "设计文档关联",
         passed: req.linkedDesignDocs.length > 0,
         detail: `找到 ${req.linkedDesignDocs.length} 个关联文档`,
       },
       {
-        name: '代码实现关联',
+        name: "代码实现关联",
         passed: req.linkedCodeFiles.length > 0,
         detail: `找到 ${req.linkedCodeFiles.length} 个代码文件`,
       },
       {
-        name: '测试用例覆盖',
-        passed: req.linkedTestCases.some(t => t.status === 'passed'),
-        detail: `${req.linkedTestCases.filter(t => t.status === 'passed').length}/${req.linkedTestCases.length} 通过`,
+        name: "测试用例覆盖",
+        passed: req.linkedTestCases.some((t) => t.status === "passed"),
+        detail: `${req.linkedTestCases.filter((t) => t.status === "passed").length}/${req.linkedTestCases.length} 通过`,
       },
       {
-        name: '缺陷闭环确认',
-        passed: !req.linkedDefects.some(d => d.status !== 'closed'),
-        detail: `${req.linkedDefects.filter(d => d.status === 'closed').length}/${req.linkedDefects.length} 已关闭`,
+        name: "缺陷闭环确认",
+        passed: !req.linkedDefects.some((d) => d.status !== "closed"),
+        detail: `${req.linkedDefects.filter((d) => d.status === "closed").length}/${req.linkedDefects.length} 已关闭`,
       },
     ];
 
-    const allPassed = checks.every(c => c.passed);
+    const allPassed = checks.every((c) => c.passed);
 
     return {
       requirementId,
-      status: allPassed ? 'verified' : 'blocked',
+      status: allPassed ? "verified" : "blocked",
       checks,
       timestamp: new Date().toISOString(),
     };
@@ -436,8 +436,8 @@ class RequirementsTraceabilityVerifier {
    */
   generateReport(): TraceabilityReport {
     const total = this.matrix.length;
-    const verified = this.matrix.filter(r => r.verificationStatus === 'verified').length;
-    const blocked = this.matrix.filter(r => r.verificationStatus === 'blocked').length;
+    const verified = this.matrix.filter((r) => r.verificationStatus === "verified").length;
+    const blocked = this.matrix.filter((r) => r.verificationStatus === "blocked").length;
 
     return {
       summary: {
@@ -519,20 +519,20 @@ traceability:
 ```typescript
 // src/verification/defect-lifecycle-manager.ts
 enum DefectStatus {
-  NEW = 'new',
-  TRIAGED = 'triaged',
-  IN_PROGRESS = 'in_progress',
-  FIXED = 'fixed',
-  VERIFIED = 'verified',
-  CLOSED = 'closed',
-  REOPENED = 'reopened'
+  NEW = "new",
+  TRIAGED = "triaged",
+  IN_PROGRESS = "in_progress",
+  FIXED = "fixed",
+  VERIFIED = "verified",
+  CLOSED = "closed",
+  REOPENED = "reopened",
 }
 
 enum DefectSeverity {
-  CRITICAL = 'critical',
-  MAJOR = 'major',
-  MINOR = 'minor',
-  TRIVIAL = 'trivial'
+  CRITICAL = "critical",
+  MAJOR = "major",
+  MINOR = "minor",
+  TRIVIAL = "trivial",
 }
 
 interface Defect {
@@ -572,7 +572,7 @@ interface Defect {
   /** 附件 */
   attachments?: Array<{
     name: string;
-    type: 'screenshot' | 'log' | 'video' | 'other';
+    type: "screenshot" | "log" | "video" | "other";
     url: string;
   }>;
 
@@ -599,7 +599,7 @@ class DefectLifecycleManager {
   /**
    * 创建新缺陷
    */
-  createDefect(defectData: Omit<Defect, 'id' | 'status' | 'createdAt' | 'updatedAt'>): Defect {
+  createDefect(defectData: Omit<Defect, "id" | "status" | "createdAt" | "updatedAt">): Defect {
     const defect: Defect = {
       ...defectData,
       id: this.generateDefectId(),
@@ -617,7 +617,12 @@ class DefectLifecycleManager {
   /**
    * 更新缺陷状态
    */
-  async transitionStatus(defectId: string, newStatus: DefectStatus, actor: string, notes?: string): Promise<Defect> {
+  async transitionStatus(
+    defectId: string,
+    newStatus: DefectStatus,
+    actor: string,
+    notes?: string,
+  ): Promise<Defect> {
     const defect = this.defects.get(defectId);
     if (!defect) {
       throw new Error(`Defect ${defectId} not found`);
@@ -628,11 +633,11 @@ class DefectLifecycleManager {
     }
 
     if (newStatus === DefectStatus.FIXED && !defect.fixInfo) {
-      throw new Error('Fix information is required before marking as fixed');
+      throw new Error("Fix information is required before marking as fixed");
     }
 
     if (newStatus === DefectStatus.VERIFIED && !defect.verifyInfo) {
-      throw new Error('Verification information is required before marking as verified');
+      throw new Error("Verification information is required before marking as verified");
     }
 
     const oldStatus = defect.status;
@@ -653,43 +658,46 @@ class DefectLifecycleManager {
   validateForClosure(defectId: string): ClosureValidationResult {
     const defect = this.defects.get(defectId);
     if (!defect) {
-      return { valid: false, reason: 'Defect not found' };
+      return { valid: false, reason: "Defect not found" };
     }
 
     const validations = [
       {
-        check: '状态为已验证',
+        check: "状态为已验证",
         passed: defect.status === DefectStatus.VERIFIED,
         required: true,
       },
       {
-        check: '有修复提交记录',
+        check: "有修复提交记录",
         passed: !!defect.fixInfo?.commitHash,
         required: true,
       },
       {
-        check: '有验证证据',
+        check: "有验证证据",
         passed: !!defect.verifyInfo?.testEvidence,
         required: true,
       },
       {
-        check: '有复现步骤',
+        check: "有复现步骤",
         passed: defect.reproductionSteps.length > 0,
         required: false,
       },
       {
-        check: '有关联测试用例',
+        check: "有关联测试用例",
         passed: !!defect.linkedTestCase,
         required: false,
       },
     ];
 
-    const criticalFailures = validations.filter(v => v.required && !v.passed);
-    const warnings = validations.filter(v => !v.required && !v.passed);
+    const criticalFailures = validations.filter((v) => v.required && !v.passed);
+    const warnings = validations.filter((v) => !v.required && !v.passed);
 
     return {
       valid: criticalFailures.length === 0,
-      reasons: [...criticalFailures.map(v => v.check), ...warnings.map(w => `${w.check} (警告)`)],
+      reasons: [
+        ...criticalFailures.map((v) => v.check),
+        ...warnings.map((w) => `${w.check} (警告)`),
+      ],
       canForceClose: warnings.length > 0 && criticalFailures.length === 0,
     };
   }
@@ -702,9 +710,9 @@ class DefectLifecycleManager {
 
     return {
       total: defects.length,
-      byStatus: this.groupBy(defects, 'status'),
-      bySeverity: this.groupBy(defects, 'severity'),
-      byAssignee: this.groupBy(defects, 'assignee'),
+      byStatus: this.groupBy(defects, "status"),
+      bySeverity: this.groupBy(defects, "severity"),
+      byAssignee: this.groupBy(defects, "assignee"),
       averageFixTime: this.calculateAverageFixTime(defects),
       reopenRate: this.calculateReopenRate(defects),
       closureRate: this.calculateClosureRate(defects),
@@ -754,8 +762,8 @@ class DefectLifecycleManager {
 
 ### 闭环验证签名确认
 
-| 角色 | 姓名 | 签名 | 日期 |
-|------|------|------|------|
+| 角色       | 姓名          | 签名          | 日期    |
+| ---------- | ------------- | ------------- | ------- |
 | 开发负责人 | _____________ | _____________ | _______ |
 | 测试负责人 | _____________ | _____________ | _______ |
 | 产品负责人 | _____________ | _____________ | _______ |
@@ -773,7 +781,7 @@ interface QualityScorecard {
   overallScore: number;
 
   /** 质量等级 */
-  grade: 'A+' | 'A' | 'B+' | 'B' | 'C' | 'D' | 'F';
+  grade: "A+" | "A" | "B+" | "B" | "C" | "D" | "F";
 
   /** 各维度得分 */
   dimensions: {
@@ -790,7 +798,7 @@ interface QualityScorecard {
     currentSprint: number;
     previousSprint: number;
     change: number; // 正数表示改善
-    trend: 'improving' | 'stable' | 'declining';
+    trend: "improving" | "stable" | "declining";
   };
 
   /** 基准对比 */
@@ -814,8 +822,8 @@ interface MetricResult {
   unit: string;
   target: number;
   threshold: { warning: number; critical: number };
-  status: 'excellent' | 'good' | 'warning' | 'critical';
-  trend: 'up' | 'stable' | 'down';
+  status: "excellent" | "good" | "warning" | "critical";
+  trend: "up" | "stable" | "down";
 }
 
 class QualityMetricsCalculator {
@@ -825,30 +833,38 @@ class QualityMetricsCalculator {
   calculateFunctionality(data: FunctionalityData): DimensionScore {
     const metrics: MetricResult[] = [
       {
-        name: '需求实现率',
-        value: data.implementedRequirements / data.totalRequirements * 100,
-        unit: '%',
+        name: "需求实现率",
+        value: (data.implementedRequirements / data.totalRequirements) * 100,
+        unit: "%",
         target: 100,
         threshold: { warning: 95, critical: 90 },
-        status: this.getStatus(data.implementedRequirements / data.totalRequirements * 100, 95, 90),
+        status: this.getStatus(
+          (data.implementedRequirements / data.totalRequirements) * 100,
+          95,
+          90,
+        ),
         trend: data.trend.implementationRate,
       },
       {
-        name: '功能测试通过率',
-        value: data.passedFunctionalTests / data.totalFunctionalTests * 100,
-        unit: '%',
+        name: "功能测试通过率",
+        value: (data.passedFunctionalTests / data.totalFunctionalTests) * 100,
+        unit: "%",
         target: 100,
         threshold: { warning: 98, critical: 95 },
-        status: this.getStatus(data.passedFunctionalTests / data.totalFunctionalTests * 100, 98, 95),
+        status: this.getStatus(
+          (data.passedFunctionalTests / data.totalFunctionalTests) * 100,
+          98,
+          95,
+        ),
         trend: data.trend.functionalTestPassRate,
       },
       {
-        name: 'API契约合规率',
-        value: data.compliantAPIs / data.totalAPIs * 100,
-        unit: '%',
+        name: "API契约合规率",
+        value: (data.compliantAPIs / data.totalAPIs) * 100,
+        unit: "%",
         target: 100,
         threshold: { warning: 99, critical: 95 },
-        status: this.getStatus(data.compliantAPIs / data.totalAPIs * 100, 99, 95),
+        status: this.getStatus((data.compliantAPIs / data.totalAPIs) * 100, 99, 95),
         trend: data.trend.apiCompliance,
       },
     ];
@@ -869,27 +885,27 @@ class QualityMetricsCalculator {
   calculateReliability(data: ReliabilityData): DimensionScore {
     const metrics: MetricResult[] = [
       {
-        name: '缺陷密度',
+        name: "缺陷密度",
         value: data.totalDefects / data.kloc,
-        unit: '/KLOC',
+        unit: "/KLOC",
         target: 0.5,
         threshold: { warning: 1.0, critical: 2.0 },
         status: this.getInvertedStatus(data.totalDefects / data.kloc, 1.0, 2.0),
         trend: data.trend.defectDensity,
       },
       {
-        name: '缺陷重开率',
-        value: data.reopenedDefects / data.closedDefects * 100,
-        unit: '%',
+        name: "缺陷重开率",
+        value: (data.reopenedDefects / data.closedDefects) * 100,
+        unit: "%",
         target: 0,
         threshold: { warning: 5, critical: 10 },
-        status: this.getInvertedStatus(data.reopenedDefects / data.closedDefects * 100, 5, 10),
+        status: this.getInvertedStatus((data.reopenedDefects / data.closedDefects) * 100, 5, 10),
         trend: data.trend.reopenRate,
       },
       {
-        name: 'MTBF（平均故障间隔）',
+        name: "MTBF（平均故障间隔）",
         value: data.mtbf,
-        unit: 'hours',
+        unit: "hours",
         target: 720,
         threshold: { warning: 168, critical: 72 },
         status: this.getStatus(data.mtbf, 168, 72),
@@ -897,8 +913,8 @@ class QualityMetricsCalculator {
       },
     ];
 
-    const normalizedScores = metrics.map(m => {
-      if (m.name === '缺陷密度' || m.name === '缺陷重开率') {
+    const normalizedScores = metrics.map((m) => {
+      if (m.name === "缺陷密度" || m.name === "缺陷重开率") {
         return Math.max(0, 100 - (m.value / m.threshold.critical) * 100);
       }
       return Math.min(100, (m.value / m.target) * 100);
@@ -908,8 +924,8 @@ class QualityMetricsCalculator {
 
     return {
       score: Math.round(rawScore),
-      weight: 0.20,
-      weightedScore: Math.round(rawScore * 0.20),
+      weight: 0.2,
+      weightedScore: Math.round(rawScore * 0.2),
       metrics,
     };
   }
@@ -917,19 +933,22 @@ class QualityMetricsCalculator {
   /**
    * 计算总体质量分数
    */
-  calculateOverallScore(dimensions: QualityScorecard['dimensions']): QualityScorecard {
-    const totalWeightedScore = Object.values(dimensions).reduce((sum, d) => sum + d.weightedScore, 0);
+  calculateOverallScore(dimensions: QualityScorecard["dimensions"]): QualityScorecard {
+    const totalWeightedScore = Object.values(dimensions).reduce(
+      (sum, d) => sum + d.weightedScore,
+      0,
+    );
     const totalWeight = Object.values(dimensions).reduce((sum, d) => sum + d.weight, 0);
     const overallScore = Math.round(totalWeightedScore / totalWeight);
 
-    let grade: QualityScorecard['grade'];
-    if (overallScore >= 95) grade = 'A+';
-    else if (overallScore >= 90) grade = 'A';
-    else if (overallScore >= 85) grade = 'B+';
-    else if (overallScore >= 75) grade = 'B';
-    else if (overallScore >= 60) grade = 'C';
-    else if (overallScore >= 50) grade = 'D';
-    else grade = 'F';
+    let grade: QualityScorecard["grade"];
+    if (overallScore >= 95) grade = "A+";
+    else if (overallScore >= 90) grade = "A";
+    else if (overallScore >= 85) grade = "B+";
+    else if (overallScore >= 75) grade = "B";
+    else if (overallScore >= 60) grade = "C";
+    else if (overallScore >= 50) grade = "D";
+    else grade = "F";
 
     return {
       overallScore,
@@ -939,7 +958,7 @@ class QualityMetricsCalculator {
         currentSprint: overallScore,
         previousSprint: 0,
         change: 0,
-        trend: 'stable' as const,
+        trend: "stable" as const,
       },
       benchmarks: {
         teamAverage: 82,
@@ -958,89 +977,96 @@ class QualityMetricsCalculator {
 export const dashboardConfig = {
   layout: {
     grid: [
-      { x: 0, y: 0, w: 6, h: 4, i: 'overview-score' },
-      { x: 6, y: 0, w: 6, h: 4, i: 'dimension-radar' },
-      { x: 0, y: 4, w: 4, h: 4, i: 'defect-trend' },
-      { x: 4, y: 4, w: 4, h: 4, i: 'coverage-chart' },
-      { x: 8, y: 4, w: 4, h: 4, i: 'performance-metrics' },
-      { x: 0, y: 8, w: 12, h: 4, i: 'risk-matrix' },
+      { x: 0, y: 0, w: 6, h: 4, i: "overview-score" },
+      { x: 6, y: 0, w: 6, h: 4, i: "dimension-radar" },
+      { x: 0, y: 4, w: 4, h: 4, i: "defect-trend" },
+      { x: 4, y: 4, w: 4, h: 4, i: "coverage-chart" },
+      { x: 8, y: 4, w: 4, h: 4, i: "performance-metrics" },
+      { x: 0, y: 8, w: 12, h: 4, i: "risk-matrix" },
     ],
   },
 
   widgets: {
-    'overview-score': {
-      title: '总体质量评分',
-      type: 'gauge',
-      dataSource: 'quality-scorecard.overallScore',
+    "overview-score": {
+      title: "总体质量评分",
+      type: "gauge",
+      dataSource: "quality-scorecard.overallScore",
       thresholds: [
-        { value: 90, color: '#22c55e', label: '优秀' },
-        { value: 75, color: '#eab308', label: '良好' },
-        { value: 60, color: '#f97316', label: '及格' },
-        { value: 0, color: '#ef4444', label: '需改进' },
+        { value: 90, color: "#22c55e", label: "优秀" },
+        { value: 75, color: "#eab308", label: "良好" },
+        { value: 60, color: "#f97316", label: "及格" },
+        { value: 0, color: "#ef4444", label: "需改进" },
       ],
     },
 
-    'dimension-radar': {
-      title: '六维质量雷达图',
-      type: 'radar',
-      dataSource: 'quality-scorecard.dimensions',
-      dimensions: ['functionality', 'reliability', 'usability', 'efficiency', 'maintainability', 'security'],
+    "dimension-radar": {
+      title: "六维质量雷达图",
+      type: "radar",
+      dataSource: "quality-scorecard.dimensions",
+      dimensions: [
+        "functionality",
+        "reliability",
+        "usability",
+        "efficiency",
+        "maintainability",
+        "security",
+      ],
       labels: {
-        functionality: '功能性',
-        reliability: '可靠性',
-        usability: '易用性',
-        efficiency: '效率',
-        maintainability: '可维护性',
-        security: '安全性',
+        functionality: "功能性",
+        reliability: "可靠性",
+        usability: "易用性",
+        efficiency: "效率",
+        maintainability: "可维护性",
+        security: "安全性",
       },
     },
 
-    'defect-trend': {
-      title: '缺陷趋势（近30天）',
-      type: 'line-chart',
-      dataSource: 'defects.timeline',
+    "defect-trend": {
+      title: "缺陷趋势（近30天）",
+      type: "line-chart",
+      dataSource: "defects.timeline",
       series: [
-        { key: 'discovered', label: '发现', color: '#ef4444' },
-        { key: 'fixed', label: '修复', color: '#22c55e' },
-        { key: 'verified', label: '验证', color: '#3b82f6' },
+        { key: "discovered", label: "发现", color: "#ef4444" },
+        { key: "fixed", label: "修复", color: "#22c55e" },
+        { key: "verified", label: "验证", color: "#3b82f6" },
       ],
     },
 
-    'coverage-chart': {
-      title: '测试覆盖率',
-      type: 'bar-chart',
-      dataSource: 'test-coverage',
-      categories: ['语句', '分支', '函数', '行'],
+    "coverage-chart": {
+      title: "测试覆盖率",
+      type: "bar-chart",
+      dataSource: "test-coverage",
+      categories: ["语句", "分支", "函数", "行"],
       targets: [80, 75, 85, 80],
     },
 
-    'performance-metrics': {
-      title: '性能指标',
-      type: 'metric-cards',
+    "performance-metrics": {
+      title: "性能指标",
+      type: "metric-cards",
       metrics: [
-        { key: 'lcp', label: 'LCP', unit: 's', target: 2.5, good: '< 2.5' },
-        { key: 'fid', label: 'FID', unit: 'ms', target: 100, good: '< 100' },
-        { key: 'cls', label: 'CLS', unit: '', target: 0.1, good: '< 0.1' },
-        { key: 'tti', label: 'TTI', unit: 's', target: 3.8, good: '< 3.8' },
+        { key: "lcp", label: "LCP", unit: "s", target: 2.5, good: "< 2.5" },
+        { key: "fid", label: "FID", unit: "ms", target: 100, good: "< 100" },
+        { key: "cls", label: "CLS", unit: "", target: 0.1, good: "< 0.1" },
+        { key: "tti", label: "TTI", unit: "s", target: 3.8, good: "< 3.8" },
       ],
     },
 
-    'risk-matrix': {
-      title: '风险矩阵',
-      type: 'heatmap',
-      dataSource: 'risks',
-      xAxis: 'impact',
-      yAxis: 'probability',
+    "risk-matrix": {
+      title: "风险矩阵",
+      type: "heatmap",
+      dataSource: "risks",
+      xAxis: "impact",
+      yAxis: "probability",
       cells: {
-        high: { color: '#ef4444', label: '高风险' },
-        medium: { color: '#f97316', label: '中风险' },
-        low: { color: '#eab308', label: '低风险' },
+        high: { color: "#ef4444", label: "高风险" },
+        medium: { color: "#f97316", label: "中风险" },
+        low: { color: "#eab308", label: "低风险" },
       },
     },
   },
 
   refreshInterval: 300000,
-  exportFormats: ['pdf', 'png', 'csv'],
+  exportFormats: ["pdf", "png", "csv"],
 };
 ```
 
@@ -1050,18 +1076,13 @@ export const dashboardConfig = {
 
 ```typescript
 // src/verification/improvement-analyzer.ts
-type ImprovementCategory =
-  | 'process'
-  | 'technical'
-  | 'tooling'
-  | 'training'
-  | 'architecture';
+type ImprovementCategory = "process" | "technical" | "tooling" | "training" | "architecture";
 
 interface ImprovementOpportunity {
   id: string;
   title: string;
   category: ImprovementCategory;
-  priority: 'critical' | 'high' | 'medium' | 'low';
+  priority: "critical" | "high" | "medium" | "low";
 
   problem: string;
 
@@ -1087,7 +1108,7 @@ interface ImprovementOpportunity {
   };
 
   proposedBy: string;
-  status: 'proposed' | 'accepted' | 'in-progress' | 'completed' | 'deferred';
+  status: "proposed" | "accepted" | "in-progress" | "completed" | "deferred";
 }
 
 class ImprovementAnalyzer {
@@ -1103,13 +1124,13 @@ class ImprovementAnalyzer {
       opportunities.push({
         id: `IMP-${Date.now()}-${module}`,
         title: `${module}模块缺陷集中，需要技术改进`,
-        category: 'technical',
-        priority: moduleDefects.length >= 10 ? 'critical' : 'high',
+        category: "technical",
+        priority: moduleDefects.length >= 10 ? "critical" : "high",
         problem: `${module}模块在本次迭代中发现${moduleDefects.length}个缺陷`,
         impact: {
           areas: [module],
           estimatedEffortSaved: `减少约${Math.ceil(moduleDefects.length * 0.3)}个潜在缺陷的修复成本`,
-          riskReduction: `降低该模块${(moduleDefects.length / defects.length * 50).toFixed(0)}%的故障风险`,
+          riskReduction: `降低该模块${((moduleDefects.length / defects.length) * 50).toFixed(0)}%的故障风险`,
         },
         recommendation: {
           description: `对${module}模块进行代码审查和重构`,
@@ -1118,22 +1139,23 @@ class ImprovementAnalyzer {
             `补充关键路径的单元测试`,
             `识别并重构复杂度过高的函数`,
           ],
-          requiredResources: ['高级开发工程师1名'],
-          estimatedEffort: '3-5人天',
-          timeline: '1-2个Sprint',
+          requiredResources: ["高级开发工程师1名"],
+          estimatedEffort: "3-5人天",
+          timeline: "1-2个Sprint",
         },
-        successCriteria: [
-          `下一迭代${module}模块缺陷数减少50%以上`,
-          `单元测试覆盖率达到95%`,
-        ],
+        successCriteria: [`下一迭代${module}模块缺陷数减少50%以上`, `单元测试覆盖率达到95%`],
         evidence: {
           metrics: [
-            { name: '当前缺陷数', currentValue: moduleDefects.length, targetValue: Math.ceil(moduleDefects.length / 2) },
+            {
+              name: "当前缺陷数",
+              currentValue: moduleDefects.length,
+              targetValue: Math.ceil(moduleDefects.length / 2),
+            },
           ],
-          references: moduleDefects.map(d => d.id),
+          references: moduleDefects.map((d) => d.id),
         },
-        proposedBy: 'Quality Analyzer',
-        status: 'proposed',
+        proposedBy: "Quality Analyzer",
+        status: "proposed",
       });
     }
 
@@ -1148,32 +1170,32 @@ class ImprovementAnalyzer {
 
 ### P0 必须通过（阻塞发布）
 
-| 编号 | 验收项 | 标准 | 验证方法 |
-|------|--------|------|----------|
-| ACV-001 | 需求追溯率 | ≥ 95% | 自动化追溯工具扫描 |
-| ACV-002 | Critical缺陷 | 全部关闭 | 缺陷管理系统查询 |
-| ACV-003 | Major缺陷 | 关闭率 ≥ 98% | 缺陷管理系统查询 |
-| ACV-004 | 安全漏洞 | 无Critical/High | 安全扫描报告 |
-| ACV-005 | 功能测试通过率 | 100% | CI测试报告 |
-| ACV-006 | 生产环境部署成功 | 部署无报错 | 部署日志审计 |
+| 编号    | 验收项           | 标准            | 验证方法           |
+| ------- | ---------------- | --------------- | ------------------ |
+| ACV-001 | 需求追溯率       | ≥ 95%           | 自动化追溯工具扫描 |
+| ACV-002 | Critical缺陷     | 全部关闭        | 缺陷管理系统查询   |
+| ACV-003 | Major缺陷        | 关闭率 ≥ 98%    | 缺陷管理系统查询   |
+| ACV-004 | 安全漏洞         | 无Critical/High | 安全扫描报告       |
+| ACV-005 | 功能测试通过率   | 100%            | CI测试报告         |
+| ACV-006 | 生产环境部署成功 | 部署无报错      | 部署日志审计       |
 
 ### P1 强烈建议（影响质量评级）
 
-| 编号 | 验收项 | 标准 | 验证方法 |
-|------|--------|------|----------|
-| ACV-101 | Minor缺陷关闭率 | ≥ 90% | 缺陷管理系统查询 |
-| ACV-102 | 代码覆盖率 | 语句≥80%, 分支≥75% | 覆盖率报告 |
-| ACV-103 | 缺陷重开率 | < 5% | 缺陷统计分析 |
-| ACV-104 | 性能基线达标 | Core Web Vitals全绿 | Lighthouse报告 |
-| ACV-105 | 文档完整性 | README/API/部署文档齐全 | 文档检查清单 |
+| 编号    | 验收项          | 标准                    | 验证方法         |
+| ------- | --------------- | ----------------------- | ---------------- |
+| ACV-101 | Minor缺陷关闭率 | ≥ 90%                   | 缺陷管理系统查询 |
+| ACV-102 | 代码覆盖率      | 语句≥80%, 分支≥75%      | 覆盖率报告       |
+| ACV-103 | 缺陷重开率      | < 5%                    | 缺陷统计分析     |
+| ACV-104 | 性能基线达标    | Core Web Vitals全绿     | Lighthouse报告   |
+| ACV-105 | 文档完整性      | README/API/部署文档齐全 | 文档检查清单     |
 
 ### P2 可选优化（锦上添花）
 
-| 编号 | 验收项 | 标准 | 验证方法 |
-|------|--------|------|----------|
-| ACV-201 | 技术债务清理 | 新增债务<5% | SonarQube报告 |
-| ACV-202 | 测试自动化率 | ≥ 85% | 测试分类统计 |
-| ACV-203 | 无障碍评分 | ≥ 90 | axe-core扫描 |
+| 编号    | 验收项          | 标准           | 验证方法       |
+| ------- | --------------- | -------------- | -------------- |
+| ACV-201 | 技术债务清理    | 新增债务<5%    | SonarQube报告  |
+| ACV-202 | 测试自动化率    | ≥ 85%          | 测试分类统计   |
+| ACV-203 | 无障碍评分      | ≥ 90           | axe-core扫描   |
 | ACV-204 | Bundle Size优化 | 较上次减小≥10% | Bundle分析报告 |
 
 ---
@@ -1206,13 +1228,13 @@ class ImprovementAnalyzer {
 
 ### 关键指标总览
 
-| 维度 | 得分 | 等级 | 趋势 |
-|------|------|------|------|
-| 总体质量 | {{overallScore}}/100 | {{grade}} | {{trend}} |
-| 需求追溯 | {{traceabilityRate}}% | - | - |
-| 缺陷闭环 | {{defectClosureRate}}% | - | - |
-| 测试覆盖 | {{coverageRate}}% | - | - |
-| 安全合规 | {{securityScore}}/100 | - | - |
+| 维度     | 得分                   | 等级      | 趋势      |
+| -------- | ---------------------- | --------- | --------- |
+| 总体质量 | {{overallScore}}/100   | {{grade}} | {{trend}} |
+| 需求追溯 | {{traceabilityRate}}%  | -         | -         |
+| 缺陷闭环 | {{defectClosureRate}}% | -         | -         |
+| 测试覆盖 | {{coverageRate}}%      | -         | -         |
+| 安全合规 | {{securityScore}}/100  | -         | -         |
 
 ---
 
@@ -1220,15 +1242,15 @@ class ImprovementAnalyzer {
 
 ### 1.1 追溯矩阵统计
 
-| 指标 | 数值 | 标准 | 状态 |
-|------|------|------|------|
-| 总需求数 | {{totalRequirements}} | - | - |
-| 已实现需求 | {{implementedReqs}} | - | - |
-| 实现率 | {{implementationRate}}% | ≥ 95% | {{implementationStatus}} |
-| 有测试覆盖 | {{testedReqs}} | - | - |
-| 测试覆盖率 | {{testCoverageRate}}% | ≥ 90% | {{testCoverageStatus}} |
-| 缺陷全关闭 | {{closedDefectReqs}} | - | - |
-| 闭环率 | {{closureRate}}% | ≥ 95% | {{closureStatus}} |
+| 指标       | 数值                    | 标准  | 状态                     |
+| ---------- | ----------------------- | ----- | ------------------------ |
+| 总需求数   | {{totalRequirements}}   | -     | -                        |
+| 已实现需求 | {{implementedReqs}}     | -     | -                        |
+| 实现率     | {{implementationRate}}% | ≥ 95% | {{implementationStatus}} |
+| 有测试覆盖 | {{testedReqs}}          | -     | -                        |
+| 测试覆盖率 | {{testCoverageRate}}%   | ≥ 90% | {{testCoverageStatus}}   |
+| 缺陷全关闭 | {{closedDefectReqs}}    | -     | -                        |
+| 闭环率     | {{closureRate}}%        | ≥ 95% | {{closureStatus}}        |
 
 ### 1.2 未闭环需求清单
 
@@ -1245,12 +1267,12 @@ class ImprovementAnalyzer {
 
 ### 2.1 缺陷统计摘要
 
-| 严重级别 | 发现 | 已修复 | 已验证 | 已关闭 | 关闭率 |
-|----------|------|--------|--------|--------|--------|
-| Critical | {{critDiscovered}} | {{critFixed}} | {{critVerified}} | {{critClosed}} | {{critRate}}% |
-| Major | {{majorDiscovered}} | {{majorFixed}} | {{majorVerified}} | {{majorClosed}} | {{majorRate}}% |
-| Minor | {{minorDiscovered}} | {{minorFixed}} | {{minorVerified}} | {{minorClosed}} | {{minorRate}}% |
-| Trivial | {{trivDiscovered}} | {{trivFixed}} | {{trivVerified}} | {{trivClosed}} | {{trivRate}}% |
+| 严重级别 | 发现                    | 已修复             | 已验证                | 已关闭              | 关闭率             |
+| -------- | ----------------------- | ------------------ | --------------------- | ------------------- | ------------------ |
+| Critical | {{critDiscovered}}      | {{critFixed}}      | {{critVerified}}      | {{critClosed}}      | {{critRate}}%      |
+| Major    | {{majorDiscovered}}     | {{majorFixed}}     | {{majorVerified}}     | {{majorClosed}}     | {{majorRate}}%     |
+| Minor    | {{minorDiscovered}}     | {{minorFixed}}     | {{minorVerified}}     | {{minorClosed}}     | {{minorRate}}%     |
+| Trivial  | {{trivDiscovered}}      | {{trivFixed}}      | {{trivVerified}}      | {{trivClosed}}      | {{trivRate}}%      |
 | **合计** | **{{totalDiscovered}}** | **{{totalFixed}}** | **{{totalVerified}}** | **{{totalClosed}}** | **{{totalRate}}%** |
 
 ### 2.2 未关闭缺陷详情
@@ -1273,20 +1295,20 @@ class ImprovementAnalyzer {
 
 ### 3.1 六维质量评分
 
-| 维度 | 得分 | 权重 | 加权分 | 等级 |
-|------|------|------|--------|------|
-| 功能性 | {{funcScore}} | 25% | {{funcWeighted}} | {{funcGrade}} |
-| 可靠性 | {{relScore}} | 20% | {{relWeighted}} | {{relGrade}} |
-| 易用性 | {{usaScore}} | 15% | {{usaWeighted}} | {{usaGrade}} |
-| 效率 | {{effScore}} | 15% | {{effWeighted}} | {{effGrade}} |
-| 可维护性 | {{maiScore}} | 15% | {{maiWeighted}} | {{maiGrade}} |
-| 安全性 | {{secScore}} | 10% | {{secWeighted}} | {{secGrade}} |
-| **综合** | **{{overallScore}}** | **100%** | **-** | **{{grade}}** |
+| 维度     | 得分                 | 权重     | 加权分           | 等级          |
+| -------- | -------------------- | -------- | ---------------- | ------------- |
+| 功能性   | {{funcScore}}        | 25%      | {{funcWeighted}} | {{funcGrade}} |
+| 可靠性   | {{relScore}}         | 20%      | {{relWeighted}}  | {{relGrade}}  |
+| 易用性   | {{usaScore}}         | 15%      | {{usaWeighted}}  | {{usaGrade}}  |
+| 效率     | {{effScore}}         | 15%      | {{effWeighted}}  | {{effGrade}}  |
+| 可维护性 | {{maiScore}}         | 15%      | {{maiWeighted}}  | {{maiGrade}}  |
+| 安全性   | {{secScore}}         | 10%      | {{secWeighted}}  | {{secGrade}}  |
+| **综合** | **{{overallScore}}** | **100%** | **-**            | **{{grade}}** |
 
 ### 3.2 与基准对比
 
-| 对比项 | 本项目 | 团队均值 | 行业标准 | 项目目标 | 达成状态 |
-|--------|--------|----------|----------|----------|----------|
+| 对比项 | 本项目           | 团队均值    | 行业标准        | 项目目标 | 达成状态       |
+| ------ | ---------------- | ----------- | --------------- | -------- | -------------- |
 | 总体分 | {{overallScore}} | {{teamAvg}} | {{industryStd}} | {{goal}} | {{goalStatus}} |
 
 ---
@@ -1295,11 +1317,11 @@ class ImprovementAnalyzer {
 
 ### 4.1 安全扫描摘要
 
-| 扫描类型 | 结果 | Critical | High | Medium | Low |
-|----------|------|----------|------|--------|-----|
-| SAST | {{sastResult}} | {{sastCrit}} | {{sastHigh}} | {{sastMed}} | {{sastLow}} |
-| DAST | {{dastResult}} | {{dastCrit}} | {{dastHigh}} | {{dastMed}} | {{dastLow}} |
-| 依赖扫描 | {{depResult}} | {{depCrit}} | {{depHigh}} | {{depMed}} | {{depLow}} |
+| 扫描类型 | 结果           | Critical     | High         | Medium      | Low         |
+| -------- | -------------- | ------------ | ------------ | ----------- | ----------- |
+| SAST     | {{sastResult}} | {{sastCrit}} | {{sastHigh}} | {{sastMed}} | {{sastLow}} |
+| DAST     | {{dastResult}} | {{dastCrit}} | {{dastHigh}} | {{dastMed}} | {{dastLow}} |
+| 依赖扫描 | {{depResult}}  | {{depCrit}}  | {{depHigh}}  | {{depMed}}  | {{depLow}}  |
 
 ### 4.2 合规检查清单
 
@@ -1314,6 +1336,7 @@ class ImprovementAnalyzer {
 ### 5.1 高优先级改进项（建议纳入下一迭代）
 
 {% for imp in highPriorityImprovements }}
+
 #### {{imp.id}}: {{imp.title}}
 
 - **类别**: {{imp.category}}
@@ -1337,7 +1360,8 @@ class ImprovementAnalyzer {
 
 {% if conditions %}
 **附加条件**:
-{% for condition in conditions }}
+    {% for condition in conditions }}
+
 - {{condition}}
 {% endfor %}
 {% endif %}
@@ -1346,17 +1370,18 @@ class ImprovementAnalyzer {
 
 ### 6.2 验收签字
 
-| 角色 | 姓名 | 签字 | 日期 |
-|------|------|------|------|
+| 角色       | 姓名             | 签字             | 日期    |
+| ---------- | ---------------- | ---------------- | ------- |
 | 验收负责人 | ________________ | ________________ | _______ |
-| 开发代表 | ________________ | ________________ | _______ |
-| 测试代表 | ________________ | ________________ | _______ |
-| 产品代表 | ________________ | ________________ | _______ |
+| 开发代表   | ________________ | ________________ | _______ |
+| 测试代表   | ________________ | ________________ | _______ |
+| 产品代表   | ________________ | ________________ | _______ |
 | 技术负责人 | ________________ | ________________ | _______ |
 
 ### 6.3 后续行动
 
 {% for action in followUpActions }}
+
 - [ ] **截止{{action.deadline}}**: {{action.item}} （责任人：{{action.owner}}）
 {% endfor %}
 
@@ -1368,8 +1393,8 @@ class ImprovementAnalyzer {
 
 ---
 
-*本报告由 YYC³ 闭环验证系统自动生成*
-*如有疑问请联系: admin@0379.email*
+_本报告由 YYC³ 闭环验证系统自动生成_
+_如有疑问请联系: admin@0379.email_
 ```
 
 ---
@@ -1390,14 +1415,14 @@ on:
   workflow_dispatch:
     inputs:
       full_verification:
-        description: '执行完整闭环验证'
+        description: "执行完整闭环验证"
         required: false
-        default: 'false'
+        default: "false"
         type: boolean
 
 env:
-  NODE_VERSION: '18'
-  PNPM_VERSION: '8'
+  NODE_VERSION: "18"
+  PNPM_VERSION: "8"
 
 jobs:
   requirements-traceability:
@@ -1413,7 +1438,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -1590,8 +1615,8 @@ pnpm verify:trends --period 30d
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

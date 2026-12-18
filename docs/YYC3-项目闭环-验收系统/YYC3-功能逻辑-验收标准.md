@@ -76,13 +76,13 @@ complexity: advanced
 
 ### 核心价值主张
 
-| 维度       | 价值主张                                   | 实现方式                              |
-| ---------- | ------------------------------------------ | ------------------------------------- |
-| **时间维** | 功能交付可预测，里程碑可控                  | 功能点拆解，增量验证，持续集成        |
-| **空间维** | 全功能覆盖，无遗漏死角                      | 用户故事地图，功能矩阵，E2E场景      |
-| **属性维** | 逻辑严密，边界清晰                          | 状态机建模，边界值分析，异常路径覆盖 |
-| **事件维** | 交互响应及时，状态转换正确                  | 事件驱动测试，状态追踪，日志审计     |
-| **关联维** | 模块协同顺畅，数据流转正确                  | 接口契约测试，数据流追踪，依赖注入   |
+| 维度       | 价值主张                   | 实现方式                             |
+| ---------- | -------------------------- | ------------------------------------ |
+| **时间维** | 功能交付可预测，里程碑可控 | 功能点拆解，增量验证，持续集成       |
+| **空间维** | 全功能覆盖，无遗漏死角     | 用户故事地图，功能矩阵，E2E场景      |
+| **属性维** | 逻辑严密，边界清晰         | 状态机建模，边界值分析，异常路径覆盖 |
+| **事件维** | 交互响应及时，状态转换正确 | 事件驱动测试，状态追踪，日志审计     |
+| **关联维** | 模块协同顺畅，数据流转正确 | 接口契约测试，数据流追踪，依赖注入   |
 
 ---
 
@@ -92,14 +92,14 @@ complexity: advanced
 
 #### 度量指标
 
-| 指标名称                | 目标值    | 测试方法                    | 优先级 |
-| ----------------------- | --------- | --------------------------- | ------ |
-| 首屏加载时间 (FCP)      | < 1.8s    | Lighthouse / WebPageTest   | P0     |
-| 最大内容绘制 (LCP)      | < 2.5s    | Lighthouse / WebPageTest   | P0     |
-| 页面切换响应时间        | < 100ms   | Performance API            | P0     |
-| API 响应时间 (P95)      | < 500ms   | APM 工具 / 自定义埋点      | P0     |
-| 数据加载完成时间        | < 2s      | Performance Observer       | P1     |
-| 用户操作反馈延迟        | < 50ms    | Event Timing API           | P1     |
+| 指标名称           | 目标值  | 测试方法                 | 优先级 |
+| ------------------ | ------- | ------------------------ | ------ |
+| 首屏加载时间 (FCP) | < 1.8s  | Lighthouse / WebPageTest | P0     |
+| 最大内容绘制 (LCP) | < 2.5s  | Lighthouse / WebPageTest | P0     |
+| 页面切换响应时间   | < 100ms | Performance API          | P0     |
+| API 响应时间 (P95) | < 500ms | APM 工具 / 自定义埋点    | P0     |
+| 数据加载完成时间   | < 2s    | Performance Observer     | P1     |
+| 用户操作反馈延迟   | < 50ms  | Event Timing API         | P1     |
 
 ### 空间维度评估
 
@@ -124,29 +124,29 @@ complexity: advanced
 
 #### 质量属性指标
 
-| 属性类别       | 具体指标                   | 目标值   | 权重   | 测量方法              |
-| -------------- | -------------------------- | -------- | ------ | --------------------- |
-| **功能性**      | 功能完整率                 | 100%     | 25%    | 功能清单对照          |
-|                | 业务规则符合率             | 100%     | 15%    | 用例执行              |
-| **可靠性**      | 错误恢复成功率             | > 99%    | 10%    | 故障注入测试          |
-|                | 平均故障间隔 (MTBF)        | > 720h   | 5%     | 生产监控              |
-| **性能**       | 吞吐量达标率               | 100%     | 15%    | 压力测试              |
-|                | 资源使用效率               | < 80%    | 10%    | 性能剖析              |
-| **易用性**      | 任务完成率                 | > 95%    | 10%    | 可用性测试            |
-|                | 用户满意度                 | > 4.0/5  | 5%     | 问卷调查              |
-| **安全性**      | 漏洞修复率                 | 100%     | 5%     | 安全扫描              |
+| 属性类别   | 具体指标            | 目标值  | 权重 | 测量方法     |
+| ---------- | ------------------- | ------- | ---- | ------------ |
+| **功能性** | 功能完整率          | 100%    | 25%  | 功能清单对照 |
+|            | 业务规则符合率      | 100%    | 15%  | 用例执行     |
+| **可靠性** | 错误恢复成功率      | > 99%   | 10%  | 故障注入测试 |
+|            | 平均故障间隔 (MTBF) | > 720h  | 5%   | 生产监控     |
+| **性能**   | 吞吐量达标率        | 100%    | 15%  | 压力测试     |
+|            | 资源使用效率        | < 80%   | 10%  | 性能剖析     |
+| **易用性** | 任务完成率          | > 95%   | 10%  | 可用性测试   |
+|            | 用户满意度          | > 4.0/5 | 5%   | 问卷调查     |
+| **安全性** | 漏洞修复率          | 100%    | 5%   | 安全扫描     |
 
 ### 事件维度评估
 
 #### 关键用户事件矩阵
 
-| 事件序列                     | 触发条件         | 预期结果                       | 实际结果 | 状态   |
-| ---------------------------- | ---------------- | ------------------------------ | -------- | ------ |
-| 用户登录 → 加载仪表板        | 输入正确凭据    | 3s内显示个性化仪表板            |          | □待测  |
-| 创建文档 → 编辑 → 保存       | 完成编辑操作    | 文档保存成功，版本号+1          |          | □待测  |
-| 上传文件 → 同步 → 多端查看   | 上传大文件      | 30s内同步完成，多端一致         |          | □待测  |
-| AI对话 → 生成代码 → 执行     | 发送Prompt      | 10s内返回，代码可执行          |          | □待测  |
-| 断网 → 重连 → 数据恢复       | 模拟网络中断   | 自动重连，数据无丢失            |          | □待测  |
+| 事件序列                   | 触发条件     | 预期结果                | 实际结果 | 状态  |
+| -------------------------- | ------------ | ----------------------- | -------- | ----- |
+| 用户登录 → 加载仪表板      | 输入正确凭据 | 3s内显示个性化仪表板    |          | □待测 |
+| 创建文档 → 编辑 → 保存     | 完成编辑操作 | 文档保存成功，版本号+1  |          | □待测 |
+| 上传文件 → 同步 → 多端查看 | 上传大文件   | 30s内同步完成，多端一致 |          | □待测 |
+| AI对话 → 生成代码 → 执行   | 发送Prompt   | 10s内返回，代码可执行   |          | □待测 |
+| 断网 → 重连 → 数据恢复     | 模拟网络中断 | 自动重连，数据无丢失    |          | □待测 |
 
 ### 关联维度评估
 
@@ -187,31 +187,31 @@ complexity: advanced
 
 ```typescript
 // ✅ 验收测试用例示例
-describe('文件浏览功能', () => {
-  it('应正确显示根目录文件列表', async () => {
-    const files = await fileSystem.listFiles('/');
+describe("文件浏览功能", () => {
+  it("应正确显示根目录文件列表", async () => {
+    const files = await fileSystem.listFiles("/");
     expect(files).toHaveLength(3);
-    expect(files[0].name).toBe('Documents');
-    expect(files[0].type).toBe('directory');
+    expect(files[0].name).toBe("Documents");
+    expect(files[0].type).toBe("directory");
   });
 
-  it('应支持分页加载', async () => {
-    const result = await fileSystem.listFiles('/', { page: 1, pageSize: 20 });
+  it("应支持分页加载", async () => {
+    const result = await fileSystem.listFiles("/", { page: 1, pageSize: 20 });
     expect(result.pagination.total).toBeGreaterThan(0);
     expect(result.data).toHaveLength(20);
   });
 
-  it('应支持按名称/类型/日期排序', async () => {
-    const sortedByName = await fileSystem.listFiles('/', { sort: 'name', order: 'asc' });
-    const names = sortedByName.map(f => f.name);
+  it("应支持按名称/类型/日期排序", async () => {
+    const sortedByName = await fileSystem.listFiles("/", { sort: "name", order: "asc" });
+    const names = sortedByName.map((f) => f.name);
     expect(names).toEqual([...names].sort());
   });
 
-  it('应支持搜索过滤', async () => {
-    const results = await fileSystem.searchFiles('report');
+  it("应支持搜索过滤", async () => {
+    const results = await fileSystem.searchFiles("report");
     expect(results.length).toBeGreaterThan(0);
-    results.forEach(file => {
-      expect(file.name.toLowerCase()).toContain('report');
+    results.forEach((file) => {
+      expect(file.name.toLowerCase()).toContain("report");
     });
   });
 });
@@ -235,28 +235,28 @@ describe('文件浏览功能', () => {
 ```typescript
 // ✅ 连接池配置验收标准
 const connectionPoolConfig = {
-  max: 20,                    // 最大连接数
-  min: 5,                     // 最小连接数
-  idleTimeoutMillis: 30000,   // 空闲超时30s
+  max: 20, // 最大连接数
+  min: 5, // 最小连接数
+  idleTimeoutMillis: 30000, // 空闲超时30s
   acquireTimeoutMillis: 5000, // 获取超时5s
 };
 
 // 验收测试
-describe('数据库连接池', () => {
-  it('应在高并发下保持稳定', async () => {
-    const promises = Array(100).fill(null).map(() =>
-      db.query('SELECT 1')
-    );
+describe("数据库连接池", () => {
+  it("应在高并发下保持稳定", async () => {
+    const promises = Array(100)
+      .fill(null)
+      .map(() => db.query("SELECT 1"));
     const results = await Promise.allSettled(results);
-    const failed = results.filter(r => r.status === 'rejected');
+    const failed = results.filter((r) => r.status === "rejected");
     expect(failed.length).toBe(0);
   });
 
-  it('应正确处理连接超时', async () => {
+  it("应正确处理连接超时", async () => {
     // 模拟慢查询导致连接耗尽
-    await expect(
-      db.query('SELECT pg_sleep(10)', { timeout: 1000 })
-    ).rejects.toThrow('Query timeout');
+    await expect(db.query("SELECT pg_sleep(10)", { timeout: 1000 })).rejects.toThrow(
+      "Query timeout",
+    );
   });
 });
 ```
@@ -298,24 +298,25 @@ interface AIServiceConfig {
 }
 
 // 验收测试
-describe('AI服务降级机制', () => {
-  it('应在主服务商故障时自动切换', async () => {
+describe("AI服务降级机制", () => {
+  it("应在主服务商故障时自动切换", async () => {
     // Mock OpenAI 返回 500 错误
-    mockAxios.onPost('https://api.openai.com/v1/chat/completions')
-      .replyOnce(500, 'Service Unavailable');
+    mockAxios
+      .onPost("https://api.openai.com/v1/chat/completions")
+      .replyOnce(500, "Service Unavailable");
 
-    const response = await aiService.chat('Hello');
-    expect(response.provider).not.toBe('openai');
+    const response = await aiService.chat("Hello");
+    expect(response.provider).not.toBe("openai");
     expect(response.content).toBeTruthy();
   });
 
-  it('应正确实施速率限制', async () => {
-    const promises = Array(100).fill(null).map((_, i) =>
-      aiService.chat(`Message ${i}`)
-    );
+  it("应正确实施速率限制", async () => {
+    const promises = Array(100)
+      .fill(null)
+      .map((_, i) => aiService.chat(`Message ${i}`));
     const results = await Promise.allSettled(promises);
     const rateLimited = results.filter(
-      r => r.status === 'rejected' && r.reason.message.includes('rate limit')
+      (r) => r.status === "rejected" && r.reason.message.includes("rate limit"),
     );
     expect(rateLimited.length).toBeGreaterThan(0);
   });
@@ -343,7 +344,7 @@ describe('AI服务降级机制', () => {
 // ✅ OT (Operational Transformation) 算法验收
 interface CollaborationConfig {
   maxConcurrentUsers: 50;
-  conflictResolution: 'last-write-wins' | 'operational-transform';
+  conflictResolution: "last-write-wins" | "operational-transform";
   syncInterval: 200; // ms
   versionControl: {
     autoSaveInterval: 30000; // 30s
@@ -353,29 +354,29 @@ interface CollaborationConfig {
 }
 
 // 验收测试
-describe('实时协作冲突解决', () => {
-  it('应正确合并并发编辑', async () => {
-    const doc = new Document('initial content');
+describe("实时协作冲突解决", () => {
+  it("应正确合并并发编辑", async () => {
+    const doc = new Document("initial content");
 
     // 用户A在第5位插入'X'
-    const opA = new InsertOperation(5, 'X');
+    const opA = new InsertOperation(5, "X");
     // 用户B同时在第5位插入'Y'
-    const opB = new InsertOperation(5, 'Y');
+    const opB = new InsertOperation(5, "Y");
 
     const transformedOpB = OT.transform(opB, opA);
     doc.apply(opA);
     doc.apply(transformedOpB);
 
     // 最终结果应该包含两个插入，顺序确定
-    expect(doc.getContent()).toBe('initiXalY content');
+    expect(doc.getContent()).toBe("initiXalY content");
   });
 
-  it('应维护完整的版本历史', async () => {
+  it("应维护完整的版本历史", async () => {
     const versions = await document.getVersions();
     expect(versions).toHaveLength(10); // 假设已编辑10次
     versions.forEach((v, i) => {
       if (i > 0) {
-        expect(v.timestamp).toBeGreaterThanOrEqual(versions[i-1].timestamp);
+        expect(v.timestamp).toBeGreaterThanOrEqual(versions[i - 1].timestamp);
       }
     });
   });
@@ -402,7 +403,7 @@ describe('实时协作冲突解决', () => {
 ```typescript
 // ✅ 同步引擎验收标准
 interface SyncEngineConfig {
-  conflictPolicy: 'manual' | 'newer-wins' | 'both-keep';
+  conflictPolicy: "manual" | "newer-wins" | "both-keep";
   debounceTime: 1000; // 防抖1s
   batchSize: 50; // 每批同步文件数
   retryPolicy: {
@@ -411,31 +412,31 @@ interface SyncEngineConfig {
     initialDelay: 1000;
   };
   deltaSync: true; // 增量同步
-  checksumAlgorithm: 'sha256';
+  checksumAlgorithm: "sha256";
 }
 
 // 验收测试
-describe('双向文件同步', () => {
-  it('应正确检测文件变更', async () => {
+describe("双向文件同步", () => {
+  it("应正确检测文件变更", async () => {
     // 本地创建文件
-    await fs.writeFile('/local/test.txt', 'hello');
+    await fs.writeFile("/local/test.txt", "hello");
     await syncEngine.sync();
 
-    const remoteFile = await cloudStorage.getFile('/remote/test.txt');
-    expect(remoteFile.content).toBe('hello');
+    const remoteFile = await cloudStorage.getFile("/remote/test.txt");
+    expect(remoteFile.content).toBe("hello");
   });
 
-  it('应智能处理同步冲突', async () => {
+  it("应智能处理同步冲突", async () => {
     // 本地和远程同时修改同一文件
-    await fs.writeFile('/local/conflict.txt', 'local changes');
-    await cloudStorage.updateFile('/remote/conflict.txt', 'remote changes');
+    await fs.writeFile("/local/conflict.txt", "local changes");
+    await cloudStorage.updateFile("/remote/conflict.txt", "remote changes");
 
     const conflicts = await syncEngine.sync();
     expect(conflicts).toHaveLength(1);
     expect(conflicts[0].resolution).toBeDefined(); // 冲突已被标记或自动解决
   });
 
-  it('应在网络不稳定时可靠同步', async () => {
+  it("应在网络不稳定时可靠同步", async () => {
     // 模拟网络波动：前两次失败，第三次成功
     mockNetwork.failTimes(2);
 
@@ -468,7 +469,7 @@ describe('双向文件同步', () => {
 // ✅ React DnD 布局组件验收
 interface LayoutConfig {
   panels: Panel[];
-  layout: 'horizontal' | 'vertical' | 'grid' | 'tabs';
+  layout: "horizontal" | "vertical" | "grid" | "tabs";
   resizable: boolean;
   collapsible: boolean;
   saveable: boolean;
@@ -476,41 +477,41 @@ interface LayoutConfig {
 }
 
 // 验收测试
-describe('布局管理系统', () => {
-  it('应支持面板拖拽调整大小', () => {
+describe("布局管理系统", () => {
+  it("应支持面板拖拽调整大小", () => {
     render(<LayoutManager config={defaultLayout} />);
 
-    const resizer = screen.getByTestId('panel-resizer');
+    const resizer = screen.getByTestId("panel-resizer");
     fireEvent.mouseDown(resizer, { clientX: 500 });
     fireEvent.mouseMove(window, { clientX: 600 });
     fireEvent.mouseUp(window);
 
-    const panelA = screen.getByTestId('panel-A');
-    expect(panelA.style.width).toBe('600px'); // 从500增加到600
+    const panelA = screen.getByTestId("panel-A");
+    expect(panelA.style.width).toBe("600px"); // 从500增加到600
   });
 
-  it('应保存和恢复布局配置', async () => {
+  it("应保存和恢复布局配置", async () => {
     const { container } = render(<LayoutManager />);
 
     // 调整布局
-    fireEvent.click(screen.getByText('Save Layout'));
+    fireEvent.click(screen.getByText("Save Layout"));
 
     // 刷新页面
     window.location.reload();
 
     // 验证布局已恢复
-    const savedLayout = localStorage.getItem('layout-config');
+    const savedLayout = localStorage.getItem("layout-config");
     expect(savedLayout).toBeTruthy();
   });
 
-  it('应支持多种布局模式切换', () => {
+  it("应支持多种布局模式切换", () => {
     render(<LayoutManager />);
 
-    fireEvent.click(screen.getByText('Grid View'));
-    expect(screen.getByTestId('layout-grid')).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Grid View"));
+    expect(screen.getByTestId("layout-grid")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText('Tab View'));
-    expect(screen.getByTestId('layout-tabs')).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Tab View"));
+    expect(screen.getByTestId("layout-tabs")).toBeInTheDocument();
   });
 });
 ```
@@ -535,41 +536,47 @@ describe('布局管理系统', () => {
 ```typescript
 // ✅ RBAC 权限模型验收
 interface RolePermission {
-  role: 'admin' | 'editor' | 'viewer' | 'guest';
+  role: "admin" | "editor" | "viewer" | "guest";
   permissions: Permission[];
 }
 
 type Permission =
-  | 'file:read' | 'file:write' | 'file:delete'
-  | 'db:query' | 'db:modify' | 'db:admin'
-  | 'ai:chat' | 'ai:config'
-  | 'doc:edit' | 'doc:share'
-  | 'sync:manage';
+  | "file:read"
+  | "file:write"
+  | "file:delete"
+  | "db:query"
+  | "db:modify"
+  | "db:admin"
+  | "ai:chat"
+  | "ai:config"
+  | "doc:edit"
+  | "doc:share"
+  | "sync:manage";
 
 // 验收测试
-describe('权限控制系统', () => {
-  it('应正确实施角色权限', async () => {
-    const viewerUser = await authService.login('viewer@test.com', 'pass');
+describe("权限控制系统", () => {
+  it("应正确实施角色权限", async () => {
+    const viewerUser = await authService.login("viewer@test.com", "pass");
 
     // Viewer 不应有写权限
-    await expect(fileSystem.delete('/important/file.txt'))
-      .rejects.toThrow('Insufficient permissions');
+    await expect(fileSystem.delete("/important/file.txt")).rejects.toThrow(
+      "Insufficient permissions",
+    );
 
     // 但应有读权限
-    const content = await fileSystem.read('/public/doc.md');
+    const content = await fileSystem.read("/public/doc.md");
     expect(content).toBeTruthy();
   });
 
-  it('应支持细粒度的资源级权限', async () => {
-    const admin = await authService.login('admin@test.com', 'pass');
+  it("应支持细粒度的资源级权限", async () => {
+    const admin = await authService.login("admin@test.com", "pass");
 
     // 设置特定文件的访问权限
-    await acl.setPermission('/secret/project.docx', ['editor1'], ['read', 'write']);
+    await acl.setPermission("/secret/project.docx", ["editor1"], ["read", "write"]);
 
     // 其他editor无法访问
-    const editor2 = await authService.login('editor2@test.com', 'pass');
-    await expect(fileSystem.read('/secret/project.docx'))
-      .rejects.toThrow('Access denied');
+    const editor2 = await authService.login("editor2@test.com", "pass");
+    await expect(fileSystem.read("/secret/project.docx")).rejects.toThrow("Access denied");
   });
 });
 ```
@@ -703,23 +710,23 @@ Feature: 系统异常恢复
 
 ### 核心性能指标 (KPI)
 
-| 指标类别       | 指标名称                | 目标值    | 测量方法              | 告警阈值 |
-| -------------- | ----------------------- | --------- | --------------------- | -------- |
-| **加载性能**   | 首次内容绘制 (FCP)      | < 1.8s    | Lighthouse             | > 2.5s   |
-|                | 最大内容绘制 (LCP)      | < 2.5s    | Lighthouse             | > 4.0s   |
-|                | 首次输入延迟 (FID)      | < 100ms   | Web Vitals             | > 300ms  |
-|                | 累积布局偏移 (CLS)      | < 0.1     | Web Vitals             | > 0.25   |
-| **API性能**    | P50 响应时间            | < 200ms   | APM / 自定义埋点       | > 500ms  |
-|                | P95 响应时间            | < 500ms   | APM / 自定义埋点       | > 1000ms |
-|                | P99 响应时间            | < 1000ms  | APM / 自定义埋点       | > 2000ms |
-|                | 错误率                   | < 0.1%    | 日志聚合               | > 1%     |
-| **资源使用**   | CPU 使用率（正常负载）  | < 50%     | 监控系统               | > 80%    |
-|                | 内存使用量              | < 512MB   | Chrome DevTools        | > 1GB    |
-|                | 网络请求数（首屏）      | < 25      | Network Panel          | > 40     |
-|                | 总包大小（gzipped）     | < 1MB     | Bundle Analyzer        | > 2MB    |
-| **渲染性能**   | JS执行时间（主线程阻塞）| < 50ms    | Performance Tab        | > 100ms  |
-|                | 重绘次数/秒             | < 60      | Chrome DevTools        | > 100    |
-|                | 长任务数量（>50ms）     | 0         | Performance Tab        | > 5      |
+| 指标类别     | 指标名称                 | 目标值   | 测量方法         | 告警阈值 |
+| ------------ | ------------------------ | -------- | ---------------- | -------- |
+| **加载性能** | 首次内容绘制 (FCP)       | < 1.8s   | Lighthouse       | > 2.5s   |
+|              | 最大内容绘制 (LCP)       | < 2.5s   | Lighthouse       | > 4.0s   |
+|              | 首次输入延迟 (FID)       | < 100ms  | Web Vitals       | > 300ms  |
+|              | 累积布局偏移 (CLS)       | < 0.1    | Web Vitals       | > 0.25   |
+| **API性能**  | P50 响应时间             | < 200ms  | APM / 自定义埋点 | > 500ms  |
+|              | P95 响应时间             | < 500ms  | APM / 自定义埋点 | > 1000ms |
+|              | P99 响应时间             | < 1000ms | APM / 自定义埋点 | > 2000ms |
+|              | 错误率                   | < 0.1%   | 日志聚合         | > 1%     |
+| **资源使用** | CPU 使用率（正常负载）   | < 50%    | 监控系统         | > 80%    |
+|              | 内存使用量               | < 512MB  | Chrome DevTools  | > 1GB    |
+|              | 网络请求数（首屏）       | < 25     | Network Panel    | > 40     |
+|              | 总包大小（gzipped）      | < 1MB    | Bundle Analyzer  | > 2MB    |
+| **渲染性能** | JS执行时间（主线程阻塞） | < 50ms   | Performance Tab  | > 100ms  |
+|              | 重绘次数/秒              | < 60     | Chrome DevTools  | > 100    |
+|              | 长任务数量（>50ms）      | 0        | Performance Tab  | > 5      |
 
 ### 性能测试方案
 
@@ -730,24 +737,26 @@ Feature: 系统异常恢复
 module.exports = {
   ci: {
     collect: {
-      url: ['http://localhost:3000/',
-            'http://localhost:3000/dashboard',
-            'http://localhost:3000/projects'],
+      url: [
+        "http://localhost:3000/",
+        "http://localhost:3000/dashboard",
+        "http://localhost:3000/projects",
+      ],
       numberOfRuns: 3,
     },
     assert: {
       assertions: {
-        'categories:performance': ['error', { minScore: 90 }],
-        'categories:accessibility': ['error', { minScore: 95 }],
-        'categories:best-practices': ['error', { minScore: 95 }],
-        'categories:seo': ['error', { minScore: 90 }],
-        'first-contentful-paint': ['error', { maxNumericValue: 1800 }],
-        'largest-contentful-paint': ['error', { maxNumericValue: 2500 }],
-        'cumulative-layout-shift': ['error', { maxNumericValue: 0.1 }],
+        "categories:performance": ["error", { minScore: 90 }],
+        "categories:accessibility": ["error", { minScore: 95 }],
+        "categories:best-practices": ["error", { minScore: 95 }],
+        "categories:seo": ["error", { minScore: 90 }],
+        "first-contentful-paint": ["error", { maxNumericValue: 1800 }],
+        "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
+        "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }],
       },
     },
     upload: {
-      target: 'temporary-public-storage',
+      target: "temporary-public-storage",
     },
   },
 };
@@ -798,9 +807,9 @@ async function detectMemoryLeaks() {
 
   // 2. 执行一系列操作（如频繁切换页面）
   for (let i = 0; i < 100; i++) {
-    await navigateTo('/projects');
-    await navigateTo('/dashboard');
-    await navigateTo('/settings');
+    await navigateTo("/projects");
+    await navigateTo("/dashboard");
+    await navigateTo("/settings");
   }
 
   // 3. 强制垃圾回收（Chrome DevTools Protocol）
@@ -813,11 +822,13 @@ async function detectMemoryLeaks() {
   const memoryGrowth = snapshot2 - snapshot1;
   const growthPercentage = (memoryGrowth / snapshot1) * 100;
 
-  console.log(`Memory growth: ${(memoryGrowth / 1024 / 1024).toFixed(2)}MB (${growthPercentage.toFixed(2)}%)`);
+  console.log(
+    `Memory growth: ${(memoryGrowth / 1024 / 1024).toFixed(2)}MB (${growthPercentage.toFixed(2)}%)`,
+  );
 
   // 如果增长超过10%，可能存在内存泄漏
   if (growthPercentage > 10) {
-    console.warn('⚠️ Potential memory leak detected!');
+    console.warn("⚠️ Potential memory leak detected!");
   }
 }
 ```
@@ -828,19 +839,19 @@ async function detectMemoryLeaks() {
 
 ### 总体验收标准
 
-| 标准编号 | 验收项                        | 目标值       | 优先级 | 是否通过 | 实际值   |
-| -------- | ----------------------------- | ------------ | ------ | -------- | -------- |
-| FUNC-01  | 核心功能完整率                | 100%         | P0     | □        | XX%      |
-| FUNC-02  | 业务规则符合率                | 100%         | P0     | □        | XX%      |
-| FUNC-03  | 用户故事通过率                | ≥ 95%        | P0     | □        | XX%      |
-| PERF-01  | FCP (首次内容绘制)            | < 1.8s       | P0     | □        | X.Xs     |
-| PERF-02  | LCP (最大内容绘制)            | < 2.5s       | P0     | □        | X.Xs     |
-| PERF-03  | API P95响应时间               | < 500ms      | P0     | □        | XXXms    |
-| PERF-04  | 内存使用量                    | < 512MB      | P1     | □        | XXXMB    |
-| UX-01    | 任务完成率                    | ≥ 95%        | P1     | □        | XX%      |
-| UX-02    | 用户满意度评分                | ≥ 4.0/5.0    | P2     | □        | X.X/5.0  |
-| SEC-01   | 安全漏洞数（高危）            | 0            | P0     | □        | X        |
-| COMPAT-01| 主流浏览器兼容性              | 100%         | P1     | □        | XX%      |
+| 标准编号  | 验收项             | 目标值    | 优先级 | 是否通过 | 实际值  |
+| --------- | ------------------ | --------- | ------ | -------- | ------- |
+| FUNC-01   | 核心功能完整率     | 100%      | P0     | □        | XX%     |
+| FUNC-02   | 业务规则符合率     | 100%      | P0     | □        | XX%     |
+| FUNC-03   | 用户故事通过率     | ≥ 95%     | P0     | □        | XX%     |
+| PERF-01   | FCP (首次内容绘制) | < 1.8s    | P0     | □        | X.Xs    |
+| PERF-02   | LCP (最大内容绘制) | < 2.5s    | P0     | □        | X.Xs    |
+| PERF-03   | API P95响应时间    | < 500ms   | P0     | □        | XXXms   |
+| PERF-04   | 内存使用量         | < 512MB   | P1     | □        | XXXMB   |
+| UX-01     | 任务完成率         | ≥ 95%     | P1     | □        | XX%     |
+| UX-02     | 用户满意度评分     | ≥ 4.0/5.0 | P2     | □        | X.X/5.0 |
+| SEC-01    | 安全漏洞数（高危） | 0         | P0     | □        | X       |
+| COMPAT-01 | 主流浏览器兼容性   | 100%      | P1     | □        | XX%     |
 
 ### 分级验收准则
 
@@ -909,30 +920,30 @@ async function detectMemoryLeaks() {
 
 ## 📋 报告概要
 
-| 属性           | 值                                      |
-| -------------- | --------------------------------------- |
-| **报告编号**   | RPT-FUNC-{YYYYMMDD}-{SEQUENCE}          |
-| **项目名称**   | {PROJECT_NAME}                          |
-| **报告日期**   | {YYYY-MM-DD HH:MM}                      |
-| **验收阶段**   | 第二阶段：功能逻辑验收标准                 |
-| **验收人**     | {REVIEWER_NAME}                         |
-| **测试环境**   | {ENVIRONMENT}                           |
-| **Git Commit** | {COMMIT_HASH}                           |
+| 属性           | 值                             |
+| -------------- | ------------------------------ |
+| **报告编号**   | RPT-FUNC-{YYYYMMDD}-{SEQUENCE} |
+| **项目名称**   | {PROJECT_NAME}                 |
+| **报告日期**   | {YYYY-MM-DD HH:MM}             |
+| **验收阶段**   | 第二阶段：功能逻辑验收标准     |
+| **验收人**     | {REVIEWER_NAME}                |
+| **测试环境**   | {ENVIRONMENT}                  |
+| **Git Commit** | {COMMIT_HASH}                  |
 
 ---
 
 ## 📊 功能完整性总评
 
-| 维度           | 得分   | 满分   | 通过率 | 状态   | 备注               |
-| -------------- | ------ | ------ | ------ | ------ | ------------------ |
-| **文件系统**   | XX/100 | 100    | XX%    | ✅/❌  |                    |
-| **数据库功能** | XX/100 | 100    | XX%    | ✅/❌  |                    |
-| **AI服务集成** | XX/100 | 100    | XX%    | ✅/❌  |                    |
-| **文档编辑**   | XX/100 | 100    | XX%    | ✅/❌  |                    |
-| **文件同步**   | XX/100 | 100    | XX%    | ✅/❌  |                    |
-| **布局管理**   | XX/100 | 100    | XX%    | ✅/❌  |                    |
-| **其他功能**   | XX/100 | 100    | XX%    | ✅/❌  |                    |
-| **综合得分**   | XX/100 | 100    | XX%    | ✅/❌  |                    |
+| 维度           | 得分   | 满分 | 通过率 | 状态  | 备注 |
+| -------------- | ------ | ---- | ------ | ----- | ---- |
+| **文件系统**   | XX/100 | 100  | XX%    | ✅/❌ |      |
+| **数据库功能** | XX/100 | 100  | XX%    | ✅/❌ |      |
+| **AI服务集成** | XX/100 | 100  | XX%    | ✅/❌ |      |
+| **文档编辑**   | XX/100 | 100  | XX%    | ✅/❌ |      |
+| **文件同步**   | XX/100 | 100  | XX%    | ✅/❌ |      |
+| **布局管理**   | XX/100 | 100  | XX%    | ✅/❌ |      |
+| **其他功能**   | XX/100 | 100  | XX%    | ✅/❌ |      |
+| **综合得分**   | XX/100 | 100  | XX%    | ✅/❌ |      |
 
 ### 评级标准
 
@@ -949,19 +960,19 @@ async function detectMemoryLeaks() {
 
 #### 功能点清单
 
-| 功能点         | 优先级 | 实现状态 | 测试状态 | Bug数 | 备注               |
-| -------------- | ------ | -------- | -------- | ----- | ------------------ |
-| 目录浏览       | P0     | ✅       | ✅       | 0     |                    |
-| 文件预览       | P0     | ✅       | ✅       | 0     | 支持12种格式      |
-| 分页加载       | P1     | ✅       | ✅       | 0     | 10000+文件测试通过|
-| 搜索过滤       | P1     | ✅       | ⚠️      | 1     | 中文搜索性能待优化|
-| ...            | ...    | ...      | ...      | ...   | ...                |
+| 功能点   | 优先级 | 实现状态 | 测试状态 | Bug数 | 备注               |
+| -------- | ------ | -------- | -------- | ----- | ------------------ |
+| 目录浏览 | P0     | ✅       | ✅       | 0     |                    |
+| 文件预览 | P0     | ✅       | ✅       | 0     | 支持12种格式       |
+| 分页加载 | P1     | ✅       | ✅       | 0     | 10000+文件测试通过 |
+| 搜索过滤 | P1     | ✅       | ⚠️       | 1     | 中文搜索性能待优化 |
+| ...      | ...    | ...      | ...      | ...   | ...                |
 
 #### 未通过测试用例
 
-| 用例ID | 用例描述               | 预期结果 | 实际结果 | 严重程度 | 状态   |
-| ------ | ---------------------- | -------- | -------- | -------- | ------ |
-| TC-001 | 搜索含特殊字符的文件名 | 返回匹配结果 | 搜索失败 | Medium   | 🔧修复中|
+| 用例ID | 用例描述               | 预期结果     | 实际结果 | 严重程度 | 状态     |
+| ------ | ---------------------- | ------------ | -------- | -------- | -------- |
+| TC-001 | 搜索含特殊字符的文件名 | 返回匹配结果 | 搜索失败 | Medium   | 🔧修复中 |
 
 ---
 
@@ -969,19 +980,19 @@ async function detectMemoryLeaks() {
 
 #### 加载性能
 
-| 页面路径       | FCP    | LCP    | FID    | CLS    | TTI    | SI     | 状态   |
-| -------------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| / (首页)       | 1.2s   | 1.8s   | 45ms   | 0.05   | 2.1s   | 1.5s   | ✅     |
-| /dashboard     | 1.5s   | 2.2s   | 52ms   | 0.08   | 2.5s   | 1.8s   | ✅     |
-| /projects      | 1.8s   | 2.6s   | 68ms   | 0.12   | 3.0s   | 2.2s   | ⚠️    |
+| 页面路径   | FCP  | LCP  | FID  | CLS  | TTI  | SI   | 状态 |
+| ---------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| / (首页)   | 1.2s | 1.8s | 45ms | 0.05 | 2.1s | 1.5s | ✅   |
+| /dashboard | 1.5s | 2.2s | 52ms | 0.08 | 2.5s | 1.8s | ✅   |
+| /projects  | 1.8s | 2.6s | 68ms | 0.12 | 3.0s | 2.2s | ⚠️   |
 
 #### API 性能
 
-| API端点                    | P50    | P95    | P99    | 错误率 | QPS    | 状态   |
-| -------------------------- | ------ | ------ | ------ | ------ | ------ | ------ |
-| GET /api/files             | 45ms   | 120ms  | 250ms  | 0.02%  | 1500   | ✅     |
-| POST /api/files/upload     | 150ms  | 450ms  | 800ms  | 0.05%  | 200    | ✅     |
-| POST /ai/chat              | 800ms  | 1800ms | 3500ms | 0.1%   | 100    | ⚠️    |
+| API端点                | P50   | P95    | P99    | 错误率 | QPS  | 状态 |
+| ---------------------- | ----- | ------ | ------ | ------ | ---- | ---- |
+| GET /api/files         | 45ms  | 120ms  | 250ms  | 0.02%  | 1500 | ✅   |
+| POST /api/files/upload | 150ms | 450ms  | 800ms  | 0.05%  | 200  | ✅   |
+| POST /ai/chat          | 800ms | 1800ms | 3500ms | 0.1%   | 100  | ⚠️   |
 
 ---
 
@@ -989,19 +1000,19 @@ async function detectMemoryLeaks() {
 
 #### 关键用户故事通过情况
 
-| Story ID | 用户故事描述                     | 步骤数 | 通过数 | 失败数 | 状态   |
-| -------- | -------------------------------- | ------ | ------ | ------ | ------ |
-| US-001   | 新用户注册并完成首次项目创建       | 8      | 8      | 0      | ✅     |
-| US-002   | 团队协作完成文档编辑               | 12     | 11     | 1      | ⚠️    |
-| US-003   | 使用AI助手生成代码并调试           | 10     | 10     | 0      | ✅     |
-| US-004   | 离线编辑并在联网后同步             | 7      | 7      | 0      | ✅     |
-| US-005   | 管理员配置系统权限                 | 15     | 14     | 1      | ⚠️    |
+| Story ID | 用户故事描述                 | 步骤数 | 通过数 | 失败数 | 状态 |
+| -------- | ---------------------------- | ------ | ------ | ------ | ---- |
+| US-001   | 新用户注册并完成首次项目创建 | 8      | 8      | 0      | ✅   |
+| US-002   | 团队协作完成文档编辑         | 12     | 11     | 1      | ⚠️   |
+| US-003   | 使用AI助手生成代码并调试     | 10     | 10     | 0      | ✅   |
+| US-004   | 离线编辑并在联网后同步       | 7      | 7      | 0      | ✅   |
+| US-005   | 管理员配置系统权限           | 15     | 14     | 1      | ⚠️   |
 
 #### 失败用例详情
 
-| 用例ID | 所属Story | 失败步骤 | 错误信息 | 根因分析 | 修复方案 | 负责人 | 截止日期 |
-| ------ | --------- | -------- | -------- | -------- | -------- | ------ | -------- |
-| TC-045 | US-002    | Step 9   | 冲突未解决 | OT算法边界case | 增加边界测试 | 张三   | 2026-11-01|
+| 用例ID | 所属Story | 失败步骤 | 错误信息   | 根因分析       | 修复方案     | 负责人 | 截止日期   |
+| ------ | --------- | -------- | ---------- | -------------- | ------------ | ------ | ---------- |
+| TC-045 | US-002    | Step 9   | 冲突未解决 | OT算法边界case | 增加边界测试 | 张三   | 2026-11-01 |
 
 ---
 
@@ -1009,19 +1020,19 @@ async function detectMemoryLeaks() {
 
 #### 浏览器兼容性
 
-| 浏览器   | 版本范围         | 通过用例 | 失败用例 | 兼容率 | 主要问题           |
-| -------- | ---------------- | -------- | -------- | ------ | ------------------ |
-| Chrome   | 120+             | 156      | 2        | 98.7%  | CSS Grid旧版兼容   |
-| Firefox  | 115+             | 154      | 4        | 97.4%  | 渐变语法差异       |
-| Safari   | 17+              | 152      | 6        | 96.2%  | Flexbox间距问题    |
-| Edge     | 120+             | 155      | 3        | 98.1%  | 与Chrome基本一致   |
+| 浏览器  | 版本范围 | 通过用例 | 失败用例 | 兼容率 | 主要问题         |
+| ------- | -------- | -------- | -------- | ------ | ---------------- |
+| Chrome  | 120+     | 156      | 2        | 98.7%  | CSS Grid旧版兼容 |
+| Firefox | 115+     | 154      | 4        | 97.4%  | 渐变语法差异     |
+| Safari  | 17+      | 152      | 6        | 96.2%  | Flexbox间距问题  |
+| Edge    | 120+     | 155      | 3        | 98.1%  | 与Chrome基本一致 |
 
 #### 平台兼容性
 
-| 平台       | 通过测试 | 主要问题 | 状态   |
-| ---------- | -------- | -------- | ------ |
-| Windows 11 | ✅       | 无       | Pass   |
-| macOS 14   | ✅       | 无       | Pass   |
+| 平台       | 通过测试 | 主要问题         | 状态 |
+| ---------- | -------- | ---------------- | ---- |
+| Windows 11 | ✅       | 无               | Pass |
+| macOS 14   | ✅       | 无               | Pass |
 | Ubuntu 24  | ✅       | 字体渲染微小差异 | Pass |
 
 ---
@@ -1044,18 +1055,18 @@ async function detectMemoryLeaks() {
 
 ### 发布风险评估
 
-| 风险类别       | 风险等级 | 影响范围 | 缓解措施 | 负责人 |
-| -------------- | -------- | -------- | -------- | ------ |
-| 性能风险       | 低       | AI响应   | 已增加缓存 | 李四   |
-| 兼容性风险     | 中       | Safari   | Polyfill补丁 | 王五   |
-| 数据安全风险   | 低       | 全局     | 加密传输 | 赵六   |
+| 风险类别     | 风险等级 | 影响范围 | 缓解措施     | 负责人 |
+| ------------ | -------- | -------- | ------------ | ------ |
+| 性能风险     | 低       | AI响应   | 已增加缓存   | 李四   |
+| 兼容性风险   | 中       | Safari   | Polyfill补丁 | 王五   |
+| 数据安全风险 | 低       | 全局     | 加密传输     | 赵六   |
 
 ### 遗留问题清单
 
-| 问题ID | 问题描述                     | 严重程度 | 优先级 | 影响用户 | 修复计划     | 负责人 |
-| ------ | ---------------------------- | -------- | ------ | -------- | ------------ | ------ |
-| BUG-001 | Safari下Flexbox间距异常     | Medium   | P1     | <5%      | v1.0.1修复   | 王五   |
-| BUG-002 | 大文件上传进度显示不准确     | Low      | P2     | <1%      | v1.1.0优化   | 张三   |
+| 问题ID  | 问题描述                 | 严重程度 | 优先级 | 影响用户 | 修复计划   | 负责人 |
+| ------- | ------------------------ | -------- | ------ | -------- | ---------- | ------ |
+| BUG-001 | Safari下Flexbox间距异常  | Medium   | P1     | <5%      | v1.0.1修复 | 王五   |
+| BUG-002 | 大文件上传进度显示不准确 | Low      | P2     | <1%      | v1.1.0优化 | 张三   |
 
 ### 改进建议
 
@@ -1078,12 +1089,12 @@ async function detectMemoryLeaks() {
 
 ## 📝 签字确认
 
-| 角色           | 姓名   | 日期       | 意见   |
-| -------------- | ------ | ---------- | ------ |
-| 产品负责人     |        | YYYY-MM-DD |        |
-| 技术负责人     |        | YYYY-MM-DD |        |
-| 测试负责人     |        | YYYY-MM-DD |        |
-| QA经理         |        | YYYY-MM-DD |        |
+| 角色       | 姓名 | 日期       | 意见 |
+| ---------- | ---- | ---------- | ---- |
+| 产品负责人 |      | YYYY-MM-DD |      |
+| 技术负责人 |      | YYYY-MM-DD |      |
+| 测试负责人 |      | YYYY-MM-DD |      |
+| QA经理     |      | YYYY-MM-DD |      |
 
 ---
 
@@ -1187,11 +1198,11 @@ dashboards:
 
 ### A. 测试环境要求
 
-| 环境       | 用途           | 配置要求                           | 数据来源   |
-| ---------- | -------------- | ---------------------------------- | ---------- |
-| Development | 日常开发测试   | 本地机器，最小配置                 | 测试数据   |
-| Staging     | 预发布验证     | 类生产环境，1/4资源               | 脱敏生产数据|
-| Production  | 生产监控       | 全量资源配置                       | 真实用户数据|
+| 环境        | 用途         | 配置要求            | 数据来源     |
+| ----------- | ------------ | ------------------- | ------------ |
+| Development | 日常开发测试 | 本地机器，最小配置  | 测试数据     |
+| Staging     | 预发布验证   | 类生产环境，1/4资源 | 脱敏生产数据 |
+| Production  | 生产监控     | 全量资源配置        | 真实用户数据 |
 
 ### B. 相关文档索引
 
@@ -1203,8 +1214,8 @@ dashboards:
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                               | 作者      |
+| ------ | ---------- | -------------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 复用核心理念块 · 品牌统一为 YYC³ · 排版语法规范化 · 时间基准 2026-11-01 | YYC³ Team |
 
 ---

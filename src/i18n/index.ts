@@ -66,8 +66,7 @@ const en: TranslationMap = {
   app: {
     title: "YYC³ Website Builder",
     tagline: "Words Initiate Quadrants, Language Serves as Core for Future",
-    taglineAlt:
-      "All things converge in cloud pivot; Deep stacks ignite a new era of intelligence",
+    taglineAlt: "All things converge in cloud pivot; Deep stacks ignite a new era of intelligence",
     description:
       "Build, customize, and manage websites with full control over design and functionality.",
   },

@@ -35,34 +35,34 @@ React 18.3 + TypeScript 5.7 + Vite 6.4（Figma Make 包装配置）+ Tailwind CS
 
 ## 4. 问题清单
 
-| 级别 | 位置 | 问题 | 影响 | 状态 |
-| ---- | ---- | ---- | ---- | ---- |
-| 高 | `.figma/backup/package.json` | 位于 pnpm workspace 子目录，Dependabot 报 `misconfigured_tooling` | 远程 Dependabot Updates 全部失败 | ✅ 已修复（移出版本控制 + dependabot.yml） |
-| 高 | 无 `.github/workflows` | 无任何构建/类型检查流水线 | 无持续验证 | ✅ 已修复（新增 ci.yml） |
-| 高 | `package.json` | 包名 `@figma/my-make-file` 违反命名规范 | 命名不统一 | ✅ 已修复（`yyc3-website-builder`） |
-| 高 | `.npmrc` | `@yyc3` scope 被劫持到 Figma 私有源 | `npm i @yyc3/i18n-core` 401 | ✅ 已修复（尾部覆盖为公共 npm） |
-| 中 | 根目录 | 无 README / 社区健康文件 / 顶图 | 开源健康度低 | ✅ 已补全 |
-| 中 | `index.html` / `site.json` | 无 favicon、语言默认 en、标题英文 | 核心项不达标 | ✅ 已修复（yyc3-icons favicon、zh-CN 默认、双语标题） |
-| 低 | `pnpm-lock.yaml` | `@types/react-dom 19.3.0` 与 `@types/react 19.2.6` peer 不匹配；recharts@2.15.2 / tar@7.5.1 弃用警告 | 安装告警 | ⏳ 建议后续升级（见建议文档） |
-| 低 | `src/app/App.tsx` | 单文件约 1400 行、UI 文案未全量接入 `t()` | 可维护性 / i18n 覆盖度 | ⏳ 建议后续重构 |
+| 级别 | 位置                         | 问题                                                                                                 | 影响                             | 状态                                                  |
+| ---- | ---------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------------- |
+| 高   | `.figma/backup/package.json` | 位于 pnpm workspace 子目录，Dependabot 报 `misconfigured_tooling`                                    | 远程 Dependabot Updates 全部失败 | ✅ 已修复（移出版本控制 + dependabot.yml）            |
+| 高   | 无 `.github/workflows`       | 无任何构建/类型检查流水线                                                                            | 无持续验证                       | ✅ 已修复（新增 ci.yml）                              |
+| 高   | `package.json`               | 包名 `@figma/my-make-file` 违反命名规范                                                              | 命名不统一                       | ✅ 已修复（`yyc3-website-builder`）                   |
+| 高   | `.npmrc`                     | `@yyc3` scope 被劫持到 Figma 私有源                                                                  | `npm i @yyc3/i18n-core` 401      | ✅ 已修复（尾部覆盖为公共 npm）                       |
+| 中   | 根目录                       | 无 README / 社区健康文件 / 顶图                                                                      | 开源健康度低                     | ✅ 已补全                                             |
+| 中   | `index.html` / `site.json`   | 无 favicon、语言默认 en、标题英文                                                                    | 核心项不达标                     | ✅ 已修复（yyc3-icons favicon、zh-CN 默认、双语标题） |
+| 低   | `pnpm-lock.yaml`             | `@types/react-dom 19.3.0` 与 `@types/react 19.2.6` peer 不匹配；recharts@2.15.2 / tar@7.5.1 弃用警告 | 安装告警                         | ⏳ 建议后续升级（见建议文档）                         |
+| 低   | `src/app/App.tsx`            | 单文件约 1400 行、UI 文案未全量接入 `t()`                                                            | 可维护性 / i18n 覆盖度           | ⏳ 建议后续重构                                       |
 
 ## 5. 修复记录
 
-| 文件 | 变更 | 原因 |
-| ---- | ---- | ---- |
-| `.gitignore` | 追加 `/.figma/backup/`（配合 `git rm --cached`） | Dependabot 不支持 workspace 子目录更新 |
-| `.github/dependabot.yml` | 新增：仅根目录 npm 周更、minor/patch 分组、vite 主版本锁定 | 修复 CI 失败并规范依赖更新 |
-| `.github/workflows/ci.yml` | 新增：install --frozen-lockfile → tsc --noEmit → build | 提供持续验证与 CI 徽章数据源 |
-| `package.json` / `pnpm-lock.yaml` | 包名改为 `yyc3-website-builder`；新增 `@yyc3/i18n-core@^3.6.1` | 命名规范 + i18n 核心项 |
-| `.npmrc` | 尾部追加 `@yyc3:registry=https://registry.npmjs.org/` | 自研包走公共源 |
-| `.figma/make/site.json` | 标题双语化、description 双语、`language: zh-CN` | 核心项：默认中文 |
-| `index.html` | 接入 `public/yyc3-icons/web` favicon 16–256 + apple-touch 180 | 核心项：全链路 yyc3-icons |
-| `src/i18n/index.ts`（新增） | I18nEngine 实例、zh-CN/en 词典、`t()`、`useLocale()` | 核心项：双语设计语言 |
-| `src/main.tsx` | 导入 `./i18n` 初始化 | 接线 |
-| `README.md`（新增） | 顶图 yyc3-family.png 原尺寸、13 徽章、Mermaid 架构图 ×2、文档导航、中英双语 | 阶段 5 |
-| `LICENSE` / `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` / `SECURITY.md`（新增） | MIT / 贡献指南 / 行为准则 v2.1 / 安全政策 | 社区健康文件 |
-| `docs/YYC3-WebsiteBuilder-开发文档/`（新增 4 件） | 索引、架构说明、快速开始-构建测试、发布运维-FAQ | 开发者文档补全 |
-| `docs/logs/`、`docs/YYC3-项目闭环-验收系统/reports/` | 本报告、建议文档、会话日志 | 全程留痕 |
+| 文件                                                                         | 变更                                                                        | 原因                                   |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------- |
+| `.gitignore`                                                                 | 追加 `/.figma/backup/`（配合 `git rm --cached`）                            | Dependabot 不支持 workspace 子目录更新 |
+| `.github/dependabot.yml`                                                     | 新增：仅根目录 npm 周更、minor/patch 分组、vite 主版本锁定                  | 修复 CI 失败并规范依赖更新             |
+| `.github/workflows/ci.yml`                                                   | 新增：install --frozen-lockfile → tsc --noEmit → build                      | 提供持续验证与 CI 徽章数据源           |
+| `package.json` / `pnpm-lock.yaml`                                            | 包名改为 `yyc3-website-builder`；新增 `@yyc3/i18n-core@^3.6.1`              | 命名规范 + i18n 核心项                 |
+| `.npmrc`                                                                     | 尾部追加 `@yyc3:registry=https://registry.npmjs.org/`                       | 自研包走公共源                         |
+| `.figma/make/site.json`                                                      | 标题双语化、description 双语、`language: zh-CN`                             | 核心项：默认中文                       |
+| `index.html`                                                                 | 接入 `public/yyc3-icons/web` favicon 16–256 + apple-touch 180               | 核心项：全链路 yyc3-icons              |
+| `src/i18n/index.ts`（新增）                                                  | I18nEngine 实例、zh-CN/en 词典、`t()`、`useLocale()`                        | 核心项：双语设计语言                   |
+| `src/main.tsx`                                                               | 导入 `./i18n` 初始化                                                        | 接线                                   |
+| `README.md`（新增）                                                          | 顶图 yyc3-family.png 原尺寸、13 徽章、Mermaid 架构图 ×2、文档导航、中英双语 | 阶段 5                                 |
+| `LICENSE` / `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` / `SECURITY.md`（新增） | MIT / 贡献指南 / 行为准则 v2.1 / 安全政策                                   | 社区健康文件                           |
+| `docs/YYC3-WebsiteBuilder-开发文档/`（新增 4 件）                            | 索引、架构说明、快速开始-构建测试、发布运维-FAQ                             | 开发者文档补全                         |
+| `docs/logs/`、`docs/YYC3-项目闭环-验收系统/reports/`                         | 本报告、建议文档、会话日志                                                  | 全程留痕                               |
 
 ## 6. 测试与构建结果
 

@@ -37,26 +37,26 @@ complexity: basic
 
 统一符号集，所有标头标尾均从此处取值：
 
-| 元素 | 取值 |
-| ---- | ---- |
-| **主品牌** | `YYC³`（YanYuCloudCube™，已完成商标注册） |
-| **中文标语 1** | `言启象限 \| 语枢未来`（表格内须转义竖线） |
-| **英文标语 1** | `Words Initiate Quadrants, Language Serves as Core for Future` |
-| **中文标语 2** | `万象归元于云枢 \| 深栈智启新纪元` |
-| **英文标语 2** | `All things converge in cloud pivot; Deep stacks ignite a new era of intelligence` |
-| **官方邮箱** | `admin@0379.email` |
-| **版权主体** | `YanYuCloudCube™（YYC³）` |
-| **团队署名** | `YYC³ Team` |
+| 元素           | 取值                                                                                      |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| **主品牌**     | `YYC³`（YanYuCloudCube™，已完成商标注册）                                                 |
+| **中文标语 1** | `言启象限 \| 语枢未来`（表格内须转义竖线）                                                |
+| **英文标语 1** | `Words Initiate Quadrants, Language Serves as Core for Future`                            |
+| **中文标语 2** | `万象归元于云枢 \| 深栈智启新纪元`                                                        |
+| **英文标语 2** | `All things converge in cloud pivot; Deep stacks ignite a new era of intelligence`        |
+| **官方邮箱**   | `admin@0379.email`                                                                        |
+| **版权主体**   | `YanYuCloudCube™（YYC³）`                                                                 |
+| **团队署名**   | `YYC³ Team`                                                                               |
 | **可替换变量** | `{YEAR}`、`{PROJECT}`、`{FILE_NAME}`、`{DOC_TITLE}`、`{VERSION}`、`{AUTHOR}`、`{LICENSE}` |
 
 ### 1.1 品牌写法规则（强制）
 
-| 场景 | 写法 | 示例 |
-| ---- | ---- | ---- |
-| 正文、标题、示例名称 | `YYC³` | `YYC³ 部署运维与 CI/CD 指南` |
-| 首次出现（标头标语行、版权行） | `YYC³（YanYuCloudCube™ 注册商标）` | 见 §二 标准标头 |
-| 文件名、目录名、包名、代码标识 | `YYC3`（ASCII） | `YYC3-开发者-部署运维.md`、`@yyc3/shell` |
-| 作者与版权 | `YYC³ Team` / `© 2026 YanYuCloudCube™（YYC³）` | front matter `author`、标尾 |
+| 场景                           | 写法                                           | 示例                                     |
+| ------------------------------ | ---------------------------------------------- | ---------------------------------------- |
+| 正文、标题、示例名称           | `YYC³`                                         | `YYC³ 部署运维与 CI/CD 指南`             |
+| 首次出现（标头标语行、版权行） | `YYC³（YanYuCloudCube™ 注册商标）`             | 见 §二 标准标头                          |
+| 文件名、目录名、包名、代码标识 | `YYC3`（ASCII）                                | `YYC3-开发者-部署运维.md`、`@yyc3/shell` |
+| 作者与版权                     | `YYC³ Team` / `© 2026 YanYuCloudCube™（YYC³）` | front matter `author`、标尾              |
 
 - 示例名称一律使用 `YYC³`，禁止使用带序号或后缀的品牌变体（如 `YanYuCloudCube 02`）
 - 路径中禁止使用上标字符：不得创建名为 `YYC³-xxx.md` 的真实文件
@@ -69,19 +69,19 @@ complexity: basic
 
 ```markdown
 ---
-file: {FILE_NAME}
-title: {DOC_TITLE}
-description: {DOC_DESCRIPTION}
+file: { FILE_NAME }
+title: { DOC_TITLE }
+description: { DOC_DESCRIPTION }
 author: YYC³ Team <admin@0379.email>
-version: {VERSION}
-created: {CREATE_DATE}
-updated: {UPDATE_DATE}
-status: {STATUS}
+version: { VERSION }
+created: { CREATE_DATE }
+updated: { UPDATE_DATE }
+status: { STATUS }
 tags: [标签1, 标签2, 标签3]
-category: {CATEGORY}
+category: { CATEGORY }
 language: zh-CN
-audience: {AUDIENCE}
-complexity: {COMPLEXITY}
+audience: { AUDIENCE }
+complexity: { COMPLEXITY }
 ---
 
 # {DOC_TITLE}
@@ -258,8 +258,8 @@ complexity: {COMPLEXITY}
 ```markdown
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本      | 日期          | 变更内容         | 作者      |
+| --------- | ------------- | ---------------- | --------- |
 | {VERSION} | {UPDATE_DATE} | {CHANGE_SUMMARY} | YYC³ Team |
 
 ---
@@ -285,14 +285,14 @@ complexity: {COMPLEXITY}
 
 ## 五、场景选用矩阵
 
-| 应用场景 | 推荐组合 | 说明 |
-| -------- | -------- | ---- |
-| 内部微服务 / 工具脚本 | 极简标头 + 极简标尾 | 单行品牌 + `End of File` |
-| 日常业务代码 | 标准标头 + 标准标尾 | 分隔线 + 联系方式 |
-| 核心基础库 / SDK | 完整标头 + 标准标尾 | 含模块描述、作者、许可证 |
-| 开源项目 / 对外发布 | 完整标头 + 完整标尾 | 强调品牌、链接与版权 |
-| API / 架构文档 | Markdown 标头 + 完整标尾 | front matter + 居中页脚 |
-| 团队标准规范文档 | Markdown 标头（§二）+ 完整标尾（§4.3） | 本文档目录全部文档强制执行 |
+| 应用场景              | 推荐组合                               | 说明                       |
+| --------------------- | -------------------------------------- | -------------------------- |
+| 内部微服务 / 工具脚本 | 极简标头 + 极简标尾                    | 单行品牌 + `End of File`   |
+| 日常业务代码          | 标准标头 + 标准标尾                    | 分隔线 + 联系方式          |
+| 核心基础库 / SDK      | 完整标头 + 标准标尾                    | 含模块描述、作者、许可证   |
+| 开源项目 / 对外发布   | 完整标头 + 完整标尾                    | 强调品牌、链接与版权       |
+| API / 架构文档        | Markdown 标头 + 完整标尾               | front matter + 居中页脚    |
+| 团队标准规范文档      | Markdown 标头（§二）+ 完整标尾（§4.3） | 本文档目录全部文档强制执行 |
 
 ---
 
@@ -316,8 +316,8 @@ grep -c '<p align="center">' docs/**/*.md
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                                                            | 作者      |
+| ------ | ---------- | ------------------------------------------------------------------------------------------------------------------- | --------- |
 | v1.1.0 | 2026-11-01 | 品牌标识统一为 YYC³（YanYuCloudCube™ 注册商标）、邮箱统一为 admin@0379.email、新增本目录唯一标头/标尾标准与校验方法 | YYC³ Team |
 
 ---

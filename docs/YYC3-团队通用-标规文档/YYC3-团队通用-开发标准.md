@@ -56,7 +56,7 @@ complexity: intermediate
 ### 行业标准对照
 
 | 标准领域 | 参考标准                              |
-| ---- | ---- |
+| -------- | ------------------------------------- |
 | 软件文档 | ISO/IEC 18019、IEEE 1063、DITA        |
 | 元数据   | Dublin Core、Schema.org、JSON-LD      |
 | 版本管理 | SemVer 2.0.0                          |
@@ -74,16 +74,16 @@ complexity: intermediate
 
 ```markdown
 ---
-file: {FILE_NAME}
-title: {DOC_TITLE}
-description: {DOC_DESCRIPTION}
+file: { FILE_NAME }
+title: { DOC_TITLE }
+description: { DOC_DESCRIPTION }
 author: YYC³ Team <admin@0379.email>
-version: {VERSION}
-created: {CREATE_DATE}
-updated: {UPDATE_DATE}
-status: {STATUS}
-tags: {TAGS}            # 形如 [guide, onboarding, develop]，须为合法 YAML 序列
-category: {CATEGORY}
+version: { VERSION }
+created: { CREATE_DATE }
+updated: { UPDATE_DATE }
+status: { STATUS }
+tags: { TAGS } # 形如 [guide, onboarding, develop]，须为合法 YAML 序列
+category: { CATEGORY }
 language: zh-CN
 ---
 
@@ -135,7 +135,7 @@ review_status: approved
 ### 1.3 必填字段定义
 
 | 字段        | 说明     | 格式要求                             | 示例                                         |
-| ---- | ---- | ---- | ---- |
+| ----------- | -------- | ------------------------------------ | -------------------------------------------- |
 | file        | 文件名称 | 相对路径或文件名，须与磁盘文件名一致 | `YYC3-团队通用-开发标准.md`                  |
 | title       | 文档标题 | 与正文 H1 标题一致                   | `YYC³ 团队统一开发标准`                      |
 | description | 文档描述 | 简洁描述文档内容和用途，不超过 50 字 | `项目总览文档，包含项目介绍、快速开始等内容` |
@@ -144,24 +144,24 @@ review_status: approved
 | created     | 创建日期 | YYYY-MM-DD                           | `2026-11-01`                                 |
 | updated     | 更新日期 | YYYY-MM-DD                           | `2026-11-01`                                 |
 | status      | 文档状态 | 见 1.5 状态值定义                    | `stable`                                     |
-| tags        | 标签     | YAML 流式序列，2-4 个，英文逗号分隔 | `[guide, onboarding, develop]`               |
+| tags        | 标签     | YAML 流式序列，2-4 个，英文逗号分隔  | `[guide, onboarding, develop]`               |
 | category    | 文档分类 | 见 1.6 分类定义                      | `technical`                                  |
 | language    | 文档语言 | zh-CN / en-US / ja-JP                | `zh-CN`                                      |
 
 ### 1.4 可选字段定义
 
-| 字段           | 说明         | 格式要求                                               | 示例                                     |
-| ---- | ---- | ---- | ---- |
-| audience       | 目标读者     | developers / managers / users / stakeholders           | `developers`                             |
-| complexity     | 复杂度       | basic / intermediate / advanced / expert               | `intermediate`                           |
-| base_url       | API 基础地址 | URL 地址                                               | `https://api.yyc3.com/v1`                |
-| authentication | 认证方式     | none / api-key / oauth2 / jwt                          | `oauth2`                                 |
-| project        | 项目名称     | 项目标识符                                             | `yyc3-ai-dev`                            |
-| phase          | 项目阶段     | planning / design / development / testing / production | `development`                            |
-| design_type    | 设计类型     | architecture / ui / ux / database                      | `architecture`                           |
-| review_status  | 审核状态     | pending / reviewed / approved / rejected               | `approved`                               |
-| related_docs   | 相关文档     | 逗号分隔的文档列表                                     | `API.md,Architecture.md`                 |
-| license        | 许可证       | 标准许可证名称                                         | `MIT`                                    |
+| 字段           | 说明         | 格式要求                                               | 示例                           |
+| -------------- | ------------ | ------------------------------------------------------ | ------------------------------ |
+| audience       | 目标读者     | developers / managers / users / stakeholders           | `developers`                   |
+| complexity     | 复杂度       | basic / intermediate / advanced / expert               | `intermediate`                 |
+| base_url       | API 基础地址 | URL 地址                                               | `https://api.yyc3.com/v1`      |
+| authentication | 认证方式     | none / api-key / oauth2 / jwt                          | `oauth2`                       |
+| project        | 项目名称     | 项目标识符                                             | `yyc3-ai-dev`                  |
+| phase          | 项目阶段     | planning / design / development / testing / production | `development`                  |
+| design_type    | 设计类型     | architecture / ui / ux / database                      | `architecture`                 |
+| review_status  | 审核状态     | pending / reviewed / approved / rejected               | `approved`                     |
+| related_docs   | 相关文档     | 逗号分隔的文档列表                                     | `API.md,Architecture.md`       |
+| license        | 许可证       | 标准许可证名称                                         | `MIT`                          |
 | copyright      | 版权声明     | 版权信息                                               | `Copyright (c) 2026 YYC³ Team` |
 
 ### 1.5 状态值定义
@@ -169,7 +169,7 @@ review_status: approved
 **文档/文件状态 (status)**
 
 | 状态值             | 说明        | 使用场景                   |
-| ---- | ---- | ---- |
+| ------------------ | ----------- | -------------------------- |
 | draft              | 草稿        | 初始编写阶段，内容不完整   |
 | dev / active       | 开发中/活跃 | 内容编写中或正在使用的文件 |
 | review             | 审核中      | 内容完成，等待审核         |
@@ -180,7 +180,7 @@ review_status: approved
 **审核状态 (review_status)**
 
 | 状态值   | 说明   | 使用场景             |
-| ---- | ---- | ---- |
+| -------- | ------ | -------------------- |
 | pending  | 待审核 | 提交审核，等待处理   |
 | reviewed | 已审核 | 审核完成，待确认     |
 | approved | 已批准 | 审核通过，正式发布   |
@@ -189,7 +189,7 @@ review_status: approved
 **项目阶段 (phase)**
 
 | 阶段值      | 说明     | 使用场景           |
-| ---- | ---- | ---- |
+| ----------- | -------- | ------------------ |
 | planning    | 规划阶段 | 项目立项和需求分析 |
 | design      | 设计阶段 | 技术方案和架构设计 |
 | development | 开发阶段 | 功能开发和实现     |
@@ -199,7 +199,7 @@ review_status: approved
 ### 1.6 文档分类体系
 
 | 分类      | 说明     | 示例文档                               |
-| ---- | ---- | ---- |
+| --------- | -------- | -------------------------------------- |
 | general   | 通用文档 | README.md, CHANGELOG.md                |
 | technical | 技术文档 | Architecture.md, Database.md           |
 | api       | API 文档 | API.md, Endpoints.md                   |
@@ -213,7 +213,7 @@ review_status: approved
 标签按 **类型 → 功能 → 模块** 顺序排列，每份文档 2-4 个标签：
 
 | 分类     | 标签示例                                    | 说明           |
-| ---- | ---- | ---- |
+| -------- | ------------------------------------------- | -------------- |
 | 文档类型 | `guide`, `reference`, `tutorial`, `report`  | 按文档类型分类 |
 | 技术领域 | `frontend`, `backend`, `devops`, `database` | 按技术领域分类 |
 | 功能模块 | `auth`, `logging`, `cache`, `i18n`, `api`   | 按功能模块分类 |
@@ -225,7 +225,7 @@ review_status: approved
 遵循语义化版本号 (SemVer 2.0.0)：`MAJOR.MINOR.PATCH`
 
 | 变更类型                | 版本号变更 | 示例                |
-| ---- | ---- | ---- |
+| ----------------------- | ---------- | ------------------- |
 | 内容修正 / Bug 修复     | PATCH +1   | `v1.0.0` → `v1.0.1` |
 | 新增内容 / 向下兼容功能 | MINOR +1   | `v1.0.0` → `v1.1.0` |
 | 结构重组 / 不兼容变更   | MAJOR +1   | `v1.0.0` → `v2.0.0` |
@@ -244,7 +244,7 @@ review_status: approved
 ## 变更历史
 
 | 版本   | 日期       | 变更内容          | 作者      |
-| ---- | ---- | ---- | ---- |
+| ------ | ---------- | ----------------- | --------- |
 | v1.2.0 | 2026-11-01 | 新增 API 认证章节 | YYC³ Team |
 | v1.1.0 | 2026-11-01 | 更新架构设计章节  | YYC³ Team |
 | v1.0.0 | 2026-11-01 | 初始版本          | YYC³ Team |
@@ -312,7 +312,7 @@ git commit -m "docs: v2.0.0 重组文档结构"
 ### 2.3 代码标头标签体系
 
 | 类别     | 标签          | 说明            |
-| ---- | ---- | ---- |
+| -------- | ------------- | --------------- |
 | **类型** | `[component]` | 组件文件        |
 |          | `[hook]`      | Hook 文件       |
 |          | `[util]`      | 工具函数        |
@@ -364,13 +364,7 @@ git commit -m "docs: v2.0.0 重组文档结构"
  * notes: 需要在 App 根组件包裹 I18nProvider
  */
 
-import {
-  useState,
-  useCallback,
-  useMemo,
-  createContext,
-  useContext,
-} from "react";
+import { useState, useCallback, useMemo, createContext, useContext } from "react";
 ```
 
 ### 2.5 CSS/SCSS 文件标头
@@ -486,16 +480,16 @@ import {
 
 ### 3.1 项目命名
 
-| 对象     | 规范                                | 示例                                |
-| ---- | ---- | ---- |
-| 项目名称 | `yyc3-` 前缀 + kebab-case           | `yyc3-ai-dev`                       |
+| 对象     | 规范                                            | 示例                                      |
+| -------- | ----------------------------------------------- | ----------------------------------------- |
+| 项目名称 | `yyc3-` 前缀 + kebab-case                       | `yyc3-ai-dev`                             |
 | 端口分配 | 开发服务器端口自 3030 起，占用 3000-3029 需报备 | `3030`（开发服务器）, `3031`（WebSocket） |
-| 包名     | `@yyc3/` 作用域 + kebab-case        | `@yyc3/shell`                        |
+| 包名     | `@yyc3/` 作用域 + kebab-case                    | `@yyc3/shell`                             |
 
 ### 3.2 文件命名
 
 | 对象      | 规范                   | 示例                                          |
-| ---- | ---- | ---- |
+| --------- | ---------------------- | --------------------------------------------- |
 | 组件文件  | PascalCase.tsx         | `DataMonitoring.tsx`, `AISuggestionPanel.tsx` |
 | Hook 文件 | camelCase.ts           | `useI18n.ts`, `useWebSocketData.ts`           |
 | 工具函数  | camelCase.ts           | `formatDate.ts`, `parseConfig.ts`             |
@@ -508,7 +502,7 @@ import {
 ### 3.3 组件命名模式
 
 | 模式                  | 示例                                      | 说明           |
-| ---- | ---- | ---- |
+| --------------------- | ----------------------------------------- | -------------- |
 | **PascalCase 功能名** | `DataMonitoring`                          | 页面/面板组件  |
 | **XxxPanel**          | `AISuggestionPanel`, `ServiceLoopPanel`   | 侧面板组件     |
 | **XxxPage**           | `DesignSystemPage`, `DevGuidePage`        | 完整页面       |
@@ -524,7 +518,7 @@ import {
 ### 3.4 Hook 命名模式
 
 | 模式           | 示例                              | 用途         |
-| ---- | ---- | ---- |
+| -------------- | --------------------------------- | ------------ |
 | `useXxxData`   | `useWebSocketData`                | 数据获取     |
 | `useXxxConfig` | `useNetworkConfig`                | 配置管理     |
 | `useXxxStore`  | `useSettingsStore`                | Zustand 状态 |
@@ -533,7 +527,7 @@ import {
 ### 3.5 类型命名模式
 
 | 模式        | 示例                             | 说明                            |
-| ---- | ---- | ---- |
+| ----------- | -------------------------------- | ------------------------------- |
 | `XxxType`   | `NodeStatusType`, `DatabaseType` | 联合类型（有限值集合）          |
 | `XxxState`  | `WebSocketDataState`             | 复合状态快照                    |
 | `XxxResult` | `ConnectionTestResult`           | 操作返回值                      |
@@ -612,7 +606,7 @@ yyc3-{project-name}/
 **核心框架**
 
 | 技术             | 用途       | 版本要求 |
-| ---- | ---- | ---- |
+| ---------------- | ---------- | -------- |
 | React            | UI 框架    | 19+      |
 | TypeScript       | 类型安全   | 5+       |
 | Vite             | 构建工具   | 7+       |
@@ -621,7 +615,7 @@ yyc3-{project-name}/
 **状态管理**
 
 | 技术             | 用途             |
-| ---- | ---- |
+| ---------------- | ---------------- |
 | Zustand          | 全局状态管理     |
 | React Context    | 局部全局状态     |
 | localStorage     | CRUD 数据持久化  |
@@ -631,7 +625,7 @@ yyc3-{project-name}/
 **UI 与样式**
 
 | 技术              | 用途           |
-| ---- | ---- |
+| ----------------- | -------------- |
 | Material UI (MUI) | 主 UI 组件库   |
 | Radix UI          | 无障碍原子组件 |
 | Tailwind CSS      | 工具类样式     |
@@ -642,7 +636,7 @@ yyc3-{project-name}/
 **开发工具链**
 
 | 工具     | 用途       |
-| ---- | ---- |
+| -------- | ---------- |
 | ESLint   | 代码检查   |
 | Prettier | 代码格式化 |
 | Vitest   | 单元测试   |
@@ -661,7 +655,7 @@ yyc3-{project-name}/
 **API 配置**
 
 | 端点组    | 基地址                     | 预设操作                                              |
-| ---- | ---- | ---- |
+| --------- | -------------------------- | ----------------------------------------------------- |
 | 文件系统  | `/api/fs`                  | list, read, write, delete, rename, upload, search     |
 | 数据库    | `/api/db`                  | detect, connect, query, tables, backup, restore, test |
 | WebSocket | `ws://localhost:{port}/ws` | 实时数据推送                                          |
@@ -670,7 +664,7 @@ yyc3-{project-name}/
 **跨组件通信机制**
 
 | 机制             | 实现方式                                   | 应用场景         |
-| ---- | ---- | ---- |
+| ---------------- | ------------------------------------------ | ---------------- |
 | React Context    | AuthContext, I18nContext, WebSocketContext | 全局状态         |
 | Zustand Store    | useSettingsStore 等                        | 持久化可编辑状态 |
 | Props Drilling   | 标准父子组件传参                           | 局部 UI 状态     |
@@ -707,9 +701,7 @@ function checkFile(filePath) {
     return { valid: false, error: "Missing header" };
   }
 
-  const missingFields = REQUIRED_FIELDS.filter(
-    (field) => !content.includes(field),
-  );
+  const missingFields = REQUIRED_FIELDS.filter((field) => !content.includes(field));
   if (missingFields.length > 0) {
     return {
       valid: false,
@@ -879,7 +871,7 @@ exit 0
 ### A. 术语表
 
 | 术语       | 定义                                                 |
-| ---- | ---- |
+| ---------- | ---------------------------------------------------- |
 | 标头       | 文件开头的注释块或 YAML Front Matter，包含文件元信息 |
 | 必填字段   | 必须填写的标头字段                                   |
 | 可选字段   | 可选填写的标头字段                                   |
@@ -892,7 +884,7 @@ exit 0
 ### B. 参考资源
 
 | 资源                       | 链接                                               |
-| ---- | ---- |
+| -------------------------- | -------------------------------------------------- |
 | Markdown 语法规范          | https://commonmark.org/                            |
 | 语义化版本号规范           | https://semver.org/                                |
 | Dublin Core 元数据标准     | https://www.dublincore.org/                        |
@@ -903,7 +895,7 @@ exit 0
 ### C. 工具推荐
 
 | 类别       | 工具                          |
-| ---- | ---- |
+| ---------- | ----------------------------- |
 | 编辑器     | VS Code, Typora               |
 | 语法检查   | markdownlint, ESLint          |
 | 代码格式化 | Prettier                      |
@@ -916,8 +908,8 @@ exit 0
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                                                          | 作者      |
+| ------ | ---------- | --------------------------------------------------------------------------------- | --------- |
 | v2.1.0 | 2026-11-01 | 统一标头标尾 · 品牌标识统一为 YYC³ · 排版与语法规范化 · 时间基准统一为 2026-11-01 | YYC³ Team |
 
 ---
