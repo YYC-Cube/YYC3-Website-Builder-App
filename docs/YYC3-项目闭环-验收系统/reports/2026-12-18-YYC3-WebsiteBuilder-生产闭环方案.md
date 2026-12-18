@@ -90,12 +90,15 @@ complexity: intermediate
 - [x] 依赖自动更新：Dependabot npm + github-actions（10 个安全 PR 已合并）
 - [x] 社区健康文件四件套
 - [x] 本地/远程双环境构建验证（本地 905ms、CI 31s）
-- [ ] Vitest 单测门禁（依赖数据模型重构，见演进建议 P1）
-- [ ] Playwright E2E + 浏览器缓存
-- [ ] PR Preview 流水线
-- [ ] Changesets 版本自动化
-- [ ] 状态持久化 v1
-- [ ] OpenSSF Scorecard 徽章与 Branch-Protection
+- [x] Vitest 单测门禁（2026-12-19 落地：20 用例 + coverage artifact，见生产闭环实施总结）
+- [ ] Playwright E2E + 浏览器缓存（待续）
+- [x] PR Preview 流水线（main→Pages 预发已上线：https://yyc-cube.github.io/YYC3-Website-Builder-App/；PR 直链预览待续）
+- [x] Changesets 版本自动化（release.yml + .changeset/）
+- [x] 状态持久化 v1（src/state persist + App.tsx 水合）
+- [x] OpenSSF Scorecard 徽章与 Branch-Protection（首评 5.3/10；分支保护 strict + 1 审批生效）
+- [x] CodeQL SAST（周扫 + push/PR，0 告警）
+
+> 2026-12-19 更新：以上勾选项的落地详情与验证记录见《[2026-12-19-YYC3-WebsiteBuilder-生产闭环实施总结](./2026-12-19-YYC3-WebsiteBuilder-生产闭环实施总结.md)》。
 
 ---
 
