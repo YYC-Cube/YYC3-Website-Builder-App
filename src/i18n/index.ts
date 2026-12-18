@@ -12,9 +12,10 @@
  * license: MIT
  */
 
-import { I18nEngine } from "@yyc3/i18n-core";
+// 浏览器环境须使用 ./browser 子路径导出（主入口 dist/index.js 依赖 Node 内建 crypto/timers）
+import { I18nEngine } from "@yyc3/i18n-core/browser";
 import { useEffect, useState } from "react";
-import type { Locale, TranslationMap } from "@yyc3/i18n-core";
+import type { Locale, TranslationMap } from "@yyc3/i18n-core/browser";
 
 /**
  * YYC³ 设计语言：双语全局全维度覆盖。
