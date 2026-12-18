@@ -46,6 +46,9 @@ Figma Make 发布链路：`.figma/make/deploy`（脚本）与 `deploy.json`/`dep
 **Q3：pnpm install 提示 workspace 冲突或锁文件不匹配？**
 仓库根即 workspace 根（`pnpm-workspace.yaml` 仅含 `.`）。修改依赖后运行 `pnpm install` 更新 `pnpm-lock.yaml` 并一并提交；CI 使用 `--frozen-lockfile`，锁文件与 manifest 必须同步。
 
+**Q3.1：本地（macOS）构建报 esbuild/rollup 平台二进制缺失？**
+`pnpm-workspace.yaml` 的 `supportedArchitectures` 须同时包含 `linux` 与 `darwin`（Figma Make 生成的初始配置只有 `linux`，导致 macOS 缺少 darwin 可选二进制）。若曾中断安装，可能需 `pnpm install --force` 重链。
+
 **Q4：如何新增语言？**
 在 `src/i18n/index.ts` 中为新 `Locale` 注册词典（`i18n.registerTranslation(locale, map)`），并更新 `useLocale` 切换入口。`@yyc3/i18n-core` 支持 en/zh-CN/zh-TW/ja/ko/fr/de/es/pt-BR/ar 及 RTL。
 
