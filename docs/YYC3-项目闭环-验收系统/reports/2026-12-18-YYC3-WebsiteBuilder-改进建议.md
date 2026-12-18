@@ -23,7 +23,7 @@ complexity: intermediate
 
 ## P0 — 立即执行
 
-1. **观察远程 CI 与 Dependabot**：本次推送触发 `ci.yml`；下一次 Dependabot 计划运行（周一 06:00 Asia/Shanghai）应不再出现 `misconfigured_tooling`。若失败，检查 `.figma/backup` 是否被 Figma 重新提交。
+1. **观察远程 CI 与 Dependabot**：main CI 已全绿（run 50302934831）；Dependabot 已在根目录 `/.` 恢复工作并开出 13 个安全修复 PR（已请求 rebase 至修复后的 main）。合并这些 PR 后 GitHub 报告的 103 个依赖漏洞告警（1 critical / 54 high）将大幅收敛，合并前逐个确认 minor 升级兼容性。若 `misconfigured_tooling` 复现，检查 `.figma/backup` 是否被 Figma 重新提交。
 2. **本地开发环境**：在本机终端（无沙箱）执行 `pnpm install` 完成 node_modules 链接，跑通 `npx tsc --noEmit && pnpm build`。
 3. **Figma 配置保留项**：若 Figma Make 重新生成 `.npmrc`，需保留尾部的 `@yyc3:registry=https://registry.npmjs.org/` 覆盖行，否则自研包安装回退 401。
 

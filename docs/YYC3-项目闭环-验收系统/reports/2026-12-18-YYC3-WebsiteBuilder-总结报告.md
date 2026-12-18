@@ -66,11 +66,11 @@ React 18.3 + TypeScript 5.7 + Vite 6.4（Figma Make 包装配置）+ Tailwind CS
 
 ## 6. 测试与构建结果
 
-`pnpm install --lockfile-only` 成功（5 秒，`@yyc3/i18n-core@3.6.1` 解析入锁）。完整本地 `node_modules` 链接在本环境持续受外置磁盘 I/O 与沙箱逐文件代理开销拖累（多次尝试累计 4.5 小时未完成，出现一次沙箱代理中断 `ERR_PNPM_CODEBUDDY_BROKER_OUTCOME_UNKNOWN` 与一次被中断进程残留导致的 `ENOTEMPTY`），因此本地 build/tsc 未能在会话内完成，**验证职责转移至新增的远程 CI（同一 build + typecheck 流水线）**，推送后以 `gh run` 实际结果为准，见第 7 节。
+**远程 CI 已实现真实验证并全绿**（run 50302934831，`Build & TypeCheck (Node 22)` 29 秒通过：`pnpm install --frozen-lockfile` → `npx tsc --noEmit` → `pnpm build`）。CI 迭代过程暴露并修复了两个问题：① 首次运行 `vite.figma.config.ts:86` 报 `TS2349`（`defineConfig` 对象导出使函数分支收窄为 `never`，commit `ffe89dd` 修复）；② 构建期 `"setTimeout"/"crypto" is not exported by __vite-browser-external`（`@yyc3/i18n-core` 主入口为 Node 形态，改用 `./browser` 子路径导出，commit `728a0c8` 修复）。本地完整 `node_modules` 链接因环境限制（外置卷 I/O + 沙箱逐文件代理，累计 4.5h+，含一次 `ERR_PNPM_CODEBUDDY_BROKER_OUTCOME_UNKNOWN` 中断与一次 `ENOTEMPTY` 残留冲突）未在会话内完成；`pnpm install --lockfile-only` 已通过（5 秒，`@yyc3/i18n-core@3.6.1` 入锁）。
 
 ## 7. 远程 CI 失败分析与修复结果
 
-失败任务：Dependabot Updates（run 49995111692，2026-12-17），对 `/.` 与 `/.figma/backup` 的 npm_and_yarn 更新全部报 `misconfigured_tooling`："Updating workspaces from inside a workspace subdirectory is not supported. Both `pnpm-lock.yaml` and `pnpm-workspace.yaml` exist in a parent directory. Dependabot should only update from the root workspace."。根因：`/.figma/backup/package.json` 作为子目录 manifest 被 Dependabot 安全更新自动扫描，而 pnpm 不支持子目录内更新。修复：移出该 manifest + 新增 `dependabot.yml` 仅声明根目录。重跑验证：Dependabot 下一次计划运行将按新配置执行；新建的 CI 工作流在本推送上的执行结果为最终验证结论（见会话日志）。
+**原失败**：Dependabot Updates（run 49995111692，2026-12-17）对 `/.` 与 `/.figma/backup` 报 `misconfigured_tooling`："Updating workspaces from inside a workspace subdirectory is not supported"。根因：`/.figma/backup/package.json` 作为子目录 manifest 被安全更新自动扫描，pnpm 不支持子目录更新。**修复**：移出该 manifest（`git rm --cached` + `.gitignore`）并新增 `dependabot.yml` 仅声明根目录。**验证**：推送后 Dependabot 立即按新配置执行（仅 `/.`），成功开出 13 个安全修复 PR（修复 GitHub 报告的 103 个依赖漏洞告警：1 critical / 54 high）；其 PR 的 CI 首轮失败系旧基线（不含 i18n browser 修复）+ frozen-lockfile 与 Dependabot 重写锁文件不兼容，已改用 `GITHUB_ACTOR` 判断放行 Dependabot PR 为非冻结安装，并对全部 13 个 PR 发送 `@dependabot rebase` 基于最新 main 重跑。
 
 ## 8. 文档架构整理结果
 
