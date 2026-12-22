@@ -26,7 +26,8 @@ const summary = JSON.parse(readFileSync(summaryPath, "utf8"));
 const pct = Math.floor(summary.total?.lines?.pct ?? 0);
 const color = pct >= 80 ? "brightgreen" : pct >= 60 ? "green" : pct >= 40 ? "yellow" : "orange";
 const badge = `[![Coverage](https://img.shields.io/badge/coverage-${pct}%25-${color})](./vitest.config.ts) <!-- yyc3:coverage-badge -->`;
-const badgePattern = /\[!\[Coverage\]\(https:\/\/img\.shields\.io\/badge\/coverage-[^\]]*\)\]\(\.\/vitest\.config\.ts\)\s*<!-- yyc3:coverage-badge -->/;
+const badgePattern =
+  /\[!\[Coverage\]\(https:\/\/img\.shields\.io\/badge\/coverage-[^\]]*\)\]\(\.\/vitest\.config\.ts\)\s*<!-- yyc3:coverage-badge -->/;
 
 const readme = readFileSync(readmePath, "utf8");
 let updated;
