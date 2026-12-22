@@ -21,3 +21,4 @@ vite.config.*.timestamp-*
 /.opencode-skills/
 # Figma Make 备份快照：位于 pnpm workspace 子目录，Dependabot 不支持在子目录更新，移出版本控制（本地保留）
 /.figma/backup/
+coverage/

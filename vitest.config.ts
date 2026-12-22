@@ -15,6 +15,12 @@ export default defineConfig({
     coverage: {
       reporter: ["text", "lcov"],
       include: ["src/state/**", "src/i18n/**"],
+      thresholds: {
+        statements: 80,
+        branches: 75,
+        functions: 85,
+        lines: 84,
+      },
     },
   },
 });
