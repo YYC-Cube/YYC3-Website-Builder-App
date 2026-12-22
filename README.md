@@ -25,6 +25,7 @@ _万象归元于云枢 | 深栈智启新纪元_
 [![Contributing](https://img.shields.io/badge/Contributing-欢迎贡献-22c55e)](./CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-v2.1-f59e0b)](./CODE_OF_CONDUCT.md)
 [![Security Policy](https://img.shields.io/badge/Security-Policy-red)](./SECURITY.md)
+[![Coverage](https://img.shields.io/badge/coverage-84%25-brightgreen)](./vitest.config.ts) <!-- yyc3:coverage-badge -->
 
 **简体中文** | [English](#-english-)
 
