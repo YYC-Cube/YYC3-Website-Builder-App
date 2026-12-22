@@ -51,6 +51,8 @@ jobs:
 
       - name: Unit tests (Vitest)
         run: pnpm exec vitest run --coverage
+      - name: Coverage badge check
+        run: node scripts/update-coverage-badge.mjs --check
 
       - name: Build
         run: pnpm build
