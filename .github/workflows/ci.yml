@@ -34,14 +34,10 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        # Dependabot 重写 pnpm-lock.yaml 时不保留 pnpm overrides（已知限制），
-        # 会触发 ERR_PNPM_LOCKFILE_CONFIG_MISMATCH，故其 PR 放宽为非冻结安装。
-        run: |
-          if [ "${GITHUB_ACTOR}" = "dependabot[bot]" ]; then
-            pnpm install --no-frozen-lockfile
-          else
-            pnpm install --frozen-lockfile
-          fi
+        # 统一冻结安装（含 dependabot PR）：package.json 已移除 pnpm.overrides
+        # （dependabot 重写 lockfile 时不保留 overrides 的已知限制随之消除），
+        # 若出现 lockfile 不一致应在 PR 阶段即失败拦截，而非合并后炸 main。
+        run: pnpm install --frozen-lockfile
 
       - name: Type check
         run: npx tsc --noEmit
