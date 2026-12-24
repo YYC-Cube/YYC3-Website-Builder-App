@@ -31,23 +31,23 @@ complexity: basic
 
 ## 2. 环境基线
 
-| 项 | 基线 |
-| --- | --- |
-| Node.js | 22 LTS（见 `.mise.toml`） |
+| 项       | 基线                                     |
+| -------- | ---------------------------------------- |
+| Node.js  | 22 LTS（见 `.mise.toml`）                |
 | 包管理器 | pnpm（`packageManager` 字段：`pnpm@10`） |
-| 开发端口 | 8443（`PORT` 可覆盖） |
+| 开发端口 | 8443（`PORT` 可覆盖）                    |
 
 ## 3. 常用命令
 
-| 脚本 | 命令 |
-| --- | --- |
-| `build` | `vite build --config vite.figma.config.ts` |
-| `dev` | `vite --config vite.figma.config.ts` |
-| `preview` | `vite preview --config vite.figma.config.ts` |
-| `format` | `oxfmt` |
-| `test` | `vitest run` |
-| `test:coverage` | `vitest run --coverage` |
-| `coverage:badge` | `node scripts/update-coverage-badge.mjs` |
+| 脚本             | 命令                                         |
+| ---------------- | -------------------------------------------- |
+| `build`          | `vite build --config vite.figma.config.ts`   |
+| `dev`            | `vite --config vite.figma.config.ts`         |
+| `preview`        | `vite preview --config vite.figma.config.ts` |
+| `format`         | `oxfmt`                                      |
+| `test`           | `vitest run`                                 |
+| `test:coverage`  | `vitest run --coverage`                      |
+| `coverage:badge` | `node scripts/update-coverage-badge.mjs`     |
 
 ## 4. CI 工作流
 
@@ -86,8 +86,8 @@ CI 统一执行锁文件安装（`pnpm install --frozen-lockfile`）→ 类型�
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                       | 作者      |
+| ------ | ---------- | ---------------------------------------------- | --------- |
 | v1.0.0 | 2026-12-24 | 初版：环境、命令、CI、部署、导航与排障全量补全 | YYC³ Team |
 
 ---
