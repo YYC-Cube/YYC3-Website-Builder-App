@@ -117,17 +117,18 @@ exec pnpm dlx --package=@vtsls/language-server@^0.3.0 vtsls --stdio
 ## 4. 平台配置与依赖别名
 
 - `deploy.json`：```json
-{
+  {
   "adapter": "static"
-}
-```
+  }
+
+````
 - `dev.json`（监听语义）：installOn: [ "package.json" ]；restartOn: [ ".figma/make/source-path-aliases.json" ]
 
 `migrated-package-aliases.json` 已迁至 `package-aliases.config.json`，原文如下：
 
 ```json
 {}
-```
+````
 
 原 `.figma/backup/package.json` 为 Figma Make 模板包（`@figma/my-make-file`）备份，随目录移除；项目 `package.json` 现由本仓维护。
 
@@ -140,8 +141,8 @@ exec pnpm dlx --package=@vtsls/language-server@^0.3.0 vtsls --stdio
 
 ## 变更历史
 
-| 版本 | 日期 | 变更内容 | 作者 |
-| ---- | ---- | -------- | ---- |
+| 版本   | 日期       | 变更内容                                       | 作者      |
+| ------ | ---------- | ---------------------------------------------- | --------- |
 | v1.0.0 | 2026-12-24 | 初版：.figma/ 移除，关键内容归档并记录配置承接 | YYC³ Team |
 
 ---
