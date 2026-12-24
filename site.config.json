@@ -1,6 +1,6 @@
 {
   "title": "YYC³ 网站构建器 | YYC³ Website Builder",
-  "description": "YYC³ 网站构建器 — 让用户以完全掌控的设计与功能构建、定制并管理网站。YYC³ Website Builder — build, customize, and manage websites with full control over design and functionality.",
+  "description": "让用户以完全掌控的设计与功能构建、定制并管理网站的可视化网站构建应用。",
   "robots": {
     "index": false
   },
@@ -8,5 +8,8 @@
     "addBypassLinks": false,
     "ignoreReducedMotion": false
   },
-  "language": "zh-CN"
+  "language": "zh-CN",
+  "icons": {
+    "icon": "/yyc3-icons/favicon/favicon.ico"
+  }
 }
