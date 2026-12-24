@@ -27,7 +27,7 @@ complexity: intermediate
 
 ## 2. 项目全景与架构理解
 
-React 18.3 + TypeScript 5.7 + Vite 6.4（Figma Make 包装配置）+ Tailwind CSS 4.1 + shadcn/ui 的可视化网站构建器单页应用。核心模块：`src/app/App.tsx`（约 1400 行，13 类区块渲染器、三面板交互、撤销重做快照栈）、`src/i18n`（本次新增的 `@yyc3/i18n-core` 双语基础设施）、`src/app/components/ui`（shadcn/ui 组件层）。构建链路：`vite.figma.config.ts` 读取 `.figma/make/site.json` 注入语言/标题并产出 robots.txt。包管理 pnpm 10（仓库根即 workspace 根），Node 22。详细架构见 `docs/YYC3-WebsiteBuilder-开发文档/YYC3-WebsiteBuilder-架构说明.md`。
+React 18.3 + TypeScript 5.7 + Vite 6.4（Figma Make 包装配置）+ Tailwind CSS 4.1 + shadcn/ui 的可视化网站构建器单页应用。核心模块：`src/app/App.tsx`（约 1400 行，13 类区块渲染器、三面板交互、撤销重做快照栈）、`src/i18n`（本次新增的 `@yyc3/i18n-core` 双语基础设施）、`src/app/components/ui`（shadcn/ui 组件层）。构建链路：`vite.figma.config.ts` 读取 `.figma/make/site.json` 注入语言/标题并产出 robots.txt。包管理 pnpm 10（仓库根即 workspace 根），Node 22。详细架构见 `docs/yyc3-website-builder/yyc3-website-builder-架构说明.md`。
 
 ## 3. 标规对照与文档架构差距
 
@@ -61,7 +61,7 @@ React 18.3 + TypeScript 5.7 + Vite 6.4（Figma Make 包装配置）+ Tailwind CS
 | `src/main.tsx`                                                               | 导入 `./i18n` 初始化                                                        | 接线                                   |
 | `README.md`（新增）                                                          | 顶图 yyc3-family.png 原尺寸、13 徽章、Mermaid 架构图 ×2、文档导航、中英双语 | 阶段 5                                 |
 | `LICENSE` / `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` / `SECURITY.md`（新增） | MIT / 贡献指南 / 行为准则 v2.1 / 安全政策                                   | 社区健康文件                           |
-| `docs/YYC3-WebsiteBuilder-开发文档/`（新增 4 件）                            | 索引、架构说明、快速开始-构建测试、发布运维-FAQ                             | 开发者文档补全                         |
+| `docs/yyc3-website-builder/`（新增 4 件）                                    | 索引、架构说明、快速开始-构建测试、发布运维-FAQ                             | 开发者文档补全                         |
 | `docs/logs/`、`docs/YYC3-项目闭环-验收系统/reports/`                         | 本报告、建议文档、会话日志                                                  | 全程留痕                               |
 
 ## 6. 测试与构建结果
@@ -78,7 +78,7 @@ docs 现状：`YYC3-团队通用-标规文档`（团队强制规范）、`YYC3-�
 
 ## 9. 开发者文档补全清单
 
-`docs/YYC3-WebsiteBuilder-开发文档/README.md`（索引）、`YYC3-WebsiteBuilder-架构说明.md`、`YYC3-WebsiteBuilder-快速开始-构建测试.md`、`YYC3-WebsiteBuilder-发布运维-FAQ.md`，覆盖快速开始、环境配置、项目结构、架构说明、构建测试、发布、FAQ；README 徽章与文档导航表链接全部指向仓库内有效路径。
+`docs/yyc3-website-builder/README.md`（索引）、`yyc3-website-builder-架构说明.md`、`yyc3-website-builder-快速开始-构建测试.md`、`yyc3-website-builder-发布运维-FAQ.md`，覆盖快速开始、环境配置、项目结构、架构说明、构建测试、发布、FAQ；README 徽章与文档导航表链接全部指向仓库内有效路径。
 
 ## 10. README 徽章体系与可视化架构变更
 

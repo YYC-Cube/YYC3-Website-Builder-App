@@ -2,6 +2,18 @@
   "name": "yyc3-website-builder",
   "version": "0.0.1",
   "private": true,
+  "keywords": [
+    "ai-family",
+    "coverage-gated",
+    "drag-drop",
+    "editor",
+    "saas",
+    "typescript",
+    "website-builder",
+    "yanyucloudcube",
+    "yyc3",
+    "yyc3-website-builder"
+  ],
   "type": "module",
   "scripts": {
     "build": "vite build --config vite.figma.config.ts",

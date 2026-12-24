@@ -1,5 +1,5 @@
 ---
-file: YYC3-WebsiteBuilder-发布运维-FAQ.md
+file: yyc3-website-builder-发布运维-FAQ.md
 title: YYC³ Website Builder 发布运维与常见问题
 description: Figma Make 发布、多端图标、CI 与 Dependabot 配置、常见问题排查
 author: YYC³ Team <admin@0379.email>

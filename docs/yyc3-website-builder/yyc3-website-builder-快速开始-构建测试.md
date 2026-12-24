@@ -1,5 +1,5 @@
 ---
-file: YYC3-WebsiteBuilder-快速开始-构建测试.md
+file: yyc3-website-builder-快速开始-构建测试.md
 title: YYC³ Website Builder 快速开始与构建测试
 description: 环境准备、安装、开发、构建、类型检查与验证流程
 author: YYC³ Team <admin@0379.email>
