@@ -1,5 +1,5 @@
 ---
-file: YYC3-WebsiteBuilder-架构说明.md
+file: yyc3-website-builder-架构说明.md
 title: YYC³ Website Builder 架构说明
 description: YYC³ 网站构建器模块划分、数据流、状态管理与依赖关系
 author: YYC³ Team <admin@0379.email>

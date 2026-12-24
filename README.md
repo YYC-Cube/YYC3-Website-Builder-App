@@ -46,6 +46,22 @@ _万象归元于云枢 | 深栈智启新纪元_
 **五化转型**：流程化 | 数字化 | 生态化 | 工具化 | 服务化
 **五维评估**：时间维 | 空间维 | 属性维 | 事件维 | 关联维
 
+## 🌍 设计语言 · Design Language
+
+**双语全局全维度覆盖 / Bilingual global coverage in all dimensions**
+
+- 当前语种 / Current language：**中文 / Chinese**（默认显示 / default display）
+- 副语种 / Secondary language：English
+- 可安装 YYC³ 自研语言包 / Installable YYC³ self-developed i18n package：
+
+```bash
+npm i @yyc3/i18n-core
+```
+
+> @yyc3/i18n-core 是 YYC³（YanYuCloudCube）智能应用链中的国际化基础设施层，为整个生态提供多语言、AI翻译、MCP协议集成能力。它不仅是一个独立的 i18n 框架，更是 YYC³ 生态「五高五标五化五维」核心理念在国际化领域的具体落地。
+>
+> @yyc3/i18n-core is the i18n infrastructure layer of the YYC³ (YanYuCloudCube) intelligent application chain, providing multilingual support, AI translation and MCP protocol integration. It is not only an independent i18n framework, but also a concrete implementation of the YYC³ "Five-High, Five-Standard, Five-Transformation, Five-Dimension" core philosophy in the internationalization domain.
+
 ## 🚀 快速开始
 
 | 要求    | 版本 | 来源                  |
@@ -102,6 +118,10 @@ flowchart TB
 
 ## 📚 文档导航
 
+<!-- yyc3:dev-docs -->
+
+> 📘 开发者文档：[目录索引](./docs/yyc3-website-builder/README.md) · [架构说明](./docs/yyc3-website-builder/yyc3-website-builder-架构说明.md) · [快速开始与构建测试](./docs/yyc3-website-builder/yyc3-website-builder-快速开始-构建测试.md) · [发布运维与 FAQ](./docs/yyc3-website-builder/yyc3-website-builder-发布运维-FAQ.md) · [文档总索引](./docs/README.md)
+
 | 文档                                                                                                         | 说明                                                |
 | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
 | [团队通用-标规文档](./docs/YYC3-团队通用-标规文档/README.md)                                                 | 五维驱动、开发标准、命名规范、标头标尾、文档闭环    |
@@ -110,7 +130,7 @@ flowchart TB
 | [行业对标评估总结](./docs/YYC3-项目闭环-验收系统/reports/2026-12-18-YYC3-WebsiteBuilder-行业对标评估总结.md) | 6 大同类产品对标分析与技术评估结论                  |
 | [生产闭环方案](./docs/YYC3-项目闭环-验收系统/reports/2026-12-18-YYC3-WebsiteBuilder-生产闭环方案.md)         | 测试体系、Preview、版本发布、持久化与安全治理设计   |
 | [演进路线建议](./docs/YYC3-项目闭环-验收系统/reports/2026-12-18-YYC3-WebsiteBuilder-演进路线建议.md)         | 数据模型/撤销重做/持久化/AI 前瞻分阶段演进路线      |
-| [项目开发文档](./docs/YYC3-WebsiteBuilder-开发文档/README.md)                                                | 本项目开发者文档：架构说明、构建测试、发布流程、FAQ |
+| [项目开发文档](./docs/yyc3-website-builder/README.md)                                                        | 本项目开发者文档：架构说明、构建测试、发布流程、FAQ |
 | [会话任务提示词](./docs/YYC3-会话任务提示词.md)                                                              | 全景扫描→审核测试→修复→文档→README 闭环任务模板     |
 | [同步日志](./docs/logs/)                                                                                     | 会话任务执行日志（`YYYY-MM-DD-任务名-会话日志.md`） |
 
