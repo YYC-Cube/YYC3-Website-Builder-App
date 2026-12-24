@@ -37,10 +37,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build
+        # 自定义域 website-builder.yyc3.fun 部署在站点根路径，保持默认 base "/"
         run: pnpm build
-        env:
-          # GitHub Pages 项目站点子路径（Pages 部署失败第一大原因）
-          FIGMA_PUBLIC_URL: /YYC3-Website-Builder-App/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
