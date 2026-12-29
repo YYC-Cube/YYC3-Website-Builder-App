@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   analyze:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     name: Analyze (javascript-typescript)
     runs-on: ubuntu-latest
     permissions:
@@ -21,7 +22,7 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           lfs: true
 
